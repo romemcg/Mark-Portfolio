@@ -7,7 +7,7 @@ export const projectLevel: Record<string, Level> = {
   "abu-dhabi-equestrian-club": "Delivered at employer", "emirates-golf-club": "Delivered at employer", "masdar-city": "Delivered at employer",
   "al-ghurair-centre": "Delivered at employer", "al-wasl-residence": "Delivered at employer",
   likaro: "In development", "smart-city-intelligence-hub": "Live, in development", "life-os": "Prototype", careeros: "In development",
-  "gulf-hiring-radar": "Prototype", "wakeful-morning": "Prototype", "arte-creative-hub": "Concept",
+  "wakeful-morning": "Prototype", "arte-creative-hub": "Concept",
 };
 export const caseLevel: Record<string, Level> = {
   "smart-city-solution-blueprint": "Delivered at employer", "smart-education-smart-cities": "Research", "live-aldar-app-review": "Product review",

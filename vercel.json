@@ -4,5 +4,47 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": false,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/now",
+      "destination": "/about/#now",
+      "permanent": true
+    },
+    {
+      "source": "/now/",
+      "destination": "/about/#now",
+      "permanent": true
+    },
+    {
+      "source": "/recommendations",
+      "destination": "/about/#recommendations",
+      "permanent": true
+    },
+    {
+      "source": "/recommendations/",
+      "destination": "/about/#recommendations",
+      "permanent": true
+    },
+    {
+      "source": "/evidence",
+      "destination": "/technical/",
+      "permanent": true
+    },
+    {
+      "source": "/evidence/",
+      "destination": "/technical/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gulf-hiring-radar",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gulf-hiring-radar/",
+      "destination": "/projects/",
+      "permanent": true
+    }
+  ]
 }

@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Timeline } from "@/components/Timeline";
 import { Reveal } from "@/components/Reveal";
 import Image from "next/image";
+import { NowAndVoices } from "@/components/NowAndVoices";
 
 export const metadata: Metadata = { title: "About", description: "The story behind the resume: Batangas to the UAE, engineering to product.", alternates: { canonical: "/about/" } };
 
@@ -56,6 +57,7 @@ export default function About() {
           </div>
         </Reveal>
       </section>
+      <NowAndVoices />
     </>
   );
 }

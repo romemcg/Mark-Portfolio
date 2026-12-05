@@ -7,7 +7,6 @@ const glyph: Record<string, string> = {
   "smart-city-intelligence-hub": '<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M10 10.5L6.5 7.5M14 10.5l3.5-3M10 13.5l-3.5 3M14 13.5l3.5 3"/>',
   "life-os": '<path d="M3 20h5v-5h5v-5h5V5h3"/><circle cx="18" cy="5" r="1.2"/>',
   careeros: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 14l2 2 4-4"/>',
-  "gulf-hiring-radar": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1"/>',
   "wakeful-morning": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3L2 6M19 3l3 3"/>',
   "aldar-connected-communities": '<path d="M3 21h18M5 21V7l7-4v18M19 21V11l-7-4M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/>',
   "terminus-presales-programmes": '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/>',
@@ -29,7 +28,6 @@ const covers: Record<string, string> = {
   "smart-city-intelligence-hub": "/img/projects/hub-home.webp",
   "life-os": "/img/projects/lifeos-dashboard.webp",
   careeros: "/img/projects/careeros-match.webp",
-  "gulf-hiring-radar": "/img/projects/radar-openings.webp",
 };
 export function ProjectCover({ index, tech, title, slug }: { index: number; tech: string[]; title: string; slug?: string; short?: boolean }) {
   if (slug && covers[slug]) {

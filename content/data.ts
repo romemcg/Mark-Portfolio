@@ -384,45 +384,6 @@ export const projects: Project[] = [
     caseStudies: ["ai-that-cannot-invent"],
   },
   {
-    slug: "gulf-hiring-radar",
-    name: "Gulf Hiring Radar",
-    status: "Prototype",
-    type: "Personal",
-    period: "Oct 2026",
-    blurb: "A tracker of live openings and career portals across the UAE and Oman, refreshed each weekday by a scheduled agent.",
-    tech: ["Scheduled AI agent", "Shared database", "Job search APIs"],
-    problem: "Checking dozens of career pages by hand is slow, and good postings go stale within days. Being early matters.",
-    users: "Me, during an active job search.",
-    role: "Product definition, filters and rules, and the agent's instructions.",
-    features: [
-      "Live openings with a fit rating, posting date and a status I can change.",
-      "Newest postings first, because the freshest roles are the ones worth acting on.",
-      "A tracker of career portals across the UAE and Oman.",
-      "My own hard blockers applied as filters, so roles that cannot work never reach the list.",
-    ],
-    approach: [
-      "A daily agent runs each weekday, finds new postings and records them in a shared database.",
-      "It never applies for a job or messages anyone for me. I review every row and decide.",
-      "Rating rules and blockers are written down, so the agent behaves the same way each run.",
-    ],
-    decisions: [
-      "Read only agent. It adds rows and never acts on my behalf, because an automated application can cost a real opportunity.",
-      "Rules written as instructions, not guessed. Blockers are explicit.",
-      "A human sets status. The agent never changes a status I set.",
-    ],
-    challenges: [
-      "Duplicates and stale postings across sources.",
-      "Fit ratings are a rough guide, not a verdict, and I treat them that way.",
-    ],
-    results: ["A working tracker that refreshes every weekday."],
-    roadmap: ["Measure how many applications came from radar finds", "Tighten the rating rules from what I actually pursue"],
-    flow: ["Weekday run", "Search", "Apply blockers", "Rate fit", "Record"],
-    gallery: [
-      { src: "/img/projects/radar-openings.webp", alt: "Illustration of the open roles table with fit ratings", caption: "Open roles table. Illustrative mockup with fictional companies." },
-      { src: "/img/projects/radar-agent.webp", alt: "Diagram of the weekday agent steps and its hard limits", caption: "Agent design and hard limits. Illustrative diagram." },
-    ],
-  },
-  {
     slug: "aldar-connected-communities",
     name: "Aldar Connected Communities",
     type: "Professional",
@@ -876,7 +837,6 @@ export const ai = {
   ],
   proof: [
     { name: "CareerOS", what: "An LLM can only select and order facts I have verified. The rule lives in the database, not in a prompt.", href: "/case-studies/ai-that-cannot-invent/" },
-    { name: "Gulf Hiring Radar", what: "A scheduled AI agent finds and rates new openings every weekday, and never applies or messages anyone.", href: "/projects/gulf-hiring-radar/" },
     { name: "Terminus Group", what: "Product and presales for AIoT platforms, the AI City Operating System (TacOS) and IoC digital twin solutions.", href: "/career/" },
   ],
 };

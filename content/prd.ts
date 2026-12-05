@@ -252,65 +252,6 @@ export const prds: Record<string, Prd> = {
     ],
   },
 
-  "gulf-hiring-radar": {
-    meta: { version: "0.1", status: "Prototype, refreshing each weekday", owner, updated },
-    overview: "A tracker of live job openings and career portals across the UAE and Oman. A scheduled AI agent runs each weekday, finds new postings, applies my rules and records them in a shared database with a fit rating. It only adds information. It never applies, never messages anyone and never changes a status that I set.",
-    goals: [
-      "Surface new relevant roles within a weekday of publication.",
-      "Remove roles that cannot work for me before I see them.",
-      "Give each opening a fit rating so I can decide where to spend effort.",
-      "Keep me in control of every action.",
-    ],
-    nonGoals: [
-      "No automated applications and no automated messages.",
-      "No replacement for networking or direct outreach.",
-      "No claim that a fit rating predicts an offer.",
-    ],
-    personas: [{ name: "Me, during an active job search", need: "Stop checking dozens of career pages by hand and stop missing fresh postings." }],
-    stories: [
-      "As a job seeker, I want new postings recorded every weekday, so that I act on fresh roles first.",
-      "As a job seeker, I want my hard blockers applied automatically, so that I never review a role that cannot work.",
-      "As a job seeker, I want to set my own status on each role, so that the agent never overwrites my decisions.",
-    ],
-    requirements: [
-      { id: "R1", priority: "P0", title: "Weekday agent run", detail: "A scheduled agent searches job sources and portals each weekday.", acceptance: "New postings appear as rows with a source link and posting date." },
-      { id: "R2", priority: "P0", title: "Hard blocker filters", detail: "My own blockers are written into the agent's instructions as rules.", acceptance: "Roles that match a blocker are not recorded as openings." },
-      { id: "R3", priority: "P0", title: "Fit rating", detail: "Each opening gets a rating against my profile.", acceptance: "The rating is stored with the row and treated as a guide, not a verdict." },
-      { id: "R4", priority: "P0", title: "Human controlled status", detail: "A status field I can change on every row.", acceptance: "The agent never changes a status I set." },
-      { id: "R5", priority: "P0", title: "No autonomous actions", detail: "The agent can read and record only.", acceptance: "It never applies to a job and never sends a message to anyone." },
-      { id: "R6", priority: "P1", title: "Career portal tracker", detail: "A list of employer career portals across the UAE and Oman.", acceptance: "Each portal is checked as part of the weekday run." },
-      { id: "R7", priority: "P1", title: "Freshness view", detail: "Newest postings first, with age shown on each row.", acceptance: "Stale postings are easy to see and ignore." },
-      { id: "R8", priority: "P2", title: "Outcome review", detail: "Link radar finds to applications and outcomes.", acceptance: "I can see how many applications started from a radar find." },
-    ],
-    nfr: [
-      { area: "Safety", requirement: "Read and record permissions only, written as explicit hard limits in the instructions." },
-      { area: "Auditability", requirement: "Every row keeps its source link and the date it was first seen." },
-      { area: "Reliability", requirement: "The agent follows the same rules every run, so results are comparable day to day." },
-      { area: "Privacy", requirement: "The database and profile are private to me." },
-    ],
-    scope: {
-      in: ["Weekday scheduled search", "Blocker filters and fit rating", "Shared database with a status I control"],
-      out: ["Applying or messaging on my behalf", "Public access", "Any claim of predicting outcomes"],
-    },
-    metrics: [
-      { metric: "Refresh cadence", target: "Every weekday", status: "Met" },
-      { metric: "Freshness", target: "Postings recorded within one weekday of publication", status: "Not yet measured" },
-      { metric: "Precision", target: "Share of recorded rows that pass my own review", status: "Not yet measured" },
-      { metric: "Applications that started from a radar find", target: "To be set after a month of use", status: "Not yet measured" },
-    ],
-    phases: [
-      { name: "Prototype", detail: "Weekday agent, shared database, blockers and fit rating.", state: "Built" },
-      { name: "Tighten the rules", detail: "Adjust ratings and blockers from the roles I actually pursue.", state: "Next" },
-      { name: "Outcome review", detail: "Measure how many applications came from radar finds.", state: "Later" },
-    ],
-    risks: [
-      { risk: "Duplicate or stale postings across sources.", mitigation: "Record the source and first seen date, and match on title and company." },
-      { risk: "Ratings give false confidence.", mitigation: "Label them as a guide and review every row myself." },
-      { risk: "An agent acts on my behalf by mistake.", mitigation: "Explicit hard limits and read only permissions." },
-    ],
-    open: ["Which sources produce the most roles I actually pursue?", "How should blockers change as my search narrows?"],
-  },
-
   "wakeful-morning": {
     meta: { version: "0.1 prototype", status: "Working cross platform prototype", owner, updated },
     overview: "A mobile alarm and morning focus app for heavy sleepers. Instead of a snooze button, the alarm keeps ringing until the user completes a sequence of wake challenges: walking, a camera check at a chosen wake location and a short movement task, followed by a focus reminder. The prototype is built with managed Expo and structured so that native alarm modules can replace the managed parts later.",

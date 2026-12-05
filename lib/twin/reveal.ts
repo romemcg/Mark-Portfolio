@@ -4,12 +4,8 @@
 // 3D digital twin layer are driven by exactly one mask: same position, same easing (0.14 per
 // frame), same radius, same instant reset.
 //
-// Mobile fix: the original listened to `pointermove` only. On touch devices the browser fires
-// pointercancel as soon as it takes over for scrolling, and there was no pointerdown/up
-// handling, so the reveal never really worked on phones. Touch now uses the same Pointer
-// Events: pointerdown starts the reveal, pointermove drags it, and touch end/cancel leave it
-// anchored at the last touch point (a mouse leaving the window still resets it). Listeners are passive and never call
-// preventDefault, so vertical scrolling stays with the browser. See DIGITAL_TWIN.md.
+// Touch uses the same Pointer Events: pointerdown starts the reveal, pointermove drags it, and after the finger lifts (or
+// the browser takes over to scroll) it lingers briefly and fades out. Listeners are passive. See DIGITAL_TWIN.md.
 
 export const REVEAL_RADIUS = 260;
 export const OFF = -9999;
@@ -46,18 +42,24 @@ export function createReveal(opts: { onActivate?: () => void } = {}): RevealCont
   const m: RevealState = { x: OFF, y: OFF, tx: OFF, ty: OFF, touch: false, k: 1, leaving: false };
   const isOn = () => m.x > -999;
   const reset = () => { m.tx = OFF; m.ty = OFF; m.x = OFF; m.y = OFF; m.k = 1; m.leaving = false; };
+  let release = 0;
+  const lift = (e: PointerEvent) => { // a finished touch lingers briefly, then settles back to the calm default
+    if (e.pointerType !== "touch") return;
+    window.clearTimeout(release); release = window.setTimeout(() => { m.leaving = true; }, 2600);
+  };
   const move = (e: PointerEvent) => {
+    window.clearTimeout(release);
     m.tx = e.clientX; m.ty = e.clientY; m.touch = e.pointerType === "touch"; m.k = 1; m.leaving = false;
     if (!isOn()) { m.x = e.clientX; m.y = e.clientY; opts.onActivate?.(); }
   };
-  // Touch end / cancel (including the browser taking over to scroll) intentionally does nothing: the reveal stays
-  // anchored at the last touch point (viewport coordinates, so page scrolling cannot move it) until a new touch.
-  // Only a mouse leaving the window, or the window losing focus, resets it.
+  // A mouse leaving the window, or the window losing focus, resets the reveal.
   const leave = (e?: Event) => { if ((e as PointerEvent | undefined)?.pointerType === "touch") return; reset(); };
 
   const optsPassive = { passive: true } as const;
   window.addEventListener("pointermove", move, optsPassive);
   window.addEventListener("pointerdown", move, optsPassive); // touch: a touch starts the reveal
+  window.addEventListener("pointerup", lift, optsPassive);
+  window.addEventListener("pointercancel", lift, optsPassive);
   document.addEventListener("pointerleave", leave);
   window.addEventListener("blur", leave);
 
@@ -66,11 +68,14 @@ export function createReveal(opts: { onActivate?: () => void } = {}): RevealCont
     isOn,
     step() {
       m.x += (m.tx - m.x) * 0.14; m.y += (m.ty - m.y) * 0.14;
-      if (m.leaving) { m.k -= 1 / 10; if (m.k <= 0) reset(); } // ~10 frames, about 160 ms
+      if (m.leaving) { m.k -= 1 / 40; if (m.k <= 0) reset(); } // ~10 frames, about 160 ms
     },
     dispose() {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerdown", move);
+      window.removeEventListener("pointerup", lift);
+      window.removeEventListener("pointercancel", lift);
+      window.clearTimeout(release);
       document.removeEventListener("pointerleave", leave);
       window.removeEventListener("blur", leave);
       if (active === controller) active = null;

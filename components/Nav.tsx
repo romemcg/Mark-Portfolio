@@ -52,7 +52,7 @@ export function Nav() {
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="wrap grid max-h-[calc(100dvh-4rem)] gap-1 overflow-y-auto pb-4 md:hidden">
-          {[{ href: "/", label: "Home" }, ...links, { href: "/hiring-manager/", label: "For hiring managers" }, { href: "/technical/", label: "For technical leaders" }, { href: "/lab/", label: "Product lab" }, { href: "/evidence/", label: "Evidence library" }, { href: "/recommendations/", label: "Recommendations" }, { href: "/now/", label: "Now" }].map((l) => (
+          {[{ href: "/", label: "Home" }, ...links, { href: "/hiring-manager/", label: "For hiring managers" }, { href: "/technical/", label: "For technical leaders" }, { href: "/lab/", label: "Product lab" }].map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg hover:bg-ink/10">{l.label}</Link>
           ))}
         </nav>
