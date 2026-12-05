@@ -5,9 +5,9 @@ import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 
 export function Footer() {
   const cols: [string, [string, string][]][] = [
-    ["Work", [["/projects/", "Projects"], ["/case-studies/", "Case studies"], ["/career/", "Career"]]],
-    ["Person", [["/about/", "About"], ["/now/", "Now"], ["/recommendations/", "Recommendations"]]],
-    ["Hiring", [["/recruiter/", "Recruiter view"], ["/hiring-manager/", "Hiring managers"], ["/technical/", "Technical leaders"], ["/lab/", "Product lab"], ["/evidence/", "Evidence library"], ["/contact/", "Contact"]]],
+    ["Work", [["/projects/", "Projects"], ["/case-studies/", "Case studies"], ["/lab/", "Product lab"]]],
+    ["Person", [["/about/", "About"], ["/career/", "Career"], ["/contact/", "Contact"]]],
+    ["Hiring", [["/recruiter/", "Recruiter view"], ["/hiring-manager/", "Hiring managers"], ["/technical/", "Technical leaders"]]],
   ];
   return (
     <footer className="relative mt-24 border-t border-line/10 bg-bg/70 py-14 backdrop-blur">

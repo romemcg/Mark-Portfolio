@@ -13,7 +13,7 @@ export type Ambient = { x: number; y: number; rx: number; ry: number; k: number 
 
 export type Twin = {
   render(m: RevealState, tMs: number, amb: Ambient): void;
-  setScrim(rects: number[][]): void; // viewport CSS px [x, y, w, h] of hero text lines
+  setScrim(rects: number[][]): void; // viewport CSS px [x, y, w, h] of protected content zones
   fade(): number; // 0..1 reveal fade-in, shared with the CSS text layer
   resize(w: number, h: number): void;
   setTheme(): void;
@@ -31,27 +31,23 @@ float field(vec2 p){
   float e = pow(1.0 - smoothstep(0.0, 1.0, q), 1.25) * uAk;
   return 1.0 - (1.0 - f) * (1.0 - e);
 }`;
+// Final environment alpha = reveal field x content protection. Protection multiplies the mask itself (not an overlay
+// drawn on top), so no pointer, touch, focus or scroll state can lift the city above the page content.
+const MAX_RECTS = 32;
 const MASK_FRAG = /* glsl */ `${FIELD}
-void main(){
-  float a = field(gl_FragCoord.xy);
-  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-  gl_FragColor = vec4(0.0, 0.0, 0.0, clamp(a + n * step(0.002, a) / 255.0, 0.0, 1.0));
-}`;
-
-// Text clearing: a widely feathered wash in the page colour behind hero text, only where the environment is present.
-const MAX_RECTS = 6;
-const SCRIM_FRAG = /* glsl */ `${FIELD}
-uniform float uS; uniform vec2 uEdge; uniform vec3 uCol; uniform vec4 uRect[${MAX_RECTS}];
+uniform float uS; uniform vec2 uEdge; uniform int uN; uniform vec4 uRect[${MAX_RECTS}];
 void main(){
   vec2 p = gl_FragCoord.xy;
   float m = 0.0;
   for (int i = 0; i < ${MAX_RECTS}; i++) {
+    if (i >= uN) break;
     vec2 q = abs(p - uRect[i].xy) - uRect[i].zw + uEdge.y;
     float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uEdge.y;
-    m = max(m, 1.0 - smoothstep(-uEdge.x, uEdge.x, sd));
+    m = max(m, 1.0 - smoothstep(-0.35 * uEdge.x, uEdge.x, sd));
   }
-  float a = uS * m * smoothstep(0.0, 0.35, field(p));
-  gl_FragColor = vec4(uCol * a, a);
+  float a = field(p) * (1.0 - uS * m);
+  float n = fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+  gl_FragColor = vec4(0.0, 0.0, 0.0, clamp(a + n * step(0.002, a) / 255.0, 0.0, 1.0));
 }`;
 
 export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
@@ -100,7 +96,11 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
   // ---- mask quad
   const maskScene = new THREE.Scene();
   const maskCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const field = { uC: { value: new THREE.Vector2() }, uR: { value: 1 }, uFade: { value: 0 }, uA: { value: new THREE.Vector4() }, uAk: { value: 0 } };
+  const rectU = Array.from({ length: MAX_RECTS }, () => new THREE.Vector4(-1e5, -1e5, 0, 0));
+  const field = {
+    uC: { value: new THREE.Vector2() }, uR: { value: 1 }, uFade: { value: 0 }, uA: { value: new THREE.Vector4() }, uAk: { value: 0 },
+    uS: { value: 0.9 }, uEdge: { value: new THREE.Vector2(72, 40) }, uN: { value: 0 }, uRect: { value: rectU },
+  };
   const maskMat = new THREE.ShaderMaterial({
     uniforms: field,
     vertexShader: "void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }",
@@ -112,21 +112,6 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
   const maskGeo = new THREE.PlaneGeometry(2, 2);
   maskScene.add(new THREE.Mesh(maskGeo, maskMat));
 
-  // ---- text scrim quad (drawn after the mask, premultiplied-over, alpha channel composited normally)
-  const scrimScene = new THREE.Scene();
-  const rectU = Array.from({ length: MAX_RECTS }, () => new THREE.Vector4(-1e5, -1e5, 0, 0));
-  const scrimMat = new THREE.ShaderMaterial({
-    uniforms: {
-      ...field, uS: { value: 0.8 },
-      uEdge: { value: new THREE.Vector2(56, 40) }, uCol: { value: new THREE.Vector3() }, uRect: { value: rectU },
-    },
-    vertexShader: "void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }",
-    fragmentShader: SCRIM_FRAG,
-    depthTest: false, depthWrite: false, transparent: true,
-    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation,
-    blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
-  });
-  scrimScene.add(new THREE.Mesh(maskGeo, scrimMat));
   let scrimRects: number[][] = [];
   const setScrim = (r: number[][]) => { scrimRects = r; };
 
@@ -164,8 +149,7 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
     scene.environmentIntensity = pal.envI;
     city.recolor(pal); traffic.cars.recolor(pal); overlay.setPalette(pal, accent, skyC);
     const bg = readVar("--bg", [7, 14, 28]);
-    scrimMat.uniforms.uCol.value.set(bg[0] / 255, bg[1] / 255, bg[2] / 255);
-    scrimMat.uniforms.uS.value = pal.dark ? 0.7 : 0.82;
+    field.uS.value = pal.dark ? 0.88 : 0.9; // theme specific protection strength
     (scene.fog as THREE.Fog).color.setRGB(bg[0] / 255, bg[1] / 255, bg[2] / 255, THREE.SRGBColorSpace);
     renderer.shadowMap.needsUpdate = true; // shadows are static; re-render them once
     last = 0;
@@ -229,14 +213,10 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
     field.uFade.value = m.x > -999 ? fade * Math.max(0, m.k) * (pal.dark ? 0.95 : 0.8) : 0;
     field.uA.value.set(amb.x * pr, (H - amb.y) * pr, amb.rx * pr, amb.ry * pr);
     field.uAk.value = amb.k * (pal.dark ? 0.72 : 0.62);
+    const n = Math.min(MAX_RECTS, scrimRects.length);
+    for (let i = 0; i < n; i++) { const [x, y, w, h] = scrimRects[i]; rectU[i].set((x + w / 2) * pr, (H - (y + h / 2)) * pr, (w / 2) * pr, (h / 2) * pr); }
+    field.uN.value = n; field.uEdge.value.set(72 * pr, 36 * pr);
     renderer.render(maskScene, maskCam);
-    const su = scrimMat.uniforms, n = Math.min(MAX_RECTS, scrimRects.length);
-    for (let i = 0; i < MAX_RECTS; i++) {
-      if (i < n) { const [x, y, w, h] = scrimRects[i]; rectU[i].set((x + w / 2) * pr, (H - (y + h / 2)) * pr, (w / 2) * pr, (h / 2) * pr); }
-      else rectU[i].set(-1e5, -1e5, 0, 0);
-    }
-    su.uEdge.value.set(56 * pr, 40 * pr);
-    if (n > 0) renderer.render(scrimScene, maskCam);
     renderer.setScissorTest(false);
   };
 
@@ -251,7 +231,7 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
     stats: () => ({ pr, frameMs: ema, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, active: on }),
     dispose() {
       canvas.removeEventListener("webglcontextlost", onLost);
-      city.dispose(); traffic.dispose(); overlay.dispose(); maskGeo.dispose(); maskMat.dispose(); scrimMat.dispose();
+      city.dispose(); traffic.dispose(); overlay.dispose(); maskGeo.dispose(); maskMat.dispose(); 
       envTex?.dispose(); sun.shadow.map?.dispose();
       renderer.dispose(); renderer.forceContextLoss();
     },

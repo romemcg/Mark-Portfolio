@@ -6,10 +6,10 @@ import { capabilities, caseStudies, projects, roles, site } from "@/content/data
 type Cmd = { group: string; label: string; hint: string; href: string; keys: string; hard?: boolean };
 const pages: [string, string, string][] = [
   ["Recruiter view", "/recruiter/", "hire cv resume summary qualifications"],
-  ["For hiring managers", "/hiring-manager/", "decisions results"], ["For technical leaders", "/technical/", "architecture engineering"], ["Product lab", "/lab/", "demo iot vehicle maintenance prioritisation"], ["Evidence library", "/evidence/", "prd roadmap raid documentation"],
+  ["For hiring managers", "/hiring-manager/", "decisions results"], ["For technical leaders", "/technical/", "architecture engineering"], ["Product lab", "/lab/", "demo iot vehicle maintenance prioritisation"],
   ["Home", "/", "start"], ["Projects", "/projects/", "work products"], ["Case studies", "/case-studies/", "decisions"],
-  ["Career timeline", "/career/", "experience history"], ["About", "/about/", "story"], ["Now", "/now/", "learning building"],
-  ["Recommendations", "/recommendations/", "references testimonials"], ["Contact", "/contact/", "email phone"],
+  ["Career timeline", "/career/", "experience history"], ["About", "/about/", "story"], ["Now", "/about/#now", "learning building"],
+  ["Recommendations", "/about/#recommendations", "references testimonials"], ["Contact", "/contact/", "email phone"],
 ];
 const commands: Cmd[] = [
   { group: "Actions", label: "Download CV (PDF)", hint: "PDF", href: "/Mark-Gomez-CV.pdf", keys: "resume cv download", hard: true },
@@ -20,7 +20,7 @@ const commands: Cmd[] = [
   ...caseStudies.map((c) => ({ group: "Case studies", label: c.title, hint: c.category, href: `/case-studies/${c.slug}/`, keys: `${c.blurb} ${c.context}` })),
   ...projects.map((p) => ({ group: "Projects", label: p.name, hint: p.type, href: `/projects/${p.slug}/`, keys: `${p.blurb} ${p.tech.join(" ")}` })),
   ...roles.map((r) => ({ group: "Experience", label: r.company, hint: r.dates, href: "/career/", keys: `${r.title} ${r.bullets.join(" ")} ${r.tools.join(" ")}` })),
-  ...capabilities.map((c) => ({ group: "Capabilities", label: c.name, hint: c.short, href: "/#ecosystem", keys: c.evidence.join(" ") })),
+  ...capabilities.map((c) => ({ group: "Capabilities", label: c.name, hint: c.short, href: "/career/#ecosystem", keys: c.evidence.join(" ") })),
 ];
 
 export const openPalette = () => window.dispatchEvent(new Event("open-palette"));

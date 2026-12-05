@@ -84,7 +84,7 @@ export function TechBackground() {
         d.x += (d.ox + (dx / dist) * push - d.x) * 0.18;
         d.y += (d.oy + (dy / dist) * push - d.y) * 0.18;
         const scan = 0.5 + 0.5 * Math.sin(t * 0.0009 - (d.ox + d.oy) * 0.006);
-        const a = 0.05 + scan * 0.04 + k * (twin ? 0.32 : 0.75);
+        const a = 0.05 + scan * 0.04 + k * (twin ? 0.2 : 0.75);
         ctx.fillStyle = `rgb(${rgb} / ${a})`;
         ctx.beginPath(); ctx.arc(d.x, d.y, 1.1 + k * 2.6, 0, 6.2832); ctx.fill();
       }
@@ -104,7 +104,7 @@ export function TechBackground() {
         for (const n of [r, b]) {
           const j = n === r ? i + 1 : i + cols;
           if (!n || (n === r && (i + 1) % cols === 0) || inf[j] < 0.12) continue;
-          ctx.strokeStyle = `rgb(${rgb} / ${Math.min(inf[i], inf[j]) * 0.55})`;
+          ctx.strokeStyle = `rgb(${rgb} / ${Math.min(inf[i], inf[j]) * (twin ? 0.2 : 0.55)})`;
           ctx.beginPath(); ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(n.x, n.y); ctx.stroke();
         }
       }

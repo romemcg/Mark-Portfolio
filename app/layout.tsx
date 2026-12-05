@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { TechBackground } from "@/components/TechBackground";
 import { Nav } from "@/components/Nav";
-import { CaseStudyBanner } from "@/components/CaseStudyBanner";
+import { ViewTransitions } from "@/components/ViewTransitions";
 import { Footer } from "@/components/Footer";
 import { Spotlight } from "@/components/Spotlight";
 import { CommandPalette } from "@/components/CommandPalette";
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <Providers>
-          <CaseStudyBanner />
+          <ViewTransitions />
           <Nav />
           <TechBackground />
           <main id="main">{children}</main>

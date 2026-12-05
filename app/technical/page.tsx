@@ -37,7 +37,7 @@ export default function Technical() {
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {builds.map((b) => <Link key={b.name} href={b.href} className="card block p-6"><Maturity level={b.level} /><h3 className="display mt-3 text-2xl">{b.name}</h3><p className="mt-2 text-sm leading-relaxed">{b.fact}</p><p className="mono mt-3 text-xs text-soft">{b.stack}</p></Link>)}
         </div>
-        <div className="mt-6 flex flex-wrap gap-3"><Link href="/lab/" className="btn btn-ghost">Try the product lab</Link><Link href="/evidence/" className="btn btn-ghost">Evidence library</Link></div>
+        <div className="mt-6 flex flex-wrap gap-3"><Link href="/lab/" className="btn btn-ghost">Try the product lab</Link><Link href="/projects/likaro/" className="btn btn-ghost">Read full product requirements</Link></div>
       </section>
       <HireCta />
     </>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { CareerJourney } from "@/components/CareerJourney";
+import { Constellation } from "@/components/Constellation";
 import { certs } from "@/content/data";
 
 export const metadata: Metadata = { title: "Career", description: "Interactive career timeline: experience, education and credentials.", alternates: { canonical: "/career/" } };
@@ -15,11 +16,10 @@ export default function Career() {
         <p className="eyebrow">Credentials</p><h2 className="display sec-title">Licences and certifications.</h2>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{certs.map((c) => <li key={c} className="card p-4 text-sm leading-relaxed">{c}</li>)}</ul>
       </section>
-      <section id="recruiter" className="wrap sec scroll-mt-20">
-        <div className="card flex flex-col items-start justify-between gap-5 p-7 md:flex-row md:items-center">
-          <div><h2 className="display text-3xl">Short on time?</h2><p className="mt-2 text-soft">Impact, qualifications, projects and CV on one screen.</p></div>
-          <Link href="/recruiter/" className="btn btn-accent !px-6 !py-3">Open the Recruiter view <span aria-hidden>→</span></Link>
-        </div>
+      <section id="ecosystem" className="wrap sec scroll-mt-20">
+        <p className="eyebrow">Capabilities</p><h2 className="display sec-title">A web of what connects.</h2><p className="sec-lead">Select a capability to see where it shows up in my work.</p>
+        <div className="mt-10"><Constellation /></div>
+        <Link href="/projects/" className="btn btn-ghost mt-8">See the projects behind these <span aria-hidden>→</span></Link>
       </section>
     </>
   );

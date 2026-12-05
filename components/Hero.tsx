@@ -1,9 +1,9 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { identity } from "@/content/data";
+import { Portrait } from "@/components/Portrait";
 import { proof } from "@/content/recruiting";
 
 // data-twin-line marks the text the 3D layer gently clears a soft pocket behind (lib/twin/ink.ts).
@@ -24,8 +24,6 @@ function HeroText({ i }: { i: number }) {
     </>
   );
 }
-
-const domains = ["Product Management", "AI", "IoT and AIoT", "Digital Twins", "Smart Cities"];
 
 export function Hero() {
   const [i, setI] = useState(0);
@@ -49,25 +47,13 @@ export function Hero() {
           <dl className="rise mx-auto mt-8 grid max-w-xl grid-cols-3 gap-3 lg:mx-0" style={{ animationDelay: ".42s" }} data-twin-line="">
             {proof.map((p) => <div key={p.value} className="border-l-2 border-accent/60 pl-3 text-left"><dt className="display text-xl sm:text-2xl">{p.value}</dt><dd className="text-[.7rem] leading-snug text-soft">{p.label}, {p.where}</dd></div>)}
           </dl>
-          <ul className="rise mt-7 flex flex-wrap justify-center gap-2 lg:justify-start" style={{ animationDelay: ".5s" }} aria-label="Focus areas">
-            {domains.map((d) => <li key={d} className="chip mono !text-[.68rem]">{d}</li>)}
-          </ul>
         </div>
         <div className="rise mx-auto w-full max-w-sm" style={{ animationDelay: ".2s" }}>
-          <div className="glass console">
-            <div className="console-photo">
-              <span aria-hidden className="console-scan" />
-              <Image src="/img/mark.webp" alt="Portrait of Mark Gomez" width={600} height={600} priority className="h-full w-full object-cover object-[50%_15%]" />
-              <div className="absolute inset-x-4 bottom-4 z-10">
-                <p className="display text-2xl">Mark Jerome Gomez</p>
-                <p className="mt-1 text-sm text-soft">Engineer by training, product leader by practice</p>
-              </div>
-            </div>
-            <dl className="grid grid-cols-3 gap-px overflow-hidden pt-2 text-center">
-              {[["~6 yrs", "experience"], ["MBA", "with Distinction"], ["ECE", "licensed engineer"]].map(([v, l]) => (
-                <div key={l} className="px-2 py-2"><dt className="sr-only">{l}</dt><dd><span className="display block text-xl text-accent">{v}</span><span className="mono block text-[.6rem] uppercase tracking-wider text-soft">{l}</span></dd></div>
-              ))}
-            </dl>
+          <Portrait />
+          <div className="mt-9 text-center">
+            <p className="display text-2xl">Mark Jerome Gomez</p>
+            <p className="mt-1 text-sm text-soft">Engineer by training, product leader by practice</p>
+            <p className="mono mt-3 text-[.68rem] uppercase tracking-wider text-soft">~6 yrs · MBA with Distinction · Licensed ECE</p>
           </div>
         </div>
       </div>
