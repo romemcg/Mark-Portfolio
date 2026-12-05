@@ -3,7 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/content/data";
+import { Maturity } from "@/components/Maturity";
+import { caseLevel } from "@/content/recruiting";
 import { Reveal } from "@/components/Reveal";
+import { SectionRail } from "@/components/SectionRail";
+import { NextUp } from "@/components/NextUp";
 import { FlowDiagram } from "@/components/FlowDiagram";
 
 export function generateStaticParams() { return caseStudies.map((c) => ({ slug: c.slug })); }
@@ -15,16 +19,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const c = caseStudies.find((x) => x.slug === slug);
   if (!c) notFound();
-  const Sec = ({ t, children }: { t: string; children: React.ReactNode }) => <Reveal><section className="border-t border-line/10 py-8"><h2 className="display text-2xl">{t}</h2><div className="prose-s mt-3">{children}</div></section></Reveal>;
+  const Sec = ({ t, children }: { t: string; children: React.ReactNode }) => <Reveal><section data-rail={t} className="scroll-mt-24 border-t border-line/10 py-8"><h2 className="display text-2xl">{t}</h2><div className="prose-s mt-3">{children}</div></section></Reveal>;
   const ul = (a: string[]) => <ul>{a.map((x) => <li key={x}>{x}</li>)}</ul>;
+  const next = caseStudies[(caseStudies.indexOf(c) + 1) % caseStudies.length];
   return (
     <article className="wrap max-w-3xl pb-10 pt-16 md:pt-24">
       <Link href="/case-studies/" className="text-sm text-soft hover:text-accent">← All case studies</Link>
       <p className="eyebrow mt-6">{c.category}</p>
+      <div className="my-3"><Maturity level={caseLevel[c.slug]} /></div>
       <div className="mb-8"><ProjectCover index={caseStudies.indexOf(c) + 1} tech={[]} title={c.title} slug={c.slug} /></div>
       <h1 className="display mt-2 text-[clamp(2.2rem,6vw,3.8rem)]">{c.title}</h1>
       <p className="mt-3 text-soft">{c.context}</p>
       {c.studio && <div className="mt-6 rounded-2xl border border-line/10 bg-tint p-5"><p className="eyebrow">My role</p><p className="mt-2 text-sm text-ink">{c.studio.role}</p></div>}
+      <div className="card mt-8 grid gap-5 p-6 sm:grid-cols-2">
+        <div><p className="mono text-[.68rem] uppercase tracking-widest text-accent">In short</p><p className="mt-2 text-sm leading-relaxed">{c.blurb}</p></div>
+        <div><p className="mono text-[.68rem] uppercase tracking-widest text-accent">Outcome</p><p className="mt-2 text-sm leading-relaxed">{c.outcome[0]}</p></div>
+      </div>
       <div className="mt-8">
         <Reveal><div className="mb-2 rounded-[1.5rem] bg-tint p-5 md:p-8"><FlowDiagram steps={c.flow} /></div></Reveal>
         <Sec t="The problem"><p>{c.problem}</p></Sec>
@@ -43,6 +53,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         <Sec t="What I took from it"><p>{c.learned}</p></Sec>
         {c.studio && <Sec t="Future roadmap">{ul(c.studio.roadmap)}</Sec>}
       </div>
+      <SectionRail />
+      <NextUp label="Next case study" title={next.title} text={next.blurb} href={`/case-studies/${next.slug}/`} />
     </article>
   );
 }

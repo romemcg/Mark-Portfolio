@@ -59,12 +59,15 @@ export function BuildingStage({ stageRef, state, xray, reduce, onReady }: {
     const kick = () => { if (visible && b && !raf && !disposed) raf = requestAnimationFrame(frame); };
     invalidate.current = () => { dirty = true; kick(); };
 
+    const theme = () => { b?.setTheme(document.documentElement.getAttribute("data-theme") === "light"); dirty = true; };
+    const mo = new MutationObserver(() => { theme(); kick(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const load = async () => {
       if (b || loading) return; loading = true;
       try {
         const mod = await import("@/lib/building/scene");
         if (disposed) return;
-        b = mod.createBuilding(canvas); size(); setStatus("ready"); onReady?.(true); kick();
+        b = mod.createBuilding(canvas); theme(); size(); setStatus("ready"); onReady?.(true); kick();
       } catch { setStatus("none"); onReady?.(false); }
     };
     const io = new IntersectionObserver(([e]) => {
@@ -91,7 +94,7 @@ export function BuildingStage({ stageRef, state, xray, reduce, onReady }: {
     box.addEventListener("pointerdown", down); box.addEventListener("pointermove", move); box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
 
     return () => {
-      disposed = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+      disposed = true; cancelAnimationFrame(raf); mo.disconnect(); io.disconnect(); ro.disconnect();
       document.removeEventListener("visibilitychange", onVis); window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("webglcontextlost", onLost);
       box.removeEventListener("pointerdown", down); box.removeEventListener("pointermove", move); box.removeEventListener("pointerup", up); box.removeEventListener("pointercancel", up);
@@ -108,7 +111,7 @@ export function BuildingStage({ stageRef, state, xray, reduce, onReady }: {
         {LABELS.map((l, i) => {
           const d = r[l.key];
           return (
-            <div key={l.key} ref={(el) => { labelEls.current[i] = el; }} className={`${l.small ? "hidden sm:block" : ""} absolute left-0 top-0 whitespace-nowrap rounded-lg border border-white/15 bg-[#0A162E]/85 px-2.5 py-1.5 text-[11px] leading-snug text-ink shadow-lg backdrop-blur-sm`} style={{ opacity: 0, visibility: "hidden", willChange: "transform, opacity" }}>
+            <div key={l.key} ref={(el) => { labelEls.current[i] = el; }} className={`${l.small ? "hidden sm:block" : ""} absolute left-0 top-0 whitespace-nowrap rounded-lg border border-line/15 bg-card/85 px-2.5 py-1.5 text-[11px] leading-snug text-ink shadow-lg backdrop-blur-sm`} style={{ opacity: 0, visibility: "hidden", willChange: "transform, opacity" }}>
               <div className="font-semibold text-accent">{d.title}</div>
               {d.lines.map((x) => <div key={x} className="text-soft">{x}</div>)}
             </div>

@@ -1,78 +1,76 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { identity } from "@/content/data";
+import { proof } from "@/content/recruiting";
 
-// The headline, animated subtitle and description. Rendered twice (real layer + aria-hidden white duplicate) with
-// identical markup and classes so both lay out identically. Only the real layer uses h1/p semantics.
-function HeroText({ i, ink = false }: { i: number; ink?: boolean }) {
-  const H = ink ? motion.div : motion.h1;
-  const P = ink ? motion.div : motion.p;
-  const line = ink ? {} : { "data-twin-line": "" };
+// data-twin-line marks the text the 3D layer gently clears a soft pocket behind (lib/twin/ink.ts).
+function HeroText({ i }: { i: number }) {
   return (
     <>
-      <H initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }} className="display mx-auto mt-8 max-w-4xl text-[clamp(2.4rem,7vw,4.6rem)]" {...line}>
+      <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }} className="display mt-6 text-[clamp(2.9rem,8vw,5.6rem)] !leading-none" data-twin-line="">
         Hi, I&apos;m Mark.
-        <span className="relative mt-1 block h-[1.15em] overflow-hidden" aria-live="off">
+        <span className="relative mt-1 block h-[1em] overflow-hidden lg:h-[.95em]" aria-live="off">
           <AnimatePresence mode="wait">
-            <motion.span key={i} initial={{ opacity: 0, y: "60%" }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: "-60%" }} transition={{ duration: 0.4 }} className="grad absolute inset-x-0 top-0 block whitespace-nowrap pb-2 text-[0.7em] min-[430px]:text-[0.85em] sm:text-[1em]" {...line}>{identity[i]}</motion.span>
+            <motion.span key={i} initial={{ opacity: 0, y: "60%" }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: "-60%" }} transition={{ duration: 0.4 }} className="grad absolute inset-x-0 top-0 block whitespace-nowrap pb-2 text-[clamp(1.7rem,7vw,2.6rem)] sm:text-[.72em] lg:text-[.64em]" data-twin-line="">{identity[i]}</motion.span>
           </AnimatePresence>
         </span>
-      </H>
-      <P initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mx-auto mt-6 max-w-xl text-lg text-soft" {...line}>
-        I work at the intersection of technology, business and problem solving, and I build things to learn faster.
-      </P>
+      </motion.h1>
+      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-soft lg:mx-0" data-twin-line="">
+        I turn connected technology into products people use: AIoT platforms, digital twins and smart city programmes, from requirements through testing to adoption.
+      </motion.p>
     </>
   );
 }
 
+const domains = ["Product Management", "AI", "IoT and AIoT", "Digital Twins", "Smart Cities"];
+
 export function Hero() {
   const [i, setI] = useState(0);
-  const floatRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const onMove = (e: MouseEvent) => {
-      const el = floatRef.current;
-      if (!el) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * 2;
-      const y = (e.clientY / window.innerHeight - 0.5) * 2;
-      el.style.translate = `${x * 16}px ${y * 12}px`;
-    };
-    document.addEventListener("mousemove", onMove);
-    return () => document.removeEventListener("mousemove", onMove);
-  }, []);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((x) => (x + 1) % identity.length), 2600);
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="wrap relative pb-16 pt-14 text-center md:pb-24 md:pt-20">
-      <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} className="mx-auto hero-photo">
-        <div ref={floatRef} className="photo-float relative h-full w-full">
-          <span aria-hidden className="photo-halo" />
-          <span aria-hidden className="photo-ring" />
-          <Image src="/img/mark.webp" alt="Portrait of Mark Gomez" width={600} height={600} priority className="photo-img absolute inset-[4px] h-[calc(100%-8px)] w-[calc(100%-8px)] rounded-full object-cover object-[50%_15%]" />
+    <section className="relative" data-twin-ambient="">
+      <div aria-hidden className="gridlines" />
+      <div className="wrap relative grid items-center gap-12 pb-14 pt-9 sm:pt-14 lg:grid-cols-[1.35fr_1fr] lg:pb-20 lg:pt-20">
+        <div className="text-center lg:text-left">
+          <p className="eyebrow rise">Technical Product Manager · UAE</p>
+          <div className="relative flow-root"><HeroText i={i} /></div>
+          <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start" style={{ animationDelay: ".35s" }}>
+            <Link href="/projects/" className="btn btn-accent !px-6 !py-3.5">Explore my work <span aria-hidden>→</span></Link>
+            <Link href="/recruiter/" className="btn btn-ghost !px-6 !py-3.5">Hiring? 60 second view</Link>
+            <a href="/Mark-Gomez-CV.pdf" download className="px-2 py-2 text-sm text-soft underline decoration-accent underline-offset-4 hover:text-accent">Download CV</a>
+          </div>
+          <dl className="rise mx-auto mt-8 grid max-w-xl grid-cols-3 gap-3 lg:mx-0" style={{ animationDelay: ".42s" }} data-twin-line="">
+            {proof.map((p) => <div key={p.value} className="border-l-2 border-accent/60 pl-3 text-left"><dt className="display text-xl sm:text-2xl">{p.value}</dt><dd className="text-[.7rem] leading-snug text-soft">{p.label}, {p.where}</dd></div>)}
+          </dl>
+          <ul className="rise mt-7 flex flex-wrap justify-center gap-2 lg:justify-start" style={{ animationDelay: ".5s" }} aria-label="Focus areas">
+            {domains.map((d) => <li key={d} className="chip mono !text-[.68rem]">{d}</li>)}
+          </ul>
         </div>
-      </motion.div>
-      <div className="relative flow-root">
-        <HeroText i={i} />
-        {/* decorative white duplicate, revealed only inside the cursor/touch mask (lib/twin/ink.ts) */}
-        <div aria-hidden data-twin-ink className="twin-ink absolute inset-0 flow-root"><HeroText i={i} ink /></div>
+        <div className="rise mx-auto w-full max-w-sm" style={{ animationDelay: ".2s" }}>
+          <div className="glass console">
+            <div className="console-photo">
+              <span aria-hidden className="console-scan" />
+              <Image src="/img/mark.webp" alt="Portrait of Mark Gomez" width={600} height={600} priority className="h-full w-full object-cover object-[50%_15%]" />
+              <div className="absolute inset-x-4 bottom-4 z-10">
+                <p className="display text-2xl">Mark Jerome Gomez</p>
+                <p className="mt-1 text-sm text-soft">Engineer by training, product leader by practice</p>
+              </div>
+            </div>
+            <dl className="grid grid-cols-3 gap-px overflow-hidden pt-2 text-center">
+              {[["~6 yrs", "experience"], ["MBA", "with Distinction"], ["ECE", "licensed engineer"]].map(([v, l]) => (
+                <div key={l} className="px-2 py-2"><dt className="sr-only">{l}</dt><dd><span className="display block text-xl text-accent">{v}</span><span className="mono block text-[.6rem] uppercase tracking-wider text-soft">{l}</span></dd></div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </div>
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Link href="/projects/" className="btn btn-accent whitespace-nowrap !px-7 !py-3.5">Explore my work <span aria-hidden>→</span></Link>
-        <Link href="/about/#beyond-work" className="btn btn-ghost whitespace-nowrap !px-7 !py-3.5">Get to know me</Link>
-      </motion.div>
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mx-auto mt-8 max-w-xl">
-        <Link href="/career/" className="group flex items-center justify-between gap-4 rounded-2xl border-[1.5px] border-accent/40 bg-accent/10 px-5 py-4 text-left transition hover:border-accent hover:bg-accent/15">
-          <span><b className="block text-base">Hiring? Open the Recruiter view</b><span className="block text-sm text-soft">Experience, results, projects and contact on one page.</span></span>
-          <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-onaccent transition group-hover:translate-x-0.5">→</span>
-        </Link>
-        <a href="/Mark-Gomez-CV.pdf" download className="mt-3 inline-block text-sm text-soft underline decoration-accent underline-offset-4 transition hover:text-accent">Prefer a PDF? Download my CV</a>
-      </motion.div>
     </section>
   );
 }

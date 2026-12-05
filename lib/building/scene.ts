@@ -13,6 +13,7 @@ export type Building = {
   project(id: string): { x: number; y: number; ok: boolean } | null;
   nudge(dx: number, dy: number): void;
   maskCenter(): { x: number; y: number; r: number; k: number } | null; // canvas-local CSS px, for DOM labels
+  setTheme(light: boolean): void;
   dispose(): void;
 };
 
@@ -38,7 +39,7 @@ const FRAG = /* glsl */ `
 uniform vec3 uCol; uniform float uA; uniform float uB; uniform float uStage; uniform float uX; uniform vec4 uM;
 void main(){
   float d = length(gl_FragCoord.xy - uM.xy) / max(uM.z, 1.0);
-  float m = clamp(1.3 * (1.0 - d), 0.0, 1.0) * uM.w;
+  float m = (1.0 - smoothstep(0.1, 1.15, d)) * uM.w;
   float ma = max(m, uX);
   gl_FragColor = vec4(uCol, max(uA * uStage, min(1.0, uA * uB) * ma));
 }`;
@@ -62,7 +63,7 @@ export function createBuilding(canvas: HTMLCanvasElement): Building {
   let pr = Math.min(window.devicePixelRatio || 1, maxPR);
 
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x0a162e, 1.1));
+  const hemi = new THREE.HemisphereLight(0xbfd4ff, 0x0a162e, 1.1); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-14, 22, 16); scene.add(sun);
 
   // shared uniforms: mask (centre px, radius px, fade), global x-ray, one stage strength per layer
@@ -185,18 +186,32 @@ export function createBuilding(canvas: HTMLCanvasElement): Building {
   const gov = new FrameGovernor(() => { if (pr > 0.8) { pr = Math.max(0.8, pr - 0.25); resize(W, H); } });
 
   // state
+  let isLight = false;
   let s = 0, last = 0, time = 0, maskFade = 0, xr = 0, curSig = "", yawU = 0, pitchU = 0, anim = true;
   const tmp = new THREE.Vector3();
+  // light theme: same hues, deepened so thin lines and points read on a pale surface
+  const LIGHTEN: Record<number, number> = { 0x60a5fa: 0x1d5fd0, 0x7db4ff: 0x2f66c4, 0x2dd4bf: 0x0f8f82, 0x5eead4: 0x0d7f74, 0x38bdf8: 0x0a7fc2, 0xfbbf24: 0xc77d05, 0xf87171: 0xd23b3b, 0x34d399: 0x0f9a66, 0x7dd3fc: 0x0369a1 };
+  const tint = (hex: number) => (isLight ? LIGHTEN[hex] ?? hex : hex);
+  const darkCols = mats.map((m) => (m.uniforms.uCol.value as THREE.Color).getHex());
+  const setTheme = (light: boolean) => {
+    isLight = light;
+    mats.forEach((m, i) => (m.uniforms.uCol.value as THREE.Color).setHex(tint(darkCols[i])));
+    hemi.color.setHex(light ? 0xffffff : 0xbfd4ff); hemi.groundColor.setHex(light ? 0xb8c4da : 0x0a162e);
+    (grid.material as THREE.LineBasicMaterial).color.setHex(light ? 0x6f88b5 : 0xffffff);
+    (grid.material as THREE.Material).opacity = light ? 0.22 : 0.35;
+    curSig = "";
+  };
   const setHealth = (st: BuildingState) => {
     const sig = st.ahu3 + st.zone3b + st.chiller;
     if (sig === curSig) return; curSig = sig;
     const paint = (e: { m: THREE.MeshStandardMaterial; ed: THREE.LineSegments }, h: Health) => {
-      e.m.emissive.setHex(h === "ok" ? 0x000000 : COL[h]); e.m.emissiveIntensity = h === "ok" ? 0 : 0.55;
-      (e.ed.material as THREE.LineBasicMaterial).color.setHex(h === "ok" ? 0xdbe7ff : COL[h]);
+      e.m.emissive.setHex(h === "ok" ? 0x000000 : COL[h]);
+      e.m.color.setHex(isLight ? 0xc3d0e4 : 0x9fb2d0); e.m.emissiveIntensity = h === "ok" ? 0 : 0.55;
+      (e.ed.material as THREE.LineBasicMaterial).color.setHex(h === "ok" ? (isLight ? 0x33507f : 0xdbe7ff) : COL[h]);
     };
     paint(ahus[2], st.ahu3); paint(chiller, st.chiller);
-    z3b.uniforms.uCol.value.setHex(COL[st.zone3b]); z3bE.uniforms.uCol.value.setHex(COL[st.zone3b]);
-    const set = (i: number, h: Health) => { const c = new THREE.Color(h === "ok" ? 0x7dd3fc : COL[h]); colAttr.setXYZ(i, c.r, c.g, c.b); };
+    z3b.uniforms.uCol.value.setHex(tint(COL[st.zone3b])); z3bE.uniforms.uCol.value.setHex(tint(COL[st.zone3b]));
+    const set = (i: number, h: Health) => { const c = new THREE.Color(tint(h === "ok" ? 0x7dd3fc : COL[h])); colAttr.setXYZ(i, c.r, c.g, c.b); };
     sensorIdx3b.forEach((i) => set(i, st.zone3b)); set(ahuSensor, st.ahu3); set(chSensor, st.chiller);
     colAttr.needsUpdate = true;
   };
@@ -263,7 +278,7 @@ export function createBuilding(canvas: HTMLCanvasElement): Building {
   const onLost = (e: Event) => e.preventDefault();
   canvas.addEventListener("webglcontextlost", onLost);
   return {
-    render, resize, project, maskCenter,
+    render, resize, project, maskCenter, setTheme,
     nudge(dx, dy) { yawU = THREE.MathUtils.clamp(yawU + dx * 0.25, -38, 38); pitchU = THREE.MathUtils.clamp(pitchU + dy * 0.12, -8, 10); },
     dispose() {
       canvas.removeEventListener("webglcontextlost", onLost);

@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, caseStudies } from "@/content/data";
-import { StatusBadge } from "@/components/StatusBadge";
+import { Maturity } from "@/components/Maturity";
+import { projectLevel } from "@/content/recruiting";
 import { Reveal } from "@/components/Reveal";
 import { ProjectCover } from "@/components/ProjectCover";
 import { TechIcon } from "@/components/Icons";
 import { FlowDiagram } from "@/components/FlowDiagram";
 import { PrdSections } from "@/components/PrdSections";
 import { prds } from "@/content/prd";
+import { SectionRail } from "@/components/SectionRail";
+import { NextUp } from "@/components/NextUp";
 import { LikaroPlayground, LikaroStats } from "@/components/LikaroPlayground";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
@@ -18,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return <Reveal><section className="border-t border-line/10 py-8"><h2 className="display text-2xl">{title}</h2><div className="prose-s mt-3">{children}</div></section></Reveal>;
+  return <Reveal><section data-rail={title} className="scroll-mt-24 border-t border-line/10 py-8"><h2 className="display text-2xl">{title}</h2><div className="prose-s mt-3">{children}</div></section></Reveal>;
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,10 +31,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const kids = projects.filter((x) => x.parent === p.slug);
   const parent = p.parent ? projects.find((x) => x.slug === p.parent) : undefined;
   const list = (a?: string[]) => a && <ul>{a.map((x) => <li key={x}>{x}</li>)}</ul>;
+  const sibs = projects.filter((x) => !x.parent);
+  const next = sibs[(sibs.findIndex((x) => x.slug === (p.parent ?? p.slug)) + 1) % sibs.length];
   return (
     <article className="wrap max-w-5xl pb-10 pt-16 md:pt-24"><div className="max-w-3xl">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm"><Link href="/projects/" className="text-soft hover:text-accent">← All projects</Link>{parent && <Link href={`/projects/${parent.slug}/`} className="text-soft hover:text-accent">Part of {parent.name}</Link>}</div>
-      <div className="mt-6 flex items-center gap-3"><StatusBadge status={p.status} /><span className="text-sm text-soft">{p.period} · {p.type}</span></div>
+      <div className="mt-6 flex items-center gap-3"><Maturity level={projectLevel[p.slug]} /><span className="text-sm text-soft">{p.period} · {p.type}</span></div>
       <h1 className="display mt-3 text-[clamp(2.4rem,7vw,4.2rem)]">{p.name}</h1>
       {!p.gallery && <div className="mt-6"><ProjectCover index={projects.indexOf(p)} tech={p.tech} title={p.name} slug={p.slug} /></div>}
       <p className="mt-4 text-xl text-ink/90">{p.blurb}</p>
@@ -78,6 +83,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {!prd && p.roadmap && <Block title="What is next">{list(p.roadmap)}</Block>}
       </div>
       {prd && <PrdSections prd={prd} />}
+      <SectionRail />
       {kids.length > 0 && (
         <div className="mt-8"><h2 className="display text-2xl">Key projects</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{kids.map((c) => (
@@ -92,6 +98,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         )}
         {p.links && <Block title="Links"><ul>{p.links.map((l) => <li key={l.href}><a className="underline decoration-accent" href={l.href}>{l.label}</a></li>)}</ul></Block>}
       </div>
+      <NextUp label="Next project" title={next.name} text={next.blurb} href={`/projects/${next.slug}/`} />
     </article>
   );
 }

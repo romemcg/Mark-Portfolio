@@ -21,7 +21,7 @@ export function LogoStrip() {
           <a key={id} href={urls[id]} target="_blank" rel="noopener noreferrer" aria-label={`${n} website`} className="group relative flex flex-col items-center gap-2.5 transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5">
             <Logo id={id} name={n} size={72} />
             <span className="text-xs font-medium text-soft">{n.replace(" Electro-Mechanics", "").replace(" Properties", "").replace(" Group", "")}</span>
-            <span role="tooltip" className="card pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-3 w-64 -translate-x-1/2 translate-y-1 p-4 text-left opacity-0 shadow-xl transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+            <span role="tooltip" className="card pointer-events-none invisible !absolute hidden md:block bottom-full left-1/2 z-20 mb-3 w-64 -translate-x-1/2 translate-y-1 p-4 text-left opacity-0 shadow-xl transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
               <span className="block text-sm font-semibold text-ink">{n}</span>
               <span className="mt-1 block text-xs leading-relaxed text-ink/90">{about[id].what}</span>
               <span className="mt-2 block text-xs font-medium text-accent">{about[id].role}</span>

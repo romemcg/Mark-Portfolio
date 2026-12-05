@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Tag, type TagKind } from "./Tag";
 
 type Tab = { id: string; label: string; tag: TagKind; body: React.ReactNode };
-const li = "rounded-xl bg-white/5 p-3 text-[15px] leading-relaxed text-ink/90";
+const li = "rounded-xl bg-ink/5 p-3 text-[15px] leading-relaxed text-ink/90";
 
 const TABS: Tab[] = [
   {
@@ -58,7 +58,7 @@ export function Foundations() {
         {TABS.map((x, k) => (
           <button key={x.id} role="tab" id={`tab-${x.id}`} aria-selected={k === i} aria-controls={`panel-${x.id}`} tabIndex={k === i ? 0 : -1} type="button" onClick={() => setI(k)}
             onKeyDown={(e) => { if (e.key === "ArrowRight") setI((i + 1) % TABS.length); if (e.key === "ArrowLeft") setI((i + TABS.length - 1) % TABS.length); }}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${k === i ? "border-accent bg-accent/15 text-accent" : "border-white/15 text-soft hover:text-ink"}`}>{x.label}</button>
+            className={`rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${k === i ? "border-accent bg-accent/15 text-accent" : "border-line/15 text-soft hover:text-ink"}`}>{x.label}</button>
         ))}
       </div>
       <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} className="mt-4">

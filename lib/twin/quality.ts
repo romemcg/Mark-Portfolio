@@ -14,8 +14,8 @@ export type Quality = {
 export function pickQuality(): Quality {
   const mobile = typeof window !== "undefined" && (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
   return mobile
-    ? { mobile, maxPR: 1.25, minPR: 0.7, antialias: false, shadowSize: 2048, env: false, carSpacing: [80, 130], treeSpacing: 30, lampSpacing: 44, sensors: 70, extent: 6, ppu: 2.0 }
-    : { mobile, maxPR: 1.5, minPR: 0.7, antialias: true, shadowSize: 3072, env: true, carSpacing: [56, 90], treeSpacing: 18, lampSpacing: 26, sensors: 130, extent: 7, ppu: 2.3 };
+    ? { mobile, maxPR: 1.75, minPR: 0.85, antialias: true, shadowSize: 2048, env: false, carSpacing: [80, 130], treeSpacing: 30, lampSpacing: 44, sensors: 70, extent: 6, ppu: 2.0 }
+    : { mobile, maxPR: 2, minPR: 1, antialias: true, shadowSize: 4096, env: true, carSpacing: [56, 90], treeSpacing: 18, lampSpacing: 26, sensors: 130, extent: 7, ppu: 2.3 };
 }
 
 // Adaptive pixel ratio: if frames get slow while the reveal is active, drop resolution a step.
