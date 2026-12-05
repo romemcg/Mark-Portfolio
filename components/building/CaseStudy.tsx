@@ -83,10 +83,10 @@ export function CaseStudy() {
         <Link href="/case-studies/" className="text-sm text-soft hover:text-ink">&larr; All case studies</Link>
         <div className="flex flex-wrap gap-2">
           <button type="button" aria-pressed={xray} onClick={() => setXray((v) => !v)} disabled={!webgl}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-40 ${xray ? "border-accent bg-accent/15 text-accent" : "border-white/20 text-ink/90 hover:border-accent"}`}>
+            className={`rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-40 ${xray ? "border-accent bg-accent/15 text-accent" : "border-line/20 text-ink/90 hover:border-accent"}`}>
             {xray ? "Hide operational layer" : "Show operational layer"}
           </button>
-          <button type="button" aria-pressed={paused} onClick={() => setPaused((v) => !v)} className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-ink/90 transition hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          <button type="button" aria-pressed={paused} onClick={() => setPaused((v) => !v)} className="rounded-full border border-line/20 px-4 py-2 text-sm font-semibold text-ink/90 transition hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
             {paused ? "Resume motion" : "Pause motion"}
           </button>
         </div>
@@ -95,7 +95,7 @@ export function CaseStudy() {
       <div className="flex flex-col gap-x-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* pinned stage: top on mobile, right column on desktop */}
         <div className="sticky top-16 z-10 order-1 lg:static lg:z-auto lg:order-2">
-          <div ref={stickyRef} className="h-[42svh] min-h-[250px] border-b border-white/10 bg-[#070E1C] lg:sticky lg:top-16 lg:h-[calc(100svh-5rem)] lg:rounded-3xl lg:border lg:bg-[#070E1C]/55">
+          <div ref={stickyRef} className="h-[42svh] min-h-[250px] border-b border-line/10 viewport3d lg:sticky lg:top-16 lg:h-[calc(100svh-5rem)] lg:rounded-3xl lg:border ">
             <BuildingStage stageRef={stageRef} state={state} xray={xray} reduce={reduce} onReady={setWebgl} />
             <p className="pointer-events-none absolute bottom-3 left-4 right-4 text-[11px] leading-snug text-soft">
               <span className="hidden [@media(hover:hover)]:inline">Move your cursor over the building to reveal the hidden operational layer. Drag to look around.</span>
@@ -120,7 +120,7 @@ export function CaseStudy() {
 
           {STEPS.map((s, i) => (
             <section key={s.n} data-step={i + 1} aria-labelledby={`st-${s.n}`} className="flex min-h-[62svh] items-center py-6 lg:min-h-[80svh]">
-              <div className="rounded-2xl border border-white/10 bg-[#0A162E]/85 p-5 backdrop-blur-sm sm:p-6">
+              <div className="rounded-2xl border border-line/10 bg-card/85 p-5 backdrop-blur-sm sm:p-6">
                 <div className="flex flex-wrap items-center gap-2"><span className="eyebrow">Stage {s.n}</span>{s.tags.map((t) => <Tag key={t} kind={t} />)}</div>
                 <h2 id={`st-${s.n}`} className="display mt-2 text-2xl sm:text-3xl">{s.title}</h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink/90">{s.body}</p>
@@ -142,7 +142,7 @@ export function CaseStudy() {
       {/* quick stage navigation, keyboard friendly */}
       <nav aria-label="Jump to stage" className="mx-auto mt-2 flex flex-wrap justify-center gap-2 pb-6 text-xs">
         {["Intro", "Assets", "Telemetry", "Context", "Anomaly", "Reasoning", "Action", "Scenario"].map((l, i) => (
-          <button key={l} type="button" onClick={() => jump(i)} className="rounded-full border border-white/15 px-3 py-1.5 text-soft transition hover:border-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">{l}</button>
+          <button key={l} type="button" onClick={() => jump(i)} className="rounded-full border border-line/15 px-3 py-1.5 text-soft transition hover:border-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">{l}</button>
         ))}
       </nav>
 
@@ -157,7 +157,7 @@ export function CaseStudy() {
         <h2 id="how" className="display text-2xl sm:text-3xl">How to read this study</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {([["industry", "Established and publicly documented."], ["author", "My own conceptual reasoning."], ["simulated", "Invented for explanation, not a measurement or a deployed solution."], ["proposed", "A design consideration I suggest, not an existing product."]] as [TagKind, string][]).map(([k, t]) => (
-            <div key={k} className="rounded-xl bg-white/5 p-3 text-sm text-ink/90"><Tag kind={k} /><p className="mt-2">{t}</p></div>
+            <div key={k} className="rounded-xl bg-ink/5 p-3 text-sm text-ink/90"><Tag kind={k} /><p className="mt-2">{t}</p></div>
           ))}
         </div>
       </section>
@@ -172,7 +172,7 @@ export function CaseStudy() {
             ["Terminus Group", "Oct 2025 to Aug 2026", "Product Manager, Enterprise AI and IoT Platforms", "AIoT and smart city platform strategy, connected product requirements, solution evaluation and predictive maintenance use cases."],
             ["Disrupt-X", "Mar 2023 to Oct 2024", "Product Engineer, then Product Manager", "IoT platforms, connected devices, telemetry and platform workflows for facility management."],
           ].map(([o, d, r, t]) => (
-            <div key={o} className="rounded-2xl border border-white/10 bg-[#0A162E]/80 p-5 text-sm">
+            <div key={o} className="rounded-2xl border border-line/10 bg-card/80 p-5 text-sm">
               <div className="flex items-baseline justify-between gap-2"><b className="text-ink">{o}</b><span className="text-[11px] text-soft">{d}</span></div>
               <div className="mt-1 font-semibold text-accent">{r}</div><p className="mt-2 text-ink/85">{t}</p>
             </div>

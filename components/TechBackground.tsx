@@ -28,6 +28,16 @@ export function TechBackground() {
     const eligible = webgl && !nav.connection?.saveData && (nav.deviceMemory ?? 8) >= 2;
     let twin: Twin | null = null, twinState: "idle" | "loading" | "ready" | "failed" = eligible ? "idle" : "failed";
     let disposed = false, idleHandle = 0;
+    // soft environment anchored to the current page hero; fades out as the hero scrolls away
+    let hero: HTMLElement | null = null;
+    const ambient = () => {
+      if (!hero?.isConnected) hero = document.querySelector<HTMLElement>("[data-twin-ambient]");
+      const r = hero?.getBoundingClientRect();
+      if (!r || r.bottom <= 0) return { x: 0, y: 0, rx: 1, ry: 1, k: 0 };
+      const wide = w >= 1024;
+      const k = Math.min(1, Math.max(0, r.bottom / (r.height * 0.85)));
+      return { x: w * (wide ? 0.78 : 0.62), y: r.top + r.height * (wide ? 0.46 : 0.2), rx: w * (wide ? 0.62 : 1.05), ry: Math.max(360, r.height * (wide ? 0.95 : 0.55)), k };
+    };
     const loadTwin = async () => {
       if (twinState !== "idle") return;
       twinState = "loading";
@@ -74,7 +84,7 @@ export function TechBackground() {
         d.x += (d.ox + (dx / dist) * push - d.x) * 0.18;
         d.y += (d.oy + (dy / dist) * push - d.y) * 0.18;
         const scan = 0.5 + 0.5 * Math.sin(t * 0.0009 - (d.ox + d.oy) * 0.006);
-        const a = 0.05 + scan * 0.04 + k * 0.75;
+        const a = 0.05 + scan * 0.04 + k * (twin ? 0.32 : 0.75);
         ctx.fillStyle = `rgb(${rgb} / ${a})`;
         ctx.beginPath(); ctx.arc(d.x, d.y, 1.1 + k * 2.6, 0, 6.2832); ctx.fill();
       }
@@ -103,17 +113,16 @@ export function TechBackground() {
         g.addColorStop(0, `rgb(${rgb} / 0.14)`); g.addColorStop(1, `rgb(${rgb} / 0)`);
         ctx.fillStyle = g; ctx.fillRect(m.x - R, m.y - R, R * 2, R * 2);
       }
-      if (twin) twin.render(m as Parameters<Twin["render"]>[0], t);
-      ink?.update(m as Parameters<Twin["render"]>[0], twin);
+      if (twin) { ink?.update(twin); twin.render(m as Parameters<Twin["render"]>[0], t, ambient()); }
     };
     const loop = (t: number) => { if (!document.hidden) draw(t); raf = requestAnimationFrame(loop); };
     readColor(); resize();
-    const mo = new MutationObserver(() => { readColor(); twin?.setTheme(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const mo = new MutationObserver(() => { readColor(); twin?.setTheme(); if (reduce) draw(0); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     window.addEventListener("resize", resize);
     if (reduce) { draw(0); } else {
       raf = requestAnimationFrame(loop);
       // desktop: build the scene once the page is idle so the first reveal is instant (touch builds on first touch)
-      if (eligible && !window.matchMedia("(pointer: coarse)").matches) {
+      if (eligible && (nav.deviceMemory ?? 8) >= 4) {
         const start = () => { idleHandle = window.setTimeout(() => { if ("requestIdleCallback" in window) (window as Window).requestIdleCallback(() => void loadTwin(), { timeout: 4000 }); else void loadTwin(); }, 1800); };
         if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
       }

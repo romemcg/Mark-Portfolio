@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { INK_R0, REVEAL_RADIUS, SCRIM_R1, type RevealState } from "./reveal";
+import { REVEAL_RADIUS, type RevealState } from "./reveal";
 import { pickQuality, FrameGovernor, type Quality } from "./quality";
 import { DARK, LIGHT, isDark, readVar, type Palette } from "./palette";
 import { applyPalette, createUniforms, type Uniforms } from "./materials";
@@ -8,8 +8,11 @@ import { buildCity, type CityData } from "./city";
 import { Traffic } from "./traffic";
 import { Overlay } from "./overlay";
 
+// Always-on environment behind a hero: centre and radii in viewport CSS px, k = 0..1 visibility.
+export type Ambient = { x: number; y: number; rx: number; ry: number; k: number };
+
 export type Twin = {
-  render(m: RevealState, tMs: number): void;
+  render(m: RevealState, tMs: number, amb: Ambient): void;
   setScrim(rects: number[][]): void; // viewport CSS px [x, y, w, h] of hero text lines
   fade(): number; // 0..1 reveal fade-in, shared with the CSS text layer
   resize(w: number, h: number): void;
@@ -18,33 +21,36 @@ export type Twin = {
   dispose(): void;
 };
 
-// Screen-space reveal mask. The scene is drawn only inside a scissor box around the pointer and
-// then multiplied by the same falloff the original glyph layer used (alpha = min(1, 1.3 * (1 - d/R))).
-const MASK_FRAG = /* glsl */ `
-uniform vec2 uC; uniform float uR; uniform float uFade;
+// Screen-space compositing mask. Two soft fields, combined like light: a wide ambient environment anchored to the
+// hero and a focus pool that follows the pointer. Smooth falloff plus 1/255 dither avoids visible edges and banding.
+const FIELD = /* glsl */ `
+uniform vec2 uC; uniform float uR; uniform float uFade; uniform vec4 uA; uniform float uAk;
+float field(vec2 p){
+  float f = (1.0 - smoothstep(0.0, 1.0, length(p - uC) / uR)) * uFade;
+  float q = length((p - uA.xy) / max(uA.zw, vec2(1.0)));
+  float e = pow(1.0 - smoothstep(0.0, 1.0, q), 1.25) * uAk;
+  return 1.0 - (1.0 - f) * (1.0 - e);
+}`;
+const MASK_FRAG = /* glsl */ `${FIELD}
 void main(){
-  float d = length(gl_FragCoord.xy - uC) / uR;
-  float a = clamp(1.3 * (1.0 - d), 0.0, 1.0) * uFade;
-  gl_FragColor = vec4(0.0, 0.0, 0.0, a);
+  float a = field(gl_FragCoord.xy);
+  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+  gl_FragColor = vec4(0.0, 0.0, 0.0, clamp(a + n * step(0.002, a) / 255.0, 0.0, 1.0));
 }`;
 
-// Text scrim: a restrained deep-navy darkening behind the hero text lines, inside the reveal only. Same
-// radial ramp as the white text layer (INK_R0..SCRIM_R1): full strength where the text is white, fading out behind the dark text.
+// Text clearing: a widely feathered wash in the page colour behind hero text, only where the environment is present.
 const MAX_RECTS = 6;
-const SCRIM_FRAG = /* glsl */ `
-uniform vec2 uC; uniform float uR; uniform float uK; uniform float uS; uniform vec2 uEdge; uniform vec3 uCol;
-uniform vec4 uRect[${MAX_RECTS}];
+const SCRIM_FRAG = /* glsl */ `${FIELD}
+uniform float uS; uniform vec2 uEdge; uniform vec3 uCol; uniform vec4 uRect[${MAX_RECTS}];
 void main(){
   vec2 p = gl_FragCoord.xy;
-  float d = length(p - uC) / uR;
-  float g = clamp((${SCRIM_R1.toFixed(3)} - d) / ${(SCRIM_R1 - INK_R0).toFixed(3)}, 0.0, 1.0);
   float m = 0.0;
   for (int i = 0; i < ${MAX_RECTS}; i++) {
     vec2 q = abs(p - uRect[i].xy) - uRect[i].zw + uEdge.y;
     float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uEdge.y;
     m = max(m, 1.0 - smoothstep(-uEdge.x, uEdge.x, sd));
   }
-  float a = uS * m * g * uK;
+  float a = uS * m * smoothstep(0.0, 0.35, field(p));
   gl_FragColor = vec4(uCol * a, a);
 }`;
 
@@ -94,8 +100,9 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
   // ---- mask quad
   const maskScene = new THREE.Scene();
   const maskCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const field = { uC: { value: new THREE.Vector2() }, uR: { value: 1 }, uFade: { value: 0 }, uA: { value: new THREE.Vector4() }, uAk: { value: 0 } };
   const maskMat = new THREE.ShaderMaterial({
-    uniforms: { uC: { value: new THREE.Vector2() }, uR: { value: 1 }, uFade: { value: 0 } },
+    uniforms: field,
     vertexShader: "void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: MASK_FRAG,
     depthTest: false, depthWrite: false, transparent: true,
@@ -110,8 +117,8 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
   const rectU = Array.from({ length: MAX_RECTS }, () => new THREE.Vector4(-1e5, -1e5, 0, 0));
   const scrimMat = new THREE.ShaderMaterial({
     uniforms: {
-      uC: { value: new THREE.Vector2() }, uR: { value: 1 }, uK: { value: 0 }, uS: { value: 0.8 },
-      uEdge: { value: new THREE.Vector2(18, 10) }, uCol: { value: new THREE.Vector3(10 / 255, 22 / 255, 46 / 255) }, uRect: { value: rectU },
+      ...field, uS: { value: 0.8 },
+      uEdge: { value: new THREE.Vector2(56, 40) }, uCol: { value: new THREE.Vector3() }, uRect: { value: rectU },
     },
     vertexShader: "void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: SCRIM_FRAG,
@@ -144,6 +151,7 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
   };
   resize(window.innerWidth, window.innerHeight);
 
+  let last = 0;
   const setTheme = () => {
     pal = isDark() ? DARK : LIGHT;
     applyPalette(U, pal);
@@ -155,12 +163,17 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
     sun.color.set(pal.sun); sun.intensity = pal.sunI;
     scene.environmentIntensity = pal.envI;
     city.recolor(pal); traffic.cars.recolor(pal); overlay.setPalette(pal, accent, skyC);
+    const bg = readVar("--bg", [7, 14, 28]);
+    scrimMat.uniforms.uCol.value.set(bg[0] / 255, bg[1] / 255, bg[2] / 255);
+    scrimMat.uniforms.uS.value = pal.dark ? 0.7 : 0.82;
+    (scene.fog as THREE.Fog).color.setRGB(bg[0] / 255, bg[1] / 255, bg[2] / 255, THREE.SRGBColorSpace);
     renderer.shadowMap.needsUpdate = true; // shadows are static; re-render them once
+    last = 0;
   };
-  setTheme();
 
   // ---- loop state
-  let on = false, last = 0, time = 0, fade = 0, frames = 0, ema = 16;
+  setTheme();
+  let on = false, time = 0, fade = 0, frames = 0, ema = 16;
   let slowSteps = 0;
   const gov = new FrameGovernor(() => {
     if (pr > q.minPR + 0.01 && slowSteps < 4) { slowSteps++; pr = Math.max(q.minPR, pr - 0.2); resize(W, H); }
@@ -169,16 +182,21 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
 
   const clearAll = () => { renderer.setScissorTest(false); renderer.clear(true, true, true); };
 
-  const render = (m: RevealState, tMs: number) => {
-    if (!(m.x > -999)) { if (on) { clearAll(); on = false; } return; }
-    if (!on) { on = true; fade = 0; last = tMs; gov.reset(); }
-    const dt = Math.min(0.05, Math.max(0.001, (tMs - last) / 1000)); last = tMs; time += dt; frames++;
-    ema += (dt * 1000 - ema) * 0.1;
-    gov.tick(dt);
-    fade = Math.min(1, fade + dt / 0.16);
+  const render = (m: RevealState, tMs: number, amb: Ambient) => {
+    const pointer = m.x > -999 && m.k > 0;
+    if (!pointer && amb.k < 0.01) { if (on) { clearAll(); on = false; fade = 0; } return; }
+    if (!on) { on = true; last = 0; gov.reset(); }
+    // full frame rate while the pointer is moving, about 30 fps for the ambient environment alone
+    const moving = pointer && Math.hypot(m.tx - m.x, m.ty - m.y) > 0.8;
+    if (last && !moving && tMs - last < 31) return;
+    const raw = last ? (tMs - last) / 1000 : 0.016;
+    const dt = Math.min(0.05, Math.max(0.001, raw)); last = tMs; time += dt; frames++;
+    ema += (raw * 1000 - ema) * 0.1;
+    if (moving) gov.tick(dt);
+    fade = Math.max(0, Math.min(1, fade + (pointer ? dt / 0.45 : -dt / 0.3)));
 
     // camera: parallax is secondary; the reveal position never changes what part of the city is shown
-    const nx = THREE.MathUtils.clamp((m.x / W - 0.5) * 2, -1, 1), ny = THREE.MathUtils.clamp((m.y / H - 0.5) * 2, -1, 1);
+    const nx = pointer ? THREE.MathUtils.clamp((m.x / W - 0.5) * 2, -1, 1) : Math.sin(time * 0.09) * 0.7, ny = pointer ? THREE.MathUtils.clamp((m.y / H - 0.5) * 2, -1, 1) : 0;
     const k = 1 - Math.pow(0.001, dt / 0.9); // ~0.9 s settle
     par.x += (nx - par.x) * k; par.y += (ny - par.y) * k;
     const yaw = THREE.MathUtils.degToRad(YAW0 + par.x * 3.2), pitch = THREE.MathUtils.degToRad(PITCH0 - par.y * 1.8);
@@ -198,23 +216,26 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
     overlay.update(time, pxScale);
     overlay.updateFocus(camera, W, H, m.x, m.y, dt);
 
-    // render only the pixels inside the reveal window
-    const R = REVEAL_RADIUS, pad = 3;
-    const bx = Math.max(0, Math.floor(m.x - R - pad)), bw = Math.min(W - bx, Math.ceil(2 * R + 2 * pad));
-    const by = Math.max(0, Math.floor(H - (m.y + R + pad))), bh = Math.min(H - by, Math.ceil(2 * R + 2 * pad));
+    // ambient environment needs the whole frame; a lone pointer pool only needs its own box
+    const R = REVEAL_RADIUS * 1.35, pad = 3;
     clearAll();
-    renderer.setScissorTest(true); renderer.setScissor(bx, by, bw, bh);
+    if (amb.k < 0.01) {
+      const bx = Math.max(0, Math.floor(m.x - R - pad)), bw = Math.min(W - bx, Math.ceil(2 * R + 2 * pad));
+      const by = Math.max(0, Math.floor(H - (m.y + R + pad))), bh = Math.min(H - by, Math.ceil(2 * R + 2 * pad));
+      renderer.setScissorTest(true); renderer.setScissor(bx, by, Math.max(0, bw), Math.max(0, bh));
+    }
     renderer.render(scene, camera);
-    const u = maskMat.uniforms;
-    u.uC.value.set(m.x * pr, (H - m.y) * pr); u.uR.value = R * pr; u.uFade.value = fade * Math.max(0, m.k);
+    field.uC.value.set(m.x * pr, (H - m.y) * pr); field.uR.value = R * pr;
+    field.uFade.value = m.x > -999 ? fade * Math.max(0, m.k) * (pal.dark ? 0.95 : 0.8) : 0;
+    field.uA.value.set(amb.x * pr, (H - amb.y) * pr, amb.rx * pr, amb.ry * pr);
+    field.uAk.value = amb.k * (pal.dark ? 0.72 : 0.62);
     renderer.render(maskScene, maskCam);
-    // hero text scrim (CSS px, y down -> device px, y up)
     const su = scrimMat.uniforms, n = Math.min(MAX_RECTS, scrimRects.length);
     for (let i = 0; i < MAX_RECTS; i++) {
       if (i < n) { const [x, y, w, h] = scrimRects[i]; rectU[i].set((x + w / 2) * pr, (H - (y + h / 2)) * pr, (w / 2) * pr, (h / 2) * pr); }
       else rectU[i].set(-1e5, -1e5, 0, 0);
     }
-    su.uC.value.copy(u.uC.value); su.uR.value = R * pr; su.uK.value = fade * Math.max(0, m.k); su.uEdge.value.set(18 * pr, 10 * pr);
+    su.uEdge.value.set(56 * pr, 40 * pr);
     if (n > 0) renderer.render(scrimScene, maskCam);
     renderer.setScissorTest(false);
   };

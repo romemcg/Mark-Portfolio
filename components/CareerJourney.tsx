@@ -1,50 +1,82 @@
 "use client";
-import { useRef } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
-import { roles } from "@/content/data";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { education, roles } from "@/content/data";
 import { Logo } from "./Logo";
 
-type Item = { id: string; name: string; title: string; dates: string; text: string; tags?: string[]; logo?: string; next?: boolean };
-const r = (id: string) => roles.find((x) => x.id === id)!;
-const items: Item[] = [
-  { id: "ub", name: "University of Batangas", title: "BS Electronics Engineering", dates: "2015 to 2020", text: "The engineering foundation. Licensed Electronics Engineer in April 2022." },
-  { id: "samsung", name: "Samsung Electro-Mechanics", title: "Product Development Engineer, then Manager", dates: "Jul 2020 to Feb 2023", text: r("samsung").summary, tags: r("samsung").tools.slice(0, 3), logo: r("samsung").logo },
-  { id: "disruptx", name: "Disrupt-X", title: "Product Engineer, then Product Manager", dates: "Mar 2023 to Oct 2024", text: r("disruptx").summary, tags: ["IoT SaaS", "UAT", "GITEX"], logo: r("disruptx").logo },
-  { id: "aldar", name: "Aldar Properties", title: "Product Owner and Smart City Lead", dates: "Oct 2024 to Oct 2025", text: r("aldar").summary, tags: ["Smart community", "Multi vendor", "AED 30M+ portfolio"], logo: r("aldar").logo },
-  { id: "pcu", name: "Philippine Christian University", title: "MBA with Distinction", dates: "2024 to 2025", text: "Strategy, finance, operations and entrepreneurship, studied alongside full time work." },
-  { id: "terminus", name: "Terminus Group", title: "Product Manager, Enterprise AI and IoT Platforms", dates: "Oct 2025 to Aug 2026", text: r("terminus").summary, tags: ["AIoT", "AI City OS", "Digital twin", "Presales"], logo: r("terminus").logo },
+const START = 2015.4, END = 2027;
+const x = (y: number) => ((y - START) / (END - START)) * 100;
+const m = (year: number, month: number) => year + (month - 1) / 12;
+type Bar = { id: string; label: string; from: number; to: number };
+const lanes: { name: string; bars: Bar[] }[] = [
+  { name: "Work", bars: [
+    { id: "samsung", label: "Samsung", from: m(2020, 7), to: m(2023, 3) },
+    { id: "disruptx", label: "Disrupt-X", from: m(2023, 3), to: m(2024, 10) },
+    { id: "aldar", label: "Aldar", from: m(2024, 10), to: m(2025, 10) },
+    { id: "terminus", label: "Terminus", from: m(2025, 10), to: m(2026, 9) },
+  ] },
+  { name: "Study", bars: [
+    { id: "ub", label: "BS Electronics", from: m(2015, 6), to: m(2020, 8) },
+    { id: "pcu", label: "MBA", from: m(2024, 4), to: m(2025, 11) },
+  ] },
+  { name: "Freelance", bars: [{ id: "northmark", label: "northmark", from: m(2026, 10), to: END }] },
 ];
-
-const urls: Record<string, string> = {"samsung": "https://www.samsungsem.com", "disruptx": "https://www.disrupt-x.io", "aldar": "https://www.aldar.com", "terminus": "https://www.terminusgroup.com"};
+const extra: Record<string, { company: string; title: string; dates: string; summary: string }> = {
+  ub: { company: education[1].school, title: education[1].what, dates: "2015 to 2020", summary: "The engineering foundation. Licensed Electronics Engineer in April 2022." },
+  pcu: { company: education[0].school, title: education[0].what, dates: "2024 to 2025", summary: "Strategy, finance, operations and entrepreneurship, studied alongside full time work." },
+  northmark: { company: "northmark", title: "Senior Consultant, AI & Digital Products (freelance)", dates: "Oct 2026 to present", summary: "Independent consulting, not full time employment." },
+};
+const order = ["ub", "samsung", "disruptx", "pcu", "aldar", "terminus", "northmark"];
 
 export function CareerJourney() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const [on, setOn] = useState("terminus");
+  const role = roles.find((r) => r.id === on);
+  const info = role ?? extra[on];
+  const step = (d: number) => setOn(order[(order.indexOf(on) + d + order.length) % order.length]);
   return (
-    <div ref={ref} className="relative mx-auto max-w-4xl">
-      <div aria-hidden className="absolute bottom-0 left-7 top-0 w-0.5 bg-line/10 md:left-1/2 md:-translate-x-1/2" />
-      <motion.div aria-hidden style={{ scaleY, transformOrigin: "top" }} className="absolute bottom-0 left-7 top-0 w-0.5 bg-gradient-to-b from-accent to-blue md:left-1/2 md:-translate-x-1/2" />
-      <ol className="space-y-10 md:space-y-14">
-        {items.map((it, i) => {
-          const right = i % 2 === 1;
-          return (
-            <li key={it.id} className="relative pl-20 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
-              <span aria-hidden className="absolute left-7 top-6 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-bg bg-accent shadow md:left-1/2" />
-              <motion.div initial={{ opacity: 0, x: right ? 40 : -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
-                className={`card p-5 md:p-6 ${right ? "md:col-start-2" : "md:col-start-1 md:row-start-1"} ${it.next ? "!border-dashed !border-accent/60" : ""}`}>
-                <div className="flex items-center gap-4">
-                  <Logo id={it.id} name={it.name} size={52} />
-                  <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wider text-accent">{it.dates}</p><h3 className="display text-xl leading-tight">{urls[it.id] ? <a href={urls[it.id]} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/40 underline-offset-4 hover:text-accent">{it.name}</a> : it.name}</h3></div>
-                </div>
-                <p className="mt-3 font-medium">{it.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-ink/90">{it.text}</p>
-                {it.tags && <div className="mt-3 flex flex-wrap gap-1.5">{it.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>}
-              </motion.div>
-            </li>
-          );
-        })}
-      </ol>
+    <div className="glass rounded-[24px] p-3 md:p-6">
+      <div className="overflow-x-auto pb-2">
+        <div className="min-w-[660px]">
+          {lanes.map((l) => (
+            <div key={l.name} className="grid grid-cols-[5.5rem_1fr] items-center gap-2 py-1.5">
+              <span className="mono text-[.65rem] uppercase tracking-widest text-soft">{l.name}</span>
+              <div className="relative h-11 rounded-lg bg-ink/[.03]">
+                {l.bars.map((b) => (
+                  <motion.button key={b.id} onClick={() => setOn(b.id)} aria-pressed={on === b.id} aria-label={`${b.label}, ${(roles.find((r) => r.id === b.id) ?? extra[b.id]).dates}`}
+                    initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: order.indexOf(b.id) * 0.09 }}
+                    style={{ left: `${x(b.from)}%`, width: `${x(b.to) - x(b.from) - 0.35}%`, transformOrigin: "left" }}
+                    className={`absolute inset-y-1 overflow-hidden whitespace-nowrap rounded-md border px-2 text-left text-xs font-semibold transition-colors ${on === b.id ? "border-accent bg-accent text-onaccent" : "border-accent/30 bg-accent/15 hover:bg-accent/30"}`}>
+                    {b.label}
+                  </motion.button>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="grid grid-cols-[5.5rem_1fr] gap-2" aria-hidden><span /><div className="relative h-5">{[2016, 2018, 2020, 2022, 2024, 2026].map((y) => <span key={y} className="mono absolute text-[.65rem] text-soft" style={{ left: `${x(y)}%` }}>{y}</span>)}</div></div>
+        </div>
+      </div>
+      <p className="text-xs text-soft md:hidden">Swipe the timeline sideways, or use the arrows.</p>
+      <AnimatePresence mode="wait">
+        <motion.article key={on} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }} className="card mt-4 p-5 md:p-7">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <span className="hidden sm:block"><Logo id={on} name={info.company} size={48} /></span>
+              <div><p className="mono text-[.68rem] uppercase tracking-widest text-accent">{info.dates}</p><h3 className="display mt-1 text-2xl md:text-3xl">{info.company}</h3><p className="mt-1 font-medium">{info.title}</p>{role?.earlier && <p className="text-sm text-soft">{role.earlier}</p>}</div>
+            </div>
+            <div className="flex gap-2"><button className="btn btn-ghost" onClick={() => step(-1)} aria-label="Previous chapter">←</button><button className="btn btn-ghost" onClick={() => step(1)} aria-label="Next chapter">→</button></div>
+          </div>
+          <p className="mt-4 max-w-3xl leading-relaxed text-soft">{info.summary}</p>
+          {role && (
+            <div className="mt-5 grid gap-6 border-t border-line/10 pt-5 lg:grid-cols-[1.7fr_1fr]">
+              <ul className="prose-s">{role.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+              <div>
+                <p className="text-sm font-semibold">Tools and methods</p><div className="mt-2 flex flex-wrap gap-1.5">{role.tools.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+                <p className="mt-5 text-sm font-semibold">Transferable skills</p><ul className="mt-2 space-y-1 text-sm text-soft">{role.transferable.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
+            </div>
+          )}
+        </motion.article>
+      </AnimatePresence>
     </div>
   );
 }

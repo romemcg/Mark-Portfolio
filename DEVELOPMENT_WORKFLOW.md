@@ -28,3 +28,9 @@ One path, no exceptions:
 - Do not report a change as live because it works locally or the build passes. It is live only when the Vercel Production deployment for the intended commit is Ready and the live site shows it.
 - The CV and one-pager PDFs are downloads. After changing `content/data.ts`, rebuild the one-pager: `node --experimental-strip-types --no-warnings tools/export-onepager-data.mjs > /tmp/op.json && python3 tools/build-onepager.py /tmp/op.json public/Mark-Gomez-One-Pager.pdf` (needs `pip install reportlab`).
 - If your shell sets `NODE_ENV=production`, plain `npm ci` skips dev dependencies and the build fails. Use `npm ci --include=dev`.
+
+## Recruiting layer
+
+- Audience views: `/recruiter/`, `/hiring-manager/`, `/technical/`. Supporting pages: `/lab/` (synthetic demos) and `/evidence/`.
+- Maturity labels, proof points and decision stories live in `content/recruiting.ts`. Add a label for every new project or case study, and only restate verified content.
+- Analytics: `components/Analytics.tsx` sends `document_download`, `contact` and `work_open` events (plus `lab_demo`) to Vercel Web Analytics. View them in the Vercel project dashboard. Custom events depend on the Vercel plan.

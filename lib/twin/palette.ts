@@ -13,10 +13,10 @@ export type Palette = {
 
 export const LIGHT: Palette = {
   dark: false,
-  wall: "#e8edf5", glassA: "#58789f", glassB: "#8aaad0", metal: "#4d5c73", roof: "#c4cedd",
-  asphalt: "#7f8b9e", walk: "#d2dbe8", plaza: "#dce4ef", grass: "#aec9ab", water: "#93bde3", mark: "#f5f7fb",
-  fog: "#eef2f8", litWarm: "#ffe2b0", litCool: "#bcdcff", litStrength: 0.22,
-  sun: "#fff4e0", sunI: 2.1, hemiSky: "#dbe9ff", hemiGround: "#8d98aa", hemiI: 0.95, envI: 0.55,
+  wall: "#f4f6fa", glassA: "#7d9cc4", glassB: "#b4cbe8", metal: "#8c9bb3", roof: "#dde4ee",
+  asphalt: "#b7c1d1", walk: "#e3e9f2", plaza: "#ebeff6", grass: "#c3d8c2", water: "#b5d3ef", mark: "#ffffff",
+  fog: "#f7f8fb", litWarm: "#ffe2b0", litCool: "#bcdcff", litStrength: 0.22,
+  sun: "#fff6e8", sunI: 1.9, hemiSky: "#eef5ff", hemiGround: "#b9c3d4", hemiI: 1.15, envI: 0.55,
   car: ["#f4f6fa", "#d9dee6", "#aeb6c2", "#4b5563", "#1f2a44", "#3b6fd4", "#e8edf3"],
   treeA: "#86a981", treeB: "#6f966f", trunk: "#6b6258", equip: "#aab4c4",
   additive: false, scan: 0.5,

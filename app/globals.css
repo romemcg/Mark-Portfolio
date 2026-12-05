@@ -4,6 +4,9 @@
 
 :root, :root[data-theme="dark"] {
   color-scheme: dark;
+  --edge: 148 184 255;
+  --page-glow-1: 37 99 235; --glow-a: .22; --glow-b: .10; --glow-c: .28;
+  --surface: 10 20 40; --card-a: .78; --shadow: 0 0 0; --shadow-a: .8; --sheen: .045;
   --bg: 7 14 28;
   --card: 13 25 46;
   --tint: 13 25 46;
@@ -14,13 +17,20 @@
   --blue: 56 189 248;
   --on-accent: 6 20 43;
 }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: 247 248 251; --card: 255 255 255; --tint: 237 241 248; --ink: 13 22 40; --soft: 74 86 108; --line: 13 22 40;
+  --accent: 24 92 214; --blue: 2 120 190; --on-accent: 255 255 255; --signal: 3 105 180;
+  --edge: 52 86 145; --page-glow-1: 96 165 250; --glow-a: .20; --glow-b: .12; --glow-c: .14;
+  --surface: 255 255 255; --card-a: .86; --shadow: 30 52 96; --shadow-a: .22; --sheen: .6;
+}
 html { scroll-behavior: smooth; }
 /* Touch reveal (digital twin mask): pointer events keep flowing for horizontal and diagonal drags while vertical scrolling and pinch-zoom stay with the browser. No preventDefault anywhere. */
 html { touch-action: pan-y pinch-zoom; }
 /* Navy base layer beneath the fixed -z-10 canvases. iOS Safari/Brave does not reliably paint the root background behind a transparent body, which showed neutral gray on iPad. */
-body::before { content: ""; position: fixed; inset: 0; z-index: -20; background: rgb(7 14 28); pointer-events: none; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -20; background: rgb(var(--bg)); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: rgb(7 14 28); /* html must stay unpainted so this propagates to the viewport canvas, which sits behind the fixed -z-10 dot and 3D reveal canvases */ color: rgb(var(--ink)); font-family: "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { background: rgb(var(--bg)); /* html must stay unpainted so this propagates to the viewport canvas, which sits behind the fixed -z-10 dot and 3D reveal canvases */ color: rgb(var(--ink)); font-family: "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 ::selection { background: rgb(var(--accent) / .35); }
 :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: rgb(var(--ink)); color: rgb(var(--bg)); padding: 8px 14px; border-radius: 8px; }
@@ -104,15 +114,6 @@ body { background: rgb(7 14 28); /* html must stay unpainted so this propagates 
 .hero-photo .photo-halo { inset: -10px; }
 @media (prefers-reduced-motion: reduce) { .hero-photo .photo-float { animation: none; } }
 
-/* Adaptive hero text: white duplicate of the hero text, clipped by the reveal mask (see lib/twin/ink.ts).
-   Fully white inside 0.5R of the reveal radius, gone at 0.56R (INK_R0/INK_R1 in lib/twin/reveal.ts). Invisible unless the reveal is active. */
-.twin-ink { opacity: 0; pointer-events: none; user-select: none; --mr: 0px; --mx: -9999px; --my: -9999px;
-  -webkit-mask-image: radial-gradient(circle calc(var(--mr) * 0.56) at var(--mx) var(--my), #000 0, #000 calc(var(--mr) * 0.5), transparent calc(var(--mr) * 0.56));
-  mask-image: radial-gradient(circle calc(var(--mr) * 0.56) at var(--mx) var(--my), #000 0, #000 calc(var(--mr) * 0.5), transparent calc(var(--mr) * 0.56)); }
-.twin-ink :is(div, p, span) { color: #fff; }
-.twin-ink p, .twin-ink [data-ink-p] { color: rgb(255 255 255 / .94); }
-.twin-ink .grad { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #c7e4ff; }
-
 /* Recruiter view */
 .rv-hero { background: linear-gradient(135deg, rgb(var(--accent) / .09), rgb(var(--blue) / .05) 55%, rgb(var(--card))), rgb(var(--card)); border: 1px solid rgb(var(--accent) / .22); }
 .rv-glow { position: absolute; right: -80px; top: -90px; width: 260px; height: 260px; border-radius: 999px; background: radial-gradient(circle, rgb(var(--blue) / .22), transparent 70%); pointer-events: none; }
@@ -174,3 +175,94 @@ html { scroll-padding-top: 5.5rem; }
 .rv-impact-d { display: none; }
 @media (max-width: 899px) { .rv-cols { display: flex; flex-direction: column; } .rv-impact-m { order: 1; } .rv-right { order: 2; } .rv-left { order: 3; } }
 @media (min-width: 900px) { .rv-impact-m { display: none; } .rv-impact-d { display: block; } }
+
+/* ============ Command centre design system ============ */
+:root, :root[data-theme="dark"] { --signal: 125 211 252; --ease: cubic-bezier(.2,.7,.2,1); }
+.mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+body::before { background: radial-gradient(60rem 40rem at 85% -8%, rgb(var(--page-glow-1) / var(--glow-a)), transparent 60%), radial-gradient(48rem 36rem at -10% 35%, rgb(14 165 233 / var(--glow-b)), transparent 62%), radial-gradient(60rem 40rem at 50% 115%, rgb(59 100 200 / var(--glow-c)), transparent 65%), rgb(var(--bg)); }
+.display { letter-spacing: -0.04em; text-wrap: balance; }
+.eyebrow { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .7rem; letter-spacing: .2em; display: inline-flex; align-items: center; gap: .6rem; font-weight: 500; }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--accent))); }
+
+/* glass surface with a cursor spotlight (--px/--py set by Spotlight.tsx) */
+.card { position: relative; background: linear-gradient(180deg, rgb(255 255 255 / var(--sheen)), rgb(255 255 255 / .012)), rgb(var(--card) / var(--card-a)); border: 1px solid rgb(var(--edge) / .13); border-radius: 20px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), 0 24px 50px -30px rgb(var(--shadow) / var(--shadow-a)); transition: border-color .35s var(--ease), box-shadow .35s var(--ease); }
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(340px circle at var(--px, 50%) var(--py, 0%), rgb(96 165 250 / .13), transparent 65%); }
+@media (hover: hover) { .card:hover { border-color: rgb(96 165 250 / .35); } .card:hover::after { opacity: 1; } }
+
+.btn { border-radius: 12px; border-width: 1px; border-color: rgb(var(--ink) / .22); font-size: .92rem; min-height: 40px; }
+.btn-accent { background: linear-gradient(180deg, rgb(122 183 255), rgb(79 146 246)); border-color: rgb(147 197 253 / .7); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 10px 28px -12px rgb(59 130 246 / .8); }
+.btn-ghost { background: rgb(var(--card) / .45); }
+.chip { border-radius: 8px; border-color: rgb(var(--edge) / .18); background: rgb(var(--edge) / .05); font-weight: 500; }
+
+.glass { box-shadow: 0 30px 70px -45px rgb(var(--shadow) / var(--shadow-a)); background: rgb(var(--surface) / .66); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border: 1px solid rgb(var(--edge) / .14); }
+.sec { padding-top: 4.5rem; padding-bottom: 1.5rem; }
+@media (min-width: 768px) { .sec { padding-top: 7rem; } }
+.sec-title { font-size: clamp(2rem, 4.6vw, 3.4rem); margin-top: .9rem; max-width: 46rem; }
+.sec-lead { margin-top: 1rem; max-width: 36rem; line-height: 1.65; color: rgb(var(--soft)); font-size: 1.05rem; }
+.gridlines { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgb(var(--edge) / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--edge) / .07) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(70% 80% at 70% 20%, #000, transparent 75%); mask-image: radial-gradient(70% 80% at 70% 20%, #000, transparent 75%); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid rgb(var(--edge) / .15); background: rgb(var(--bg) / .6); }
+.seg button { padding: 8px 14px; border-radius: 10px; font-size: .85rem; font-weight: 600; color: rgb(var(--soft)); transition: background .25s, color .25s; }
+.seg button:hover { color: rgb(var(--ink)); }
+.seg button[aria-pressed="true"] { background: rgb(96 165 250 / .18); color: rgb(var(--ink)); box-shadow: inset 0 0 0 1px rgb(96 165 250 / .45); }
+
+/* entrance: opacity only, so fixed layers are never re-parented by a transform */
+.page-in { animation: pageIn .55s ease both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.rise { animation: rise .9s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* hero portrait console */
+.console { border-radius: 28px; padding: 10px; }
+.console-photo { position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 4 / 4.3; }
+.console-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 52%, rgb(var(--surface) / .55) 72%, rgb(var(--surface) / .97)); }
+.console-scan { position: absolute; left: 0; right: 0; height: 1px; z-index: 1; background: linear-gradient(90deg, transparent, rgb(var(--signal) / .9), transparent); animation: scan 6s ease-in-out infinite; }
+@keyframes scan { 0%, 100% { top: 6%; opacity: 0; } 15%, 85% { opacity: .8; } 50% { top: 70%; } }
+.live-dot { width: 7px; height: 7px; border-radius: 99px; background: rgb(var(--signal)); box-shadow: 0 0 10px rgb(var(--signal)); }
+
+/* platform stack: layered 3D planes */
+.stack { perspective: 1200px; }
+.stack-inner { transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-38deg); position: relative; height: 340px; width: 250px; margin: 0 auto; }
+.plane { position: absolute; left: 0; top: 70px; width: 250px; height: 200px; border-radius: 22px; border: 1px solid rgb(var(--edge) / .28); background: linear-gradient(135deg, rgb(var(--accent) / .14), rgb(var(--surface) / .6)); transition: transform .55s var(--ease), border-color .3s, background .3s; cursor: pointer; }
+.plane.on { border-color: rgb(var(--signal)); background: linear-gradient(135deg, rgb(59 130 246 / .62), rgb(var(--accent) / .22)); box-shadow: 0 0 45px -6px rgb(59 130 246 / .75); }
+.plane i { position: absolute; width: 9px; height: 9px; border-radius: 3px; background: rgb(var(--signal) / .75); }
+.packet { position: absolute; left: 50%; width: 5px; height: 5px; margin-left: -2px; border-radius: 99px; background: rgb(var(--signal)); box-shadow: 0 0 12px 2px rgb(var(--signal) / .8); animation: packet 2.8s linear infinite; }
+@keyframes packet { from { top: 92%; opacity: 0; } 15%, 80% { opacity: 1; } to { top: 8%; opacity: 0; } }
+
+.flowline { stroke-dasharray: 3 7; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -20; } }
+
+/* command palette */
+.cmdk { width: min(640px, calc(100vw - 24px)); max-height: min(560px, 80vh); margin: 10vh auto auto; padding: 0; border-radius: 18px; color: rgb(var(--ink)); background: rgb(var(--surface) / .97); border: 1px solid rgb(var(--edge) / .22); box-shadow: 0 50px 100px -30px rgb(var(--shadow) / .6); overflow: hidden; }
+.cmdk[open] { display: flex; flex-direction: column; animation: rise .25s var(--ease); }
+.cmdk::backdrop { background: rgb(3 7 16 / .72); backdrop-filter: blur(6px); }
+
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: left; background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--signal))); }
+.shot-zoom img { transition: transform .8s var(--ease); }
+.shot-zoom:hover img { transform: scale(1.05); }
+
+/* recruiter and legacy panels adopt the glass surface */
+.rv-board { border-color: rgb(var(--edge) / .16); border-radius: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .rise, .console-scan, .packet, .flowline, .cmdk[open] { animation: none; }
+  .console-scan, .packet { display: none; }
+  .plane, .shot-zoom img { transition: none; }
+}
+@media print { .card::after, .gridlines { display: none; } }
+/* the recruiter impact band is shown at every width, above the one page board */
+.rv-impact-d { display: block; } .rv-impact-m { display: none; }
+
+:root[data-theme="light"] .btn-accent { background: linear-gradient(180deg, rgb(44 116 236), rgb(20 82 200)); border-color: rgb(20 82 200); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 12px 26px -14px rgb(24 92 214 / .75); }
+:root[data-theme="light"] .rv-board { background: linear-gradient(160deg, #fff, rgb(240 244 251)); box-shadow: 0 30px 70px -45px rgb(30 52 96 / .35); }
+:root[data-theme="light"] .console-photo::after { background: linear-gradient(transparent 54%, rgb(255 255 255 / .6) 73%, rgb(255 255 255 / .97)); }
+.viewport3d { background: radial-gradient(120% 90% at 50% 25%, rgb(var(--accent) / .12), transparent 70%), rgb(var(--bg) / .6); }
+.theme-icon { transition: transform .45s var(--ease), opacity .3s; grid-area: 1 / 1; }
+:root[data-theme="dark"] .theme-moon, :root[data-theme="light"] .theme-sun { opacity: 0; transform: rotate(-80deg) scale(.5); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+@media (max-width: 379px) { .nav-search { display: none; } }
+@media print { :root, :root[data-theme] { --bg: 255 255 255; --ink: 0 0 0; --soft: 60 60 60; --card: 255 255 255; } }
+
+/* Recruiting layer: CV and email always within thumb reach on phones. */
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));border-radius:0}
+@media (min-width:768px){.mobile-bar{display:none}}
+@media (max-width:767px){body{padding-bottom:4.25rem}}

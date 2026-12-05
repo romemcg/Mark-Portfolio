@@ -2,12 +2,18 @@ import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { LogoStrip, TechStrip } from "@/components/LogoStrip";
 import { Reveal } from "@/components/Reveal";
-import { Feature } from "@/components/Feature";
-import { CountUp } from "@/components/CountUp";
 import { Constellation } from "@/components/Constellation";
-import { StatusBadge } from "@/components/StatusBadge";
-import { ai, chapters, outcomes, projects, now, site, recommendations, transformation } from "@/content/data";
+import { Maturity } from "@/components/Maturity";
+import { projectLevel } from "@/content/recruiting";
+import { AudienceNav } from "@/components/AudienceNav";
+import { ProjectCover } from "@/components/ProjectCover";
 import { Transformation } from "@/components/Transformation";
+import { SectionHead } from "@/components/home/SectionHead";
+import { ImpactDashboard } from "@/components/home/ImpactDashboard";
+import { PlatformStack } from "@/components/home/PlatformStack";
+import { Showcase } from "@/components/home/Showcase";
+import { ExperienceMap } from "@/components/home/ExperienceMap";
+import { ai, chapters, projects, now, site, recommendations, transformation } from "@/content/data";
 
 export default function Home() {
   const pick = projects.filter((p) => p.type === "Personal").slice(0, 4);
@@ -16,75 +22,98 @@ export default function Home() {
       <Hero />
       <LogoStrip />
 
-      <Feature title="Adoption, not launch, is the finish line." body="Across manufacturing, IoT SaaS and smart city programmes, the work that mattered was what people actually used. These are approximate results from my own roles." cta="See the career" href="/career/">
-        <div className="grid grid-cols-2 gap-3">
-          {outcomes.map((o) => (
-            <div key={o.label} className="card p-5"><p className="display text-4xl text-accent"><CountUp value={o.value} /></p><p className="mt-2 text-sm leading-snug">{o.label}</p><p className="mt-1 text-xs text-soft">{o.where}</p></div>
+      <div className="pt-12"><AudienceNav on="" /></div>
+
+      <section className="wrap sec">
+        <SectionHead eyebrow="Impact console" title="Adoption, not launch, is the finish line." lead="Across manufacturing, IoT SaaS and smart city programmes, the work that mattered was what people actually used. Pick a chapter." />
+        <ImpactDashboard />
+      </section>
+
+      <section className="wrap sec">
+        <SectionHead eyebrow="How the pieces connect" title="From a sensor on a wall to a decision in a room." lead="The platform work I do, layer by layer. Switch between plain language and technical detail." />
+        <PlatformStack />
+      </section>
+
+      <section className="wrap sec">
+        <SectionHead eyebrow="Selected case studies" title="Problems, decisions and trade offs." />
+        <Showcase />
+        <Link href="/case-studies/" className="btn btn-ghost mt-6">All case studies <span aria-hidden>→</span></Link>
+      </section>
+
+      <section className="wrap sec">
+        <SectionHead eyebrow="AI in practice" title={ai.headline} lead={ai.body} />
+        <div className="mt-8 flex flex-wrap gap-2">{ai.skills.map((k) => <span key={k} className="chip">{k}</span>)}</div>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {ai.proof.map((p, i) => (
+            <Reveal key={p.name} delay={i * 0.07}><Link href={p.href} className="card block h-full p-6"><p className="display text-xl">{p.name}</p><p className="mt-2 text-sm leading-relaxed text-soft">{p.what}</p><span aria-hidden className="mt-4 block text-accent">→</span></Link></Reveal>
           ))}
         </div>
-      </Feature>
+      </section>
 
-      <Feature reverse title={ai.headline} body={ai.body} cta="Read the AI case study" href="/case-studies/ai-that-cannot-invent/">
-        <div className="card p-6">
-          <div className="flex flex-wrap gap-2">{ai.skills.map((k) => <span key={k} className="chip">{k}</span>)}</div>
-          <ul className="mt-6 divide-y divide-line/10">
-            {ai.proof.map((p) => (
-              <li key={p.name}><Link href={p.href} className="block py-3 transition hover:text-accent"><p className="font-semibold">{p.name}</p><p className="text-sm text-soft">{p.what}</p></Link></li>
-            ))}
-          </ul>
-        </div>
-      </Feature>
-
-      <Feature title="Things I build to learn faster." body="Planning apps, a knowledge platform for smart cities, a job search tool that cannot invent facts." cta="All projects" href="/projects/">
-        <div className="card divide-y divide-line/10 overflow-hidden">
-          {pick.map((p) => (
-            <Link key={p.slug} href={`/projects/${p.slug}/`} className="flex items-center justify-between gap-3 p-4 transition hover:bg-tint">
-              <div className="min-w-0"><p className="font-semibold">{p.name}</p><p className="line-clamp-1 text-sm text-soft">{p.blurb}</p></div>
-              <StatusBadge status={p.status} />
-            </Link>
+      <section className="wrap sec">
+        <SectionHead eyebrow="Lab" title="Things I build to learn faster." lead="An immersive learning studio, planning apps, a knowledge platform for smart cities and a job search tool that cannot invent facts." />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {pick.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 0.06}>
+              <article className="card shot-zoom relative flex h-full flex-col p-3">
+                <ProjectCover index={i} tech={p.tech} title={p.name} slug={p.slug} />
+                <div className="flex flex-1 flex-col p-2 pt-4"><h3 className="display text-xl"><Link href={`/projects/${p.slug}/`} className="after:absolute after:inset-0">{p.name}</Link></h3><p className="mt-2 line-clamp-3 flex-1 text-sm text-soft">{p.blurb}</p><div className="mt-4"><Maturity level={projectLevel[p.slug]} /></div></div>
+              </article>
+            </Reveal>
           ))}
         </div>
-      </Feature>
+        <Link href="/projects/" className="btn btn-ghost mt-6">All projects <span aria-hidden>→</span></Link>
+      </section>
 
-      <Reveal className="wrap py-4 md:py-5">
-        <div className="rounded-[2rem] bg-tint p-6 md:p-14">
-          <h2 className="display max-w-2xl text-3xl md:text-4xl">Not a list of skill bars. A web of what connects.</h2>
-          <p className="mt-4 max-w-xl text-ink/90">Select a capability to see where it shows up in my work.</p>
-          <div className="mt-8"><Constellation /></div>
-        </div>
-      </Reveal>
+      <section id="ecosystem" className="wrap sec">
+        <SectionHead eyebrow="Capability ecosystem" title="Not a list of skill bars. A web of what connects." lead="Select a capability to see where it shows up in my work." />
+        <div className="mt-10"><Constellation /></div>
+      </section>
 
-      <Feature reverse title="Get to know me." body="From Batangas to the UAE. Eagle Scout, licensed engineer, MBA. Quiet by default, and learning to share earlier." cta="Read my story" href="/about/">
-        <div className="card divide-y divide-line/10 overflow-hidden">
-          {[chapters[1], chapters[3], chapters[5], chapters[9]].map((c) => (
-            <div key={c.id} className="p-4"><p className="text-xs font-semibold text-accent">{c.year}</p><p className="font-semibold">{c.title}</p></div>
-          ))}
-        </div>
-      </Feature>
+      <section className="wrap sec">
+        <SectionHead eyebrow="Experience map" title="Built across the Philippines and the Gulf." />
+        <ExperienceMap />
+      </section>
 
-      <Feature title="What I'm up to right now." body={now.focus} cta="See the Now page" href="/now/">
-        <ul className="card space-y-3 p-6">{now.building.map((b) => <li key={b} className="flex gap-3"><span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />{b}</li>)}</ul>
-      </Feature>
+      <section className="wrap sec grid gap-4 md:grid-cols-2">
+        <Reveal><div className="card flex h-full flex-col p-7">
+          <p className="eyebrow">Beyond work</p><h2 className="display mt-3 text-3xl">Get to know me.</h2>
+          <p className="mt-3 text-soft">From Batangas to the UAE. Eagle Scout, licensed engineer, MBA. Quiet by default, and learning to share earlier.</p>
+          <ul className="mt-5 flex-1 divide-y divide-line/10">{[chapters[1], chapters[3], chapters[5], chapters[9]].map((c) => <li key={c.id} className="flex gap-4 py-3"><span className="mono w-28 shrink-0 text-xs text-accent">{c.year}</span><span className="text-sm font-semibold">{c.title}</span></li>)}</ul>
+          <Link href="/about/" className="btn btn-ghost mt-5 self-start">Read my story</Link>
+        </div></Reveal>
+        <Reveal delay={0.08}><div className="card flex h-full flex-col p-7">
+          <p className="eyebrow">Discipline</p><h2 className="display mt-3 text-3xl">A 43 kg transformation.</h2>
+          <p className="mt-3 text-soft">{transformation.text}</p>
+          <div className="mt-5 flex-1"><Transformation /></div>
+          <Link href="/about/#beyond-work" className="btn btn-ghost mt-5 self-start">The story behind it</Link>
+        </div></Reveal>
+        <Reveal><div className="card flex h-full flex-col p-7">
+          <p className="eyebrow">Now</p><h2 className="display mt-3 text-3xl">What I&apos;m up to.</h2>
+          <p className="mt-3 text-soft">{now.focus}</p>
+          <ul className="mt-5 flex-1 space-y-3 text-sm">{now.building.map((b) => <li key={b} className="flex items-start gap-3"><span aria-hidden className="live-dot mt-1.5 shrink-0" />{b}</li>)}</ul>
+          <Link href="/now/" className="btn btn-ghost mt-5 self-start">See the Now page</Link>
+        </div></Reveal>
+        <Reveal delay={0.08}><figure className="card flex h-full flex-col p-7">
+          <p className="eyebrow">What people say</p>
+          <blockquote className="display mt-5 flex-1 text-2xl leading-snug">&ldquo;{recommendations[0].quote.split(". ").slice(-1)[0]}&rdquo;</blockquote>
+          <figcaption className="mt-5 text-sm text-soft"><b className="text-ink">{recommendations[0].name}</b>, {recommendations[0].role}, {recommendations[0].org}</figcaption>
+          <Link href="/recommendations/" className="btn btn-ghost mt-5 self-start">All recommendations</Link>
+        </figure></Reveal>
+      </section>
 
-      <Feature reverse title="A 43 kg transformation." body={transformation.text} cta="Read my story" href="/about/#beyond-work">
-        <Transformation />
-      </Feature>
+      <div className="pt-16"><TechStrip /></div>
 
-      <Feature title="What people say." body="Colleagues, leaders and partners across Aldar, Disrupt-X, Terminus and clients in the region." cta="Read the recommendations" href="/recommendations/">
-        <figure className="card p-7">
-          <blockquote className="text-lg leading-relaxed">&ldquo;{recommendations[0].quote.split(". ").slice(-1)[0]}&rdquo;</blockquote>
-          <figcaption className="mt-4 text-sm text-soft"><b className="text-ink">{recommendations[0].name}</b>, {recommendations[0].role}, {recommendations[0].org}</figcaption>
-        </figure>
-      </Feature>
-
-      <TechStrip />
-
-      <Reveal className="wrap py-20 text-center">
-        <span className="orb-float mx-auto block h-14 w-14" aria-hidden><span className="orb orb-live block h-14 w-14 rounded-full" /></span>
-        <h2 className="display mt-6 text-4xl md:text-5xl">Let&apos;s talk.</h2>
-        <div className="mx-auto mt-8 flex max-w-xs flex-col gap-3">
-          <a href={`mailto:${site.email}`} className="btn btn-accent cta-pulse justify-center">Email me</a>
-          <a href={site.linkedin} className="btn btn-ghost cta-glow justify-center">LinkedIn</a>
+      <Reveal className="wrap pt-6">
+        <div className="card overflow-hidden px-6 py-16 text-center">
+          <div aria-hidden className="gridlines" />
+          <h2 className="display relative text-4xl md:text-6xl">Let&apos;s talk.</h2>
+          <p className="relative mx-auto mt-4 max-w-md text-soft">Hiring, partnering or comparing notes on connected platforms.</p>
+          <div className="relative mt-8 flex flex-wrap justify-center gap-3">
+            <a href={`mailto:${site.email}`} className="btn btn-accent !px-6 !py-3">Email me</a>
+            <a href={site.linkedin} className="btn btn-ghost !px-6 !py-3">LinkedIn</a>
+            <Link href="/recruiter/" className="btn btn-ghost !px-6 !py-3">Recruiter view</Link>
+          </div>
         </div>
       </Reveal>
     </>

@@ -4,7 +4,12 @@ import { TechBackground } from "@/components/TechBackground";
 import { Nav } from "@/components/Nav";
 import { CaseStudyBanner } from "@/components/CaseStudyBanner";
 import { Footer } from "@/components/Footer";
+import { Spotlight } from "@/components/Spotlight";
+import { CommandPalette } from "@/components/CommandPalette";
 import { Providers } from "@/components/Providers";
+import { Analytics } from "@/components/Analytics";
+import { MobileBar } from "@/components/MobileBar";
+import { themeScript } from "@/lib/theme";
 import { site } from "@/content/data";
 
 export const metadata: Metadata = {
@@ -14,10 +19,10 @@ export const metadata: Metadata = {
   openGraph: { title: site.seoName, description: site.tagline, siteName: site.seoName, type: "website", images: [{ url: `${site.url}/img/og-cover.jpg`, width: 1200, height: 630, alt: "Mark Jerome Gomez, technical product manager" }] },
   twitter: { card: "summary_large_image", title: site.seoName, description: site.tagline, images: [`${site.url}/img/og-cover.jpg`] },
   alternates: { canonical: "/" },
-  // The site is already dark. Stops Brave Night Mode (Dark Reader) re-theming it: grey page, dark logo tiles, unreadable text.
-  other: { "darkreader-lock": "true", "color-scheme": "dark" },
+  // The site ships its own light and dark themes. Stops Brave Night Mode (Dark Reader) re-theming either one.
+  other: { "darkreader-lock": "true" },
 };
-export const viewport: Viewport = { themeColor: "#070E1C", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#070E1C", colorScheme: "dark light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ld = {
@@ -27,11 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     jobTitle: "Technical Product Manager, AIoT and Smart City Platforms", knowsAbout: ["AI product management", "Large language models", "AI agents", "AIoT", "Digital twins", "Smart cities", "IoT"],
   };
   return (
-    <html lang="en" data-theme="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
         <noscript><style>{`[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style></noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </head>
@@ -43,6 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TechBackground />
           <main id="main">{children}</main>
           <Footer />
+          <Spotlight />
+          <CommandPalette />
+          <MobileBar />
+          <Analytics />
         </Providers>
         <script dangerouslySetInnerHTML={{ __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};" }} />
         <script defer src="/_vercel/insights/script.js" />
