@@ -35,7 +35,7 @@ export function Hero() {
   return (
     <section className="relative" data-twin-ambient="">
       <div aria-hidden className="gridlines" />
-      <div className="wrap relative grid items-center gap-12 pb-14 pt-9 sm:pt-14 lg:grid-cols-[1.35fr_1fr] lg:pb-20 lg:pt-20">
+      <div className="wrap relative grid items-center gap-8 pb-14 pt-6 sm:pt-10 lg:grid-cols-[1.35fr_1fr] lg:pb-20 lg:pt-20">
         <div className="panel panel-hero text-center lg:text-left"><span aria-hidden className="scanline" />
           <p className="eyebrow rise">Technical Product Manager · UAE</p>
           <div className="relative flow-root"><HeroText i={i} /></div>
@@ -48,7 +48,7 @@ export function Hero() {
             {proof.map((p) => <div key={p.value} className="border-l-2 border-accent/60 pl-3 text-left"><dt className="display text-xl sm:text-2xl">{p.value}</dt><dd className="text-[.7rem] leading-snug text-soft">{p.label}, {p.where}</dd></div>)}
           </dl>
         </div>
-        <div className="rise mx-auto w-full max-w-sm" style={{ animationDelay: ".2s" }}>
+        <div className="rise order-first mx-auto w-full max-w-sm lg:order-none" style={{ animationDelay: ".2s" }}>
           <Portrait />
           <div className="mt-9 text-center">
             <p className="display text-2xl">Mark Jerome Gomez</p>
