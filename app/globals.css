@@ -322,7 +322,7 @@ header { view-transition-name: site-header; }
 .panel:hover::before, .panel:hover::after { width: 34px; height: 34px; }
 .panel > .scanline { z-index: -1; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--signal) / .8), transparent); animation: panelScan 7s ease-in-out infinite; pointer-events: none; }
 
-.panel { background-image: linear-gradient(180deg, rgb(var(--surface) / .78), rgb(var(--surface) / .62)), linear-gradient(100deg, transparent 40%, rgb(var(--accent) / .08) 50%, transparent 60%); background-size: 100% 100%, 250% 100%; animation: panelSheen 9s ease-in-out infinite; }
+
 @keyframes panelSheen { 0%, 100% { background-position: 0 0, 120% 0; } 50% { background-position: 0 0, -20% 0; } }
 @keyframes panelScan { 0%, 100% { top: 0; opacity: 0; } 20%, 80% { opacity: 1; } 50% { top: calc(100% - 1px); } }
 @media (prefers-reduced-motion: reduce) { .panel { animation: none; } .panel > .scanline { display: none; } }
