@@ -12,12 +12,12 @@ import { PlatformStack } from "@/components/home/PlatformStack";
 import { Showcase } from "@/components/home/Showcase";
 import { ExperienceMap } from "@/components/home/ExperienceMap";
 import { TalkCta } from "@/components/TalkCta";
-import { projects, recommendations } from "@/content/data";
+import { Voices } from "@/components/Voices";
+import { projects } from "@/content/data";
 
 // One narrative: introduction, journey, expertise, evidence, what I build, trust, connection.
 export default function Home() {
   const pick = projects.filter((p) => p.type === "Personal").slice(0, 3);
-  const quote = recommendations[0];
   return (
     <>
       <Hero />
@@ -61,11 +61,9 @@ export default function Home() {
       </section>
 
       <Reveal className="wrap sec">
-        <figure className="mx-auto max-w-3xl text-center">
-          <blockquote className="display text-2xl leading-snug md:text-4xl">&ldquo;{quote.quote.split(". ").slice(-1)[0]}&rdquo;</blockquote>
-          <figcaption className="mt-5 text-sm text-soft"><b className="text-ink">{quote.name}</b>, {quote.role}, {quote.org}</figcaption>
-          <Link href="/about/#recommendations" className="mt-4 inline-block text-sm text-accent underline underline-offset-4">More recommendations</Link>
-        </figure>
+        <SectionHead eyebrow="Voices" title="What people who worked with me say." />
+        <div className="mt-8"><Voices /></div>
+        <p className="mt-4 text-center"><Link href="/about/#recommendations" className="text-sm text-accent underline underline-offset-4">Read them all</Link></p>
       </Reveal>
 
       <div className="sec"><AudienceNav on="" /></div>
