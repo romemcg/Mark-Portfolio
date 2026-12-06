@@ -12,7 +12,7 @@ function HeroText({ i }: { i: number }) {
     <>
       <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }} className="display mt-6 text-[clamp(2.9rem,8vw,5.6rem)] !leading-none" data-twin-line="">
         Hi, I&apos;m Mark.
-        <span className="relative mt-1 block h-[1em] overflow-hidden lg:h-[.95em]" aria-live="off">
+        <span className="relative mt-1 block h-[1.2em] overflow-hidden lg:h-[1.05em]" aria-live="off">
           <AnimatePresence mode="wait">
             <motion.span key={i} initial={{ opacity: 0, y: "60%" }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: "-60%" }} transition={{ duration: 0.4 }} className="grad absolute inset-x-0 top-0 block whitespace-nowrap pb-2 text-[clamp(1.7rem,7vw,2.6rem)] sm:text-[.72em] lg:text-[.64em]" data-twin-line="">{identity[i]}</motion.span>
           </AnimatePresence>
@@ -36,7 +36,7 @@ export function Hero() {
     <section className="relative" data-twin-ambient="">
       <div aria-hidden className="gridlines" />
       <div className="wrap relative grid items-center gap-8 pb-14 pt-6 sm:pt-10 lg:grid-cols-[1.35fr_1fr] lg:pb-20 lg:pt-20">
-        <div className="panel panel-hero text-center lg:text-left"><span aria-hidden className="scanline" />
+        <div className="panel panel-hero text-center lg:text-left">
           <p className="eyebrow rise">Technical Product Manager · UAE</p>
           <div className="relative flow-root"><HeroText i={i} /></div>
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start" style={{ animationDelay: ".35s" }}>
