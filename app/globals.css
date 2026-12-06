@@ -212,7 +212,7 @@ body::before { background: radial-gradient(60rem 40rem at 85% -8%, rgb(var(--pag
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
 /* living portrait */
-.portrait { --tx: 0; --ty: 0; width: clamp(230px, 28vw, 320px); aspect-ratio: 1; margin: 0 auto; perspective: 900px; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.portrait { --tx: 0; --ty: 0; width: clamp(190px, 28vw, 320px); aspect-ratio: 1; margin: 0 auto; perspective: 900px; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 .portrait-float { height: 100%; animation: orbFloat 6s cubic-bezier(.45,0,.55,1) infinite; }
 .portrait-tilt { position: relative; height: 100%; transform: translate3d(calc(var(--tx) * 10px), calc(var(--ty) * 8px), 0) rotateY(calc(var(--tx) * 9deg)) rotateX(calc(var(--ty) * -9deg)); transition: transform .5s var(--ease), scale .5s var(--ease); }
 .portrait:hover .portrait-tilt, .portrait:active .portrait-tilt { scale: 1.045; }
