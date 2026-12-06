@@ -36,7 +36,7 @@ export function Hero() {
     <section className="relative" data-twin-ambient="">
       <div aria-hidden className="gridlines" />
       <div className="wrap relative grid items-center gap-12 pb-14 pt-9 sm:pt-14 lg:grid-cols-[1.35fr_1fr] lg:pb-20 lg:pt-20">
-        <div className="text-center lg:text-left">
+        <div className="panel panel-hero text-center lg:text-left"><span aria-hidden className="scanline" />
           <p className="eyebrow rise">Technical Product Manager · UAE</p>
           <div className="relative flow-root"><HeroText i={i} /></div>
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start" style={{ animationDelay: ".35s" }}>
