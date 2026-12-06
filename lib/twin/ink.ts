@@ -5,7 +5,7 @@ import type { Twin } from "./scene";
 export type Ink = { update(twin: Twin | null): void; dispose(): void };
 
 const TEXT = "[data-twin-line], main :is(h1,h2,h3,h4,p,li,dt,dd,label,figcaption,blockquote), footer :is(p,li)";
-const BOX = "main :is(.btn,.card,.glass,.chip,.seg,.portrait,img,table,input,textarea,svg[role=img])";
+const BOX = "main :is(.btn,.voices,button,.card,.glass,.chip,.seg,.portrait,img,table,input,textarea,svg[role=img])";
 const MAX = 32;
 
 export function createInk(): Ink {

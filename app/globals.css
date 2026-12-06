@@ -295,3 +295,20 @@ header { view-transition-name: site-header; }
 .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));border-radius:0}
 @media (min-width:768px){.mobile-bar{display:none}}
 @media (max-width:767px){body{padding-bottom:4.25rem}}
+
+/* recommendations carousel */
+.voices { position: relative; max-width: 52rem; margin: 0 auto; padding: 3.5rem 1.5rem 2rem; text-align: center; border-radius: 28px; outline: none; background: radial-gradient(60% 70% at 50% 0%, rgb(var(--accent) / .10), transparent 70%); }
+.voices:focus-visible { box-shadow: 0 0 0 2px rgb(var(--accent)); }
+.voices-mark { position: absolute; top: -.2rem; left: 50%; translate: -50% 0; font: 600 7rem/1 "Playfair Display", serif; color: rgb(var(--accent) / .35); animation: orbFloat 5s ease-in-out infinite; pointer-events: none; }
+.voices-quote { min-height: 9.5rem; font-family: "Space Grotesk", system-ui, sans-serif; font-size: clamp(1.1rem, 2.4vw, 1.55rem); line-height: 1.5; letter-spacing: -.01em; }
+.voices-avatar { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 99px; color: #fff; font-weight: 600; flex-shrink: 0; }
+.voices-btn { width: 2.5rem; height: 2.5rem; border-radius: 99px; border: 1px solid rgb(var(--line) / .2); transition: transform .25s, border-color .25s, background .25s; }
+.voices-btn:hover { border-color: rgb(var(--accent)); background: rgb(var(--accent) / .12); transform: scale(1.08); }
+.voices-dot { position: relative; width: 28px; height: 20px; display: grid; place-items: center; }
+.voices-dot span { display: block; width: 100%; height: 3px; border-radius: 3px; background: rgb(var(--line) / .22); transform-origin: left; transition: background .3s; position: relative; overflow: hidden; }
+.voices-dot[data-on="true"] span { background: rgb(var(--accent)); transform: scaleX(0); }
+.voices-dot[data-on="true"] { }
+.voices-dot[data-on="true"]::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: rgb(var(--line) / .22); }
+.voices-dot[data-on="true"] span { z-index: 1; }
+@keyframes voicesFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .voices-mark { animation: none; } }
