@@ -6,14 +6,12 @@ export function CareerView() {
   return (
     <div className="space-y-5">
           <section className="card p-5 md:p-6" aria-labelledby="rv-docs">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-              <h2 id="rv-docs" className="rv-h">Professional documents</h2>
-              <div className="flex flex-wrap gap-2">
-                <a className="btn btn-accent !px-4 !py-2 !text-sm" href={`mailto:${site.email}`}>Email me <span aria-hidden>→</span></a>
-                <a className="btn btn-ghost !px-4 !py-2 !text-sm" href={site.linkedin}>LinkedIn</a>
-                <a className="btn btn-ghost !px-4 !py-2 !text-sm" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
-                <a className="btn btn-ghost !px-4 !py-2 !text-sm" href="/mark-gomez.vcf" download>Save contact</a>
-              </div>
+            <h2 id="rv-docs" className="rv-h">Professional documents</h2>
+            <div className="contact-row mt-4">
+              <a className="btn btn-accent" href={`mailto:${site.email}`}>Email me <span aria-hidden>→</span></a>
+              <a className="btn btn-ghost" href={site.linkedin}>LinkedIn</a>
+              <a className="btn btn-ghost" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+              <a className="btn btn-ghost" href="/mark-gomez.vcf" download>Save contact</a>
             </div>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
               {[recruiter.docs.cv, recruiter.docs.onePager].map((d) => (

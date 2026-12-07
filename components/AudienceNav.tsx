@@ -7,11 +7,15 @@ const views = [
 export function AudienceNav({ on }: { on: string }) {
   return (
     <nav aria-label="Choose your view" className="wrap">
-      <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+      <p className="mono mb-3 text-center text-[.68rem] uppercase tracking-[.2em] text-soft">Choose your view</p>
+      <ul className="aud">
         {views.map((v) => (
-          <li key={v.id}><Link href={v.href} aria-current={on === v.id ? "page" : undefined} className={`card block h-full p-3 sm:p-4 ${on === v.id ? "!border-accent" : ""}`}>
-            <span className="block text-sm font-semibold leading-tight">{v.label}</span><span className="mt-1 hidden text-xs text-soft sm:block">{v.note}</span>
-          </Link></li>
+          <li key={v.id}>
+            <Link href={v.href} aria-current={on === v.id ? "page" : undefined} className="aud-item">
+              <span className="aud-label">{v.label}</span>
+              <span className="aud-note">{v.note}</span>
+            </Link>
+          </li>
         ))}
       </ul>
     </nav>
