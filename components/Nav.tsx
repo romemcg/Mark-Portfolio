@@ -30,11 +30,11 @@ export function Nav() {
     <header className="sticky top-0 z-50 border-b border-line/10 bg-bg/70 backdrop-blur-xl">
       <div className="wrap flex h-16 items-center justify-between gap-3">
         <Wordmark onClick={() => setOpen(false)} />
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {links.map((l) => {
             const on = path.startsWith(l.href);
             return (
-              <Link key={l.href} href={l.href} aria-current={on ? "page" : undefined} className={`relative rounded-lg px-2.5 py-2 text-sm transition hover:text-ink ${on ? "text-ink" : "text-soft"}`}>
+              <Link key={l.href} href={l.href} aria-current={on ? "page" : undefined} className={`relative whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition hover:text-ink ${on ? "text-ink" : "text-soft"}`}>
                 {l.label}
                 {on && <motion.span layoutId="nav-on" aria-hidden className="absolute inset-x-2.5 -bottom-[13px] h-px bg-accent" />}
               </Link>
@@ -44,14 +44,14 @@ export function Nav() {
         <div className="flex items-center gap-2">
           {search}
           <ThemeToggle />
-          <Link href="/recruiter/" aria-current={path.startsWith("/recruiter") ? "page" : undefined} className="btn btn-accent whitespace-nowrap !min-h-0 !px-3.5 !py-2 !text-sm"><span className="hidden min-[420px]:inline">Recruiter view</span><span className="min-[420px]:hidden">Hiring</span></Link>
-          <button aria-expanded={open} aria-controls="mobile-nav" aria-label="Menu" onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-xl border border-line/20 md:hidden">
+          <Link href="/recruiter/" aria-current={path.startsWith("/recruiter") ? "page" : undefined} className="btn btn-accent whitespace-nowrap !min-h-0 !px-3.5 !py-2 !text-sm"><span className="hidden min-[480px]:inline">Recruiter view</span><span className="min-[480px]:hidden">Hiring</span></Link>
+          <button aria-expanded={open} aria-controls="mobile-nav" aria-label="Menu" onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-xl border border-line/20 lg:hidden">
             <span aria-hidden className="text-lg">{open ? "✕" : "☰"}</span>
           </button>
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="wrap grid max-h-[calc(100dvh-4rem)] gap-1 overflow-y-auto pb-4 md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="wrap grid max-h-[calc(100dvh-4rem)] gap-1 overflow-y-auto pb-4 lg:hidden">
           {[{ href: "/", label: "Home" }, ...links, { href: "/hiring-manager/", label: "For hiring managers" }, { href: "/technical/", label: "For technical leaders" }, { href: "/lab/", label: "Product lab" }].map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg hover:bg-ink/10">{l.label}</Link>
           ))}
