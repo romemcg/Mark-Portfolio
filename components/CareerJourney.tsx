@@ -35,8 +35,13 @@ export function CareerJourney() {
   const step = (d: number) => setOn(order[(order.indexOf(on) + d + order.length) % order.length]);
   return (
     <div className="glass rounded-[24px] p-3 md:p-6">
-      <div className="overflow-x-auto pb-2">
-        <div className="min-w-[660px]">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:hidden" role="group" aria-label="Career chapters">
+        {order.map((id) => { const b = lanes.flatMap((l) => l.bars).find((q) => q.id === id)!; return (
+          <button key={id} onClick={() => setOn(id)} aria-pressed={on === id} className={`flex min-h-11 items-center justify-center rounded-xl border px-3 text-center text-sm font-semibold transition-colors ${on === id ? "border-accent bg-accent text-onaccent" : "border-accent/30 bg-accent/15"}`}>{b.label}</button>
+        ); })}
+      </div>
+      <div className="hidden pb-2 md:block">
+        <div>
           {lanes.map((l) => (
             <div key={l.name} className="grid grid-cols-[5.5rem_1fr] items-center gap-2 py-1.5">
               <span className="mono text-[.65rem] uppercase tracking-widest text-soft">{l.name}</span>
@@ -45,17 +50,18 @@ export function CareerJourney() {
                   <motion.button key={b.id} onClick={() => setOn(b.id)} aria-pressed={on === b.id} aria-label={`${b.label}, ${(roles.find((r) => r.id === b.id) ?? extra[b.id]).dates}`}
                     initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: order.indexOf(b.id) * 0.09 }}
                     style={{ left: `${x(b.from)}%`, width: `${x(b.to) - x(b.from) - 0.35}%`, transformOrigin: "left" }}
-                    className={`absolute inset-y-1 overflow-hidden whitespace-nowrap rounded-md border px-2 text-left text-xs font-semibold transition-colors ${on === b.id ? "border-accent bg-accent text-onaccent" : "border-accent/30 bg-accent/15 hover:bg-accent/30"}`}>
-                    {b.label}
+                    className={`absolute inset-y-1 flex items-center justify-center overflow-hidden whitespace-nowrap rounded-md border px-1 text-center text-xs font-semibold transition-colors ${on === b.id ? "border-accent bg-accent text-onaccent" : "border-accent/30 bg-accent/15 hover:bg-accent/30"}`}>
+                    {x(b.to) - x(b.from) > 6 ? <span className="truncate">{b.label}</span> : <span className="sr-only">{b.label}</span>}
                   </motion.button>
                 ))}
+                {l.bars.filter((b) => x(b.to) - x(b.from) <= 6).map((b) => <span key={b.id} aria-hidden className="pointer-events-none absolute inset-y-0 flex items-center text-xs font-semibold text-soft" style={{ right: `${100 - x(b.from) + 0.8}%` }}>{b.label}</span>)}
               </div>
             </div>
           ))}
           <div className="grid grid-cols-[5.5rem_1fr] gap-2" aria-hidden><span /><div className="relative h-5">{[2016, 2018, 2020, 2022, 2024, 2026].map((y) => <span key={y} className="mono absolute text-[.65rem] text-soft" style={{ left: `${x(y)}%` }}>{y}</span>)}</div></div>
         </div>
       </div>
-      <p className="text-xs text-soft md:hidden">Swipe the timeline sideways, or use the arrows.</p>
+      <p className="mt-3 text-center text-xs text-soft md:hidden">Tap a chapter above, or use the arrows.</p>
       <AnimatePresence mode="wait">
         <motion.article key={on} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }} className="card mt-4 p-5 md:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
