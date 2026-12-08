@@ -377,8 +377,8 @@ header { view-transition-name: site-header; }
 @keyframes introOut { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .stage-wall { animation: none; transform: translateZ(500px); } }
 @media print { .intro, .stage-view { display: none !important; } }
-/* Full-length portrait: shoes rest on the gallery floor, with a soft backlight so the navy suit reads. */
-.stage-me { bottom: 4%; height: 92%; filter: drop-shadow(0 0 3px rgb(148 200 255 / .75)) drop-shadow(0 0 30px rgb(56 189 248 / .45)); }
-.stage-floor::after { content: ""; position: absolute; left: var(--me-x, 50%); bottom: 4%; width: 220px; height: 26px; transform: translate(-50%, 50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(125 211 252 / .55), transparent); }
+/* Full-length portrait: shoes rest on the gallery floor, no halo. */
+.stage-me { bottom: 4%; height: 92%; filter: drop-shadow(0 10px 18px rgb(0 0 0 / .55)); }
+.stage-floor::after { content: ""; position: absolute; left: var(--me-x, 50%); bottom: 4%; width: 220px; height: 26px; transform: translate(-50%, 50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(125 211 252 / .22), transparent); }
 @media (max-width: 1023px) { .stage-view { height: 66svh; max-height: 620px; min-height: 420px; } }
 @media (min-width: 1024px) { .stage-me { height: 90%; } }
