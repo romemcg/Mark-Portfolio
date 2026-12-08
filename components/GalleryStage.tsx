@@ -7,6 +7,7 @@ import { LiveFigure } from "@/components/LiveFigure";
 const N = 21;
 const src = (i: number) => `/img/gallery/${i % N}.webp`;
 const COLS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
+const place = (a: number, r: number) => `translate(-50%,-50%) rotateY(${-a}deg) translateZ(-1100px) translateY(${(r - 1) * 184}px)`;
 
 // Camera follows the mouse or a sideways drag, and drifts gently on its own when idle.
 function useCamera() {
@@ -15,11 +16,18 @@ function useCamera() {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let target = 0, x = 0, last = -1e9, raf = 0, seen = true;
+    // The wall never stops: each column travels round the arc and wraps at the off-screen edge.
+    const tiles = Array.from(el.querySelectorAll<HTMLElement>(".stage-tile"));
+    const span = COLS.length * 15;
     const move = (e: PointerEvent) => { target = (e.clientX / innerWidth) * 2 - 1; last = performance.now(); };
     const tick = (t: number) => {
       const want = t - last < 2500 ? target : Math.sin(t / 1900) * 0.7;
       x += (want - x) * 0.06;
       el.style.setProperty("--cam", x.toFixed(4));
+      for (const tile of tiles) {
+        const a = ((Number(tile.dataset.c) * 15 + t * 0.004 + span / 2) % span) - span / 2;
+        tile.style.transform = place(a, Number(tile.dataset.r));
+      }
       raf = seen ? requestAnimationFrame(tick) : 0;
     };
     const io = new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(tick); });
@@ -38,7 +46,7 @@ export function GalleryStage() {
       <div className="stage-cam">
         <div className="stage-wall">
           {COLS.map((c, x) => [0, 1, 2].map((r) => (
-            <img key={`${c}.${r}`} src={src(x * 3 + r + x)} alt="" className="stage-tile" style={{ transform: `translate(-50%,-50%) rotateY(${-c * 15}deg) translateZ(-1100px) translateY(${(r - 1) * 184}px)` }} />
+            <img key={`${c}.${r}`} src={src(x * 3 + r + x)} alt="" className="stage-tile" data-c={c} data-r={r} style={{ transform: place(c * 15, r) }} />
           )))}
         </div>
       </div>
