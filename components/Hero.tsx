@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { identity } from "@/content/data";
-import { Portrait } from "@/components/Portrait";
+import { GalleryStage, RingIntro } from "@/components/GalleryStage";
 import { proof } from "@/content/recruiting";
 
 // data-twin-line marks the text the 3D layer gently clears a soft pocket behind (lib/twin/ink.ts).
@@ -33,10 +33,12 @@ export function Hero() {
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="relative" data-twin-ambient="">
-      <div aria-hidden className="gridlines" />
-      <div className="wrap relative grid items-center gap-8 pb-14 pt-6 sm:pt-10 lg:grid-cols-[1.35fr_1fr] lg:pb-20 lg:pt-20">
-        <div className="panel panel-hero text-center lg:text-left">
+    <>
+      <RingIntro />
+      <section className="stage">
+        <GalleryStage />
+        <div className="wrap relative pb-12 pt-2 lg:py-16">
+          <div className="text-center lg:max-w-[34rem] lg:text-left">
           <p className="eyebrow rise">Technical Product Manager · UAE</p>
           <div className="relative flow-root"><HeroText i={i} /></div>
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start" style={{ animationDelay: ".35s" }}>
@@ -44,19 +46,19 @@ export function Hero() {
             <Link href="/recruiter/" className="btn btn-ghost !px-6 !py-3.5">Hiring? 60 second view</Link>
             <a href="/Mark-Gomez-CV.pdf" download className="px-2 py-2 text-sm text-soft underline decoration-accent underline-offset-4 hover:text-accent">Download CV</a>
           </div>
-          <dl className="rise mx-auto mt-8 grid max-w-xl grid-cols-3 gap-3 lg:mx-0" style={{ animationDelay: ".42s" }} data-twin-line="">
+          </div>
+        </div>
+      </section>
+      <section className="wrap py-10 text-center">
+        <p className="display text-2xl">Mark Jerome Gomez</p>
+        <p className="mt-1 text-sm text-soft">Engineer by training, product leader by practice</p>
+        <p className="mono mt-3 text-[.68rem] uppercase tracking-wider text-soft">~6 yrs · MBA with Distinction · Licensed ECE</p>
+        <div className="mt-8">
+          <dl className="rise mx-auto grid max-w-xl grid-cols-3 gap-3" style={{ animationDelay: ".42s" }} data-twin-line="">
             {proof.map((p) => <div key={p.value} className="border-l-2 border-accent/60 pl-3 text-left"><dt className="display text-xl sm:text-2xl">{p.value}</dt><dd className="text-[.7rem] leading-snug text-soft">{p.label}, {p.where}</dd></div>)}
           </dl>
         </div>
-        <div className="rise order-first mx-auto w-full max-w-sm lg:order-none" style={{ animationDelay: ".2s" }}>
-          <Portrait />
-          <div className="mt-9 text-center">
-            <p className="display text-2xl">Mark Jerome Gomez</p>
-            <p className="mt-1 text-sm text-soft">Engineer by training, product leader by practice</p>
-            <p className="mono mt-3 text-[.68rem] uppercase tracking-wider text-soft">~6 yrs · MBA with Distinction · Licensed ECE</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

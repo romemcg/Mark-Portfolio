@@ -1,0 +1,59 @@
+"use client";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+
+// Decorative only: a curved wall of project screens behind a cutout portrait, with a short skippable ring intro.
+const N = 21;
+const src = (i: number) => `/img/gallery/${i % N}.webp`;
+const COLS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
+
+export function GalleryStage() {
+  return (
+    <div className="stage-view" aria-hidden>
+      <div className="stage-cam">
+        <div className="stage-wall">
+          {COLS.map((c, x) => [0, 1, 2].map((r) => (
+            <img key={`${c}.${r}`} src={src(x * 3 + r + x)} alt="" className="stage-tile" style={{ transform: `translate(-50%,-50%) rotateY(${-c * 15}deg) translateZ(-1100px) translateY(${(r - 1) * 184}px)` }} />
+          )))}
+        </div>
+      </div>
+      <div className="stage-floor" />
+      <img src="/img/mark-cutout.webp" alt="" className="stage-me" />
+    </div>
+  );
+}
+
+export function RingIntro() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { if (sessionStorage.getItem("intro")) return; } catch {}
+    setOn(true);
+  }, []);
+  useEffect(() => {
+    if (!on) return;
+    const done = () => { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); };
+    const t = setTimeout(done, 3400);
+    const key = (e: KeyboardEvent) => e.key === "Escape" && done();
+    addEventListener("keydown", key);
+    return () => { clearTimeout(t); removeEventListener("keydown", key); };
+  }, [on]);
+  if (!on) return null;
+  // Portal to body so the overlay sits above the nav and the mobile action bar.
+  return createPortal(
+    <div className="intro">
+      <div className="intro-ring" aria-hidden>
+        {[{ n: 18, r: 34 }, { n: 24, r: 46 }].map((ring, k) => (
+          <div key={k} className={`intro-spin intro-spin-${k}`}>
+            {Array.from({ length: ring.n }, (_, i) => (
+              <img key={i} src={src(i + k * 7)} alt="" style={{ width: `${(ring.r * 6) / ring.n}vmin`, transform: `translate(-50%,-50%) rotate(${(360 / ring.n) * i}deg) translateY(-${ring.r}vmin)` }} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <p className="intro-text display">Hi, I&apos;m Mark.<span>Product, built end to end.</span></p>
+      <button className="intro-skip" onClick={() => { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); }}>Skip intro</button>
+    </div>,
+    document.body
+  );
+}
