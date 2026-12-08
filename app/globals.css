@@ -382,3 +382,7 @@ header { view-transition-name: site-header; }
 .stage-floor::after { content: ""; position: absolute; left: var(--me-x, 50%); bottom: 4%; width: 220px; height: 26px; transform: translate(-50%, 50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(125 211 252 / .22), transparent); }
 @media (max-width: 1023px) { .stage-view { height: 66svh; max-height: 620px; min-height: 420px; } }
 @media (min-width: 1024px) { .stage-me { height: 90%; } }
+/* 3D camera: --cam runs from -1 to 1. Wall swings one way, figure shifts and turns the other. */
+.stage-wall { animation: none; transform: translateZ(500px) rotateY(calc(var(--cam, 0) * 18deg)); }
+.stage-me { transform: translateX(calc(-50% - var(--cam, 0) * 26px)) perspective(900px) rotateY(calc(var(--cam, 0) * 14deg)); transform-origin: 50% 100%; }
+.stage-floor::after { transform: translate(calc(-50% - var(--cam, 0) * 26px), 50%); }

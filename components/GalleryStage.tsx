@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 // Decorative only: a curved wall of project screens behind a cutout portrait, with a short skippable ring intro.
@@ -7,9 +7,33 @@ const N = 21;
 const src = (i: number) => `/img/gallery/${i % N}.webp`;
 const COLS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
 
+// Camera follows the mouse or a sideways drag, and drifts gently on its own when idle.
+function useCamera() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let target = 0, x = 0, last = -1e9, raf = 0, seen = true;
+    const move = (e: PointerEvent) => { target = (e.clientX / innerWidth) * 2 - 1; last = performance.now(); };
+    const tick = (t: number) => {
+      const want = t - last < 2500 ? target : Math.sin(t / 1900) * 0.7;
+      x += (want - x) * 0.06;
+      el.style.setProperty("--cam", x.toFixed(4));
+      raf = seen ? requestAnimationFrame(tick) : 0;
+    };
+    const io = new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(tick); });
+    io.observe(el);
+    addEventListener("pointermove", move, { passive: true });
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("pointermove", move); };
+  }, []);
+  return ref;
+}
+
 export function GalleryStage() {
+  const ref = useCamera();
   return (
-    <div className="stage-view" aria-hidden>
+    <div ref={ref} className="stage-view" aria-hidden>
       <div className="stage-cam">
         <div className="stage-wall">
           {COLS.map((c, x) => [0, 1, 2].map((r) => (
