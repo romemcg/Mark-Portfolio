@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { LiveFigure } from "@/components/LiveFigure";
 
 // Decorative only: a curved wall of project screens behind a cutout portrait, with a short skippable ring intro.
 const N = 21;
@@ -51,7 +50,7 @@ export function GalleryStage() {
         </div>
       </div>
       <div className="stage-floor" />
-      <LiveFigure />
+      <img src="/img/mark-cutout.webp" alt="" className="stage-me" />
     </div>
   );
 }

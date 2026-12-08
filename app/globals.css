@@ -408,3 +408,6 @@ header { view-transition-name: site-header; }
 :root[data-theme="light"] .intro-spin img { box-shadow: 0 4px 12px rgb(30 52 96 / .25); }
 :root[data-theme="light"] .intro-skip { background: rgb(255 255 255 / .85); border-color: rgb(13 22 40 / .35); }
 @media (min-width: 1024px) { :root[data-theme="light"] .stage-view::after { background: linear-gradient(90deg, rgb(238 242 250 / .96) 30%, rgb(238 242 250 / .72) 48%, transparent 66%); } }
+/* The portrait is never warped or turned: only the wall behind it moves. */
+.stage-me { transform: translateX(-50%); }
+.stage-floor::after { transform: translate(-50%, 50%); }
