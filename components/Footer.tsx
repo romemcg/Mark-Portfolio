@@ -6,7 +6,7 @@ import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 export function Footer() {
   const cols: [string, [string, string][]][] = [
     ["Work", [["/projects/", "Projects"], ["/case-studies/", "Case studies"], ["/lab/", "Product lab"]]],
-    ["Person", [["/about/", "About"], ["/career/", "Career"], ["/contact/", "Contact"]]],
+    ["Person", [["/about/", "About"], ["/career/", "Career"], ["/contact/", "Contact"], ["/credits/", "Credits"]]],
     ["Hiring", [["/recruiter/", "Recruiter view"], ["/hiring-manager/", "Hiring managers"], ["/technical/", "Technical leaders"]]],
   ];
   return (
