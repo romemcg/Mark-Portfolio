@@ -1,3 +1,4 @@
+import SystemsInMotion from "@/components/SystemsInMotion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,6 +37,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <article className="wrap max-w-5xl pb-10 pt-16 md:pt-24"><div className="max-w-3xl">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm"><Link href="/projects/" className="text-soft hover:text-accent">← All projects</Link>{parent && <Link href={`/projects/${parent.slug}/`} className="text-soft hover:text-accent">Part of {parent.name}</Link>}</div>
+      {p.statusNote && <p className="mt-4 rounded-xl border border-line/20 bg-tint px-4 py-3 text-sm"><strong>Status:</strong> {p.statusNote}</p>}
       <div className="mt-6 flex items-center gap-3"><Maturity level={projectLevel[p.slug]} /><span className="text-sm text-soft">{p.period} · {p.type}</span></div>
       <h1 className="display mt-3 text-[clamp(2.4rem,7vw,4.2rem)]">{p.name}</h1>
       {!p.gallery && <div className="mt-6"><ProjectCover index={projects.indexOf(p)} tech={p.tech} title={p.name} slug={p.slug} /></div>}
@@ -82,6 +84,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {p.results && <Block title="Results">{list(p.results)}</Block>}
         {!prd && p.roadmap && <Block title="What is next">{list(p.roadmap)}</Block>}
       </div>
+      {p.viz && <SystemsInMotion only={p.viz} />}
       {prd && <PrdSections prd={prd} />}
       <SectionRail />
       {kids.length > 0 && (

@@ -71,7 +71,7 @@ PROJECTS = [
  ("Smart City Intelligence Hub", "Built a Next.js and TypeScript reference platform modelling 22+ IoT protocols and 18 solution architectures across device, connectivity, platform, data and application layers."),
  ("LIFE OS and LIKARO", "Scoped broad briefs into working MVPs using AI-assisted development: an eight-module planning app, and a 3D learning studio for digital twins (in development)."),
 ]
-PROJECTS_NOTE = "Personal projects, not employment."
+PROJECTS_NOTE = ""
 
 SKILLS = [
  ("Platforms and technologies", "IoT, AIoT, digital twins, enterprise SaaS, APIs, LoRaWAN, NB-IoT, Sigfox, BLE, Wi-Fi, cellular, BMS, command centres, LLMs and AI agents"),

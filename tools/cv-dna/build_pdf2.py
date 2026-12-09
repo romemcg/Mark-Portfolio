@@ -1,4 +1,4 @@
-import html, subprocess, cvdata as d
+import os, html, subprocess, cvdata as d
 b=html.escape
 INK="#0D1628";ACC="#185CD6";SOFT="#4A566C";TINT="#EDF1F8";BG="#070E1C";LINE="#C9D3E6"
 css=f'''
@@ -72,10 +72,10 @@ doc=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{d.NAM
 <h2>Core Competencies</h2><div class="comp">{comp}</div>
 <h2>Professional Experience</h2>{job(J[0])}{job(J[1])}{job(J[2])}{job(J[3])}{ind}
 <h2>Selected Client Work</h2><div class="strip">{strip}</div>
-<h2>Selected Projects and AI Builds (personal, not employment)</h2>{proj}
+<h2>Selected Projects and AI Builds</h2>{proj}
 <h2>Technical Skills and Platforms</h2>{sk}
 <div class="row"><div><h2>Education</h2>{ed}<h2>Licences</h2><ul class="sm">{lic}</ul></div><div><h2>Certifications</h2><ul class="sm">{cert}</ul><h2>Awards and Recognition</h2><p>{b(d.AWARDS)}</p></div></div>
 <h2>Professional Development</h2><ul class="sm">{dev}</ul>
 </div></body></html>'''
 open('cv2.html','w').write(doc)
-subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--no-pdf-header-footer','--export-tagged-pdf','--allow-file-access-from-files','--print-to-pdf=cv_visual.pdf','file:///home/claude/work/cv2.html'],check=True,capture_output=True)
+subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--no-pdf-header-footer','--export-tagged-pdf','--allow-file-access-from-files','--print-to-pdf=cv_visual.pdf','file://'+os.getcwd()+'/cv2.html'],check=True,capture_output=True)

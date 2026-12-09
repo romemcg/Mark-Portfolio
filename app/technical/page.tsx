@@ -6,6 +6,7 @@ import { Maturity } from "@/components/Maturity";
 import { HireCta } from "@/components/HireCta";
 import { SectionHead } from "@/components/home/SectionHead";
 import { PlatformStack } from "@/components/home/PlatformStack";
+import SystemsInMotion from "@/components/SystemsInMotion";
 import type { Level } from "@/content/recruiting";
 
 export const metadata: Metadata = { title: "For technical leaders", description: "IoT integration, digital twins, data flows and personal builds by Mark Jerome Gomez, a licensed electronics engineer and technical product manager.", alternates: { canonical: "/technical/" } };
@@ -32,6 +33,7 @@ export default function Technical() {
         {integration.map(([k, v]) => <div key={k} className="card p-6"><h2 className="display text-xl">{k}</h2><p className="mt-2 text-sm leading-relaxed text-soft">{v}</p></div>)}
       </section>
       <section className="wrap sec"><SectionHead eyebrow="Reference model" title="Sensor to decision, layer by layer." lead="Switch to technical detail." /><PlatformStack /></section>
+      <section className="wrap sec"><SystemsInMotion /></section>
       <section className="wrap sec">
         <SectionHead eyebrow="Own builds" title="What I built and how far it has got." />
         <div className="mt-8 grid gap-4 md:grid-cols-2">
