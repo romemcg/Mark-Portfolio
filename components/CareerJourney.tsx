@@ -13,7 +13,7 @@ const lanes: { name: string; bars: Bar[] }[] = [
     { id: "samsung", label: "Samsung", from: m(2020, 7), to: m(2023, 3) },
     { id: "disruptx", label: "Disrupt-X", from: m(2023, 3), to: m(2024, 10) },
     { id: "aldar", label: "Aldar", from: m(2024, 10), to: m(2025, 10) },
-    { id: "terminus", label: "Terminus", from: m(2025, 10), to: m(2026, 9) },
+    { id: "terminus", label: "Terminus", from: m(2025, 10), to: m(2026, 10) },
   ] },
   { name: "Study", bars: [
     { id: "ub", label: "BS Electronics", from: m(2015, 6), to: m(2020, 8) },

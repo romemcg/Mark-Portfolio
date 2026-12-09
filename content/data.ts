@@ -60,7 +60,7 @@ export const roles: Role[] = [
     company: "Terminus Group",
     place: "Dubai, UAE",
     title: "Product Manager, Enterprise AI and IoT Platforms",
-    dates: "Oct 2025 to Aug 2026",
+    dates: "Oct 2025 to Oct 2026",
     start: 2025,
     summary: "AIoT and Digital Twin platforms for large real estate and infrastructure portfolios across the GCC, with presales and solution definition alongside product ownership.",
     bullets: [
@@ -410,7 +410,7 @@ export const projects: Project[] = [
     slug: "terminus-presales-programmes",
     name: "Terminus Government and Enterprise Programmes",
     type: "Professional",
-    period: "Oct 2025 to Aug 2026",
+    period: "Oct 2025 to Oct 2026",
     blurb: "Presales and solution definition for municipal, destination and smart home opportunities across the GCC.",
     tech: ["AIoT", "Digital twin", "PRDs", "Integration specs"],
     problem: "Turn enterprise and government needs into solutions that engineering can validate and deliver.",
