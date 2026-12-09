@@ -33,14 +33,16 @@ r["projects"] = [
  {"name": "Smart City Solution Blueprint", "org": "Aldar", "status": "Delivered", "what": "Seven evaluation criteria, vendor checklist and scoring matrix, applied across three developments to replace vendor-led selection."},
  {"name": "Project Nexus Command & Control Centre", "org": "Aldar", "status": "Delivered", "what": "Reviewed technical site surveys for 80+ assets across BMS, security, access control, CCTV and fire alarm for consultants."},
  {"name": "Enterprise IoT SaaS Platform", "org": "Disrupt-X", "status": "Delivered", "what": "Owned the roadmap across environmental, fleet, parking and energy modules in the UAE, Saudi Arabia and Oman; grew adoption ~15%."},
- {"name": "Miral Smart Destination", "org": "Terminus", "status": "POC framing", "what": "Defined the full use-case scope and framed the POC validation path and success criteria."},
- {"name": "CareerOS", "org": "Personal", "status": "Built", "what": "Local-first AI CV engine where the LLM can only select human-verified facts; the no-invention rule is enforced in the database."},
- {"name": "Smart City Intelligence Hub", "org": "Personal", "status": "Built", "what": "Reference platform modelling 22+ IoT protocols and 18 solution architectures across connectivity, platform, data and applications."}]
+ {"name": "Smart Hospitality and Service Robotics", "org": "Terminus", "status": "Product and presales", "what": "Four-pillar AIoT hotel solution: guest room automation, delivery and concierge robots, building energy and a TacOS control tower. Projected 8-15% energy saving."},
+ {"name": "Smart Community Advisory (500 to 800 units)", "org": "Terminus", "status": "Proposal", "what": "Planned residential community across 13 technology domains: architecture, interoperability, data governance and cost modelling."},
+ {"name": "Strategic Wastewater Tunnel Digital Twin", "org": "Terminus", "status": "Presales", "what": "Architecture and comparison of sensing technologies for structural health, hydraulic monitoring and predictive maintenance."},
+ {"name": "Miral Smart Destination", "org": "Terminus", "status": "POC framing", "what": "Defined the full use-case scope; framed a predictive maintenance POC for ride assets with a projected 3 to 6 month ROI."},
+ {"name": "CareerOS", "org": "Personal", "status": "Built", "what": "Local-first AI CV engine where the LLM can only select human-verified facts; the no-invention rule is enforced in the database."}]
 
 SUMMARY = 'Technical product professional with six years across enterprise SaaS, IoT and AIoT platforms, digital twins and smart city programmes. Takes ownership from discovery through requirements, presales and multi-vendor delivery, and steps in early on integration, governance and adoption risks. Brings an electronics engineering foundation (licensed Electronics Engineer), an MBA with Distinction and Certified Scrum Product Owner credentials, and builds AI-assisted products alongside client work. Available immediately.'
 ACH={
-'Terminus Group':["Defined the AIoT and digital twin product for large GCC real estate and infrastructure portfolios, writing the PRDs, blueprints and integration specifications across device, middleware and application layers.",
- "Framed solutions and POC paths for Dubai Municipality wastewater management (proposed) and Al Wasl Smart Home, keeping Aldar's client-side requirements on one thread into vendor delivery."],
+'Terminus Group':["Defined AIoT and digital twin products for GCC real estate and infrastructure, and developed the Smart Home PDD v1, a 15-use-case library and a market map of 50+ property developers.",
+ "Supported the smart hospitality and robotics solution and a smart city advisory proposal for a planned 500 to 800 unit community; framed Al Wasl Smart Home, Miral and wastewater digital twin pursuits."],
 'Aldar Properties PJSC':["Drove the results above by using platform and operational data to prioritise monitoring, failure-response and energy improvements within an AED 30M+ digital platforms portfolio.",
  "Coordinated Siemens, ID Cube, Parkonic, consultants and operations teams through design, integration, testing and acceptance across IoT devices, BMS and enterprise platforms."],
 'Disrupt-X DMCC':["Earned promotion to Product Manager within six months, then grew platform adoption by improving onboarding and sharpening product-market fit across the UAE, Saudi Arabia and Oman.",
@@ -129,19 +131,20 @@ y = top
 heading(RX, y, RW, "Selected projects (employment and personal)"); y -= 21
 for pr in r["projects"]:
     head = Paragraph(f"<font name='SG' size='9'>{E(pr['name'])}</font> <font name='SG' color='#185CD6' size='6.4'>&nbsp;{E(pr['org']).upper()} \u00b7 {E(pr['status']).upper()}</font>", S("ph", fontSize=9, leading=11, spaceAfter=1))
-    txt = Paragraph(E(pr["what"]), S("pt", fontSize=8, leading=10, textColor=SOFT))
+    txt = Paragraph(E(pr["what"]), S("pt", fontSize=7.7, leading=9.4, textColor=SOFT))
     hh = head.wrap(RW - 10, 100)[1] + 1 + txt.wrap(RW - 10, 100)[1]
     c.setFillColor(BLUE); c.rect(RX, y - hh, 2.2, hh, stroke=0, fill=1)
     Frame(RX + 10, y - hh - 1, RW - 10, hh + 2, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0).addFromList([head, txt], c)
-    y -= hh + 8
-y -= 2
+    y -= hh + 5.5
+y -= 1
 heading(RX, y, RW, "Education and credentials"); y -= 19
 for i, (name, l1, l2) in enumerate([("pcu.png", "MBA with Distinction", "Philippine Christian University | 2024 - 2025"), ("ub.png", "BS Electronics Engineering", "University of Batangas | 2015 - 2020")]):
-    tile(RX, y - 21 - i * 25, 26, 21, name)
-    c.setFillColor(INK); c.setFont("DMB", 8.4); c.drawString(RX + 33, y - 8 - i * 25, l1); c.setFillColor(SOFT); c.setFont("DM", 7.4); c.drawString(RX + 33, y - 18 - i * 25, l2)
-y -= 52
-c.setFillColor(INK); c.setFont("DM", 7.8); c.drawString(RX, y - 4, "Licensed Electronics Engineer and Technician (PRC Philippines, 2022)"); c.drawString(RX, y - 15, "Certified Scrum Product Owner (CSPO), Scrum Alliance, 2026")
-print("right bottom", y - 4)
+    ex = RX + i * (RW / 2)
+    tile(ex, y - 21, 26, 21, name)
+    c.setFillColor(INK); c.setFont("DMB", 8.2); c.drawString(ex + 32, y - 8, l1); c.setFillColor(SOFT); c.setFont("DM", 6.8); c.drawString(ex + 32, y - 17, l2.split(" | ")[0]); c.drawString(ex + 32, y - 25, l2.split(" | ")[1])
+y -= 35
+c.setFillColor(INK); c.setFont("DM", 7.6); c.drawString(RX, y - 1, "Licensed Electronics Engineer (PRC, 2022)  |  CSPO, Scrum Alliance, 2026")
+print("right bottom", y - 3)
 
 tiles = r["impact"]; tg = 8; tw = (W - 2 * M - tg * (len(tiles) - 1)) / len(tiles); th = 48; ty = 44
 c.setFillColor(BLUE); c.setFont("SG", 8); c.drawString(M, ty + th + 6, "SELECTED BUSINESS IMPACT")

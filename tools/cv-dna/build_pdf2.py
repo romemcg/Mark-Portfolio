@@ -38,7 +38,7 @@ p,li{{text-align:justify;hyphens:none}}
 .jt{{font-weight:700;color:{ACC};font-size:8.7pt}}.jn{{font-style:italic;color:{SOFT};font-size:7.7pt}}
 ul{{list-style:none;margin-top:1mm}}li{{break-inside:avoid;position:relative;padding-left:3.4mm;margin-bottom:.7mm}}
 li:before{{content:"";position:absolute;left:.6mm;top:1.5mm;width:1.2mm;height:1.2mm;background:{ACC};border-radius:50%}}
-.strip{{display:flex;gap:3mm;margin-top:1mm}}.strip figure{{flex:1}}.strip img{{width:100%;height:10mm;object-fit:cover;border-radius:1.6mm;border:1px solid {LINE};display:block}}
+.strip{{display:flex;gap:3mm;margin-top:1mm}}.strip figure{{flex:1}}.strip img{{width:100%;height:8mm;object-fit:cover;border-radius:1.6mm;border:1px solid {LINE};display:block}}
 figcaption{{font-size:7.1pt;color:{SOFT};margin-top:.8mm;line-height:1.2}}figcaption b{{color:{INK}}}
 .proj{{display:flex;gap:3mm;margin-bottom:1.4mm;break-inside:avoid}}.proj img{{width:21mm;height:12.5mm;object-fit:cover;border-radius:1.6mm;border:1px solid {LINE};flex:none}}.proj p{{font-size:8.2pt}}
 .kv{{margin-bottom:.9mm;text-align:justify}}.kv b{{font-family:SG;font-weight:700;color:{INK}}}

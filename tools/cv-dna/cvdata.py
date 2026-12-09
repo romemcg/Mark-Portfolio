@@ -5,8 +5,8 @@ SUBLINE = "AI, IoT & Digital Platforms | Enterprise Systems Integration | Digita
 CREDS = "MBA · CSPO · Licensed Electronics Engineer"
 CONTACT = ["Dubai, UAE", "+971 55 844 3157", "mjerome.gomez@gmail.com", "linkedin.com/in/markgomezco", "markgomez.vercel.app"]
 
-SUMMARY = ("Technical product professional with six years across enterprise SaaS, IoT and AIoT platforms, digital twins and smart city "
- "programmes. Takes ownership from discovery through requirements, presales and multi-vendor delivery, and steps in early on integration, "
+SUMMARY = ("Technical product professional with six years across enterprise SaaS, IoT and AIoT platforms, digital twins, robotics-enabled hospitality, "
+ "smart residential and infrastructure programmes. Takes ownership from discovery through requirements, presales and multi-vendor delivery, and steps in early on integration, "
  "governance and adoption risks. Brings an electronics engineering foundation (licensed Electronics Engineer), an MBA with Distinction and "
  "Certified Scrum Product Owner credentials, and builds AI-assisted products alongside client work. Available immediately.")
 
@@ -18,7 +18,7 @@ RESULTS_NOTE = "Approximate results from platform and workflow improvements deli
 
 COMPETENCIES = [
  ("Product", "Product strategy and roadmaps; Discovery and use-case prioritisation (MoSCoW, RICE, value vs effort); Backlog and product ownership; PRDs, user stories, acceptance criteria; Adoption and benefits tracking; AI product strategy; LLM features with human-in-the-loop checks; AI agents and workflow automation"),
- ("Technical and integration", "IoT, AIoT and digital twins; APIs, data flows and system integration; Solution blueprints and integration specifications; BMS and building systems; UAT and release readiness"),
+ ("Technical and integration", "IoT, AIoT, digital twins and robotics integration; predictive maintenance; APIs, data flows and system integration; Solution blueprints and integration specifications; BMS and building systems; UAT and release readiness"),
  ("Delivery and governance", "Agile and Scrum; Multi-vendor and stakeholder management; RAID, change control and scope management; Executive status reporting; Requirements traceability"),
  ("Business and commercial", "Business and requirements analysis; Presales and solution framing; Vendor evaluation and scoring; Business case inputs; Market and competitor research"),
 ]
@@ -28,11 +28,12 @@ EXPERIENCE = [
   title="Product & Presales Manager, AIoT & Smart City Platforms",
   note="",
   bullets=[
-   "Carried Aldar's client-side smart city requirements into vendor delivery at Terminus, keeping smart home and connected-community programmes on one continuous thread from specification to delivery.",
-   "Defined the product for AIoT and digital twin platforms serving large GCC real estate and infrastructure portfolios, writing PRDs, system blueprints and integration flow specifications across device, middleware and application layers for smart home, smart destination, asset intelligence, municipal and ESG use cases.",
-   "Set technical governance standards for cybersecurity, data integrity and lifecycle maintainability, and shaped the roadmap from field deployment feedback and system constraints.",
-   "Framed solutions and POC paths for enterprise and government pursuits: Dubai Municipality wastewater management (proposed), Miral Smart Destination across its full use-case scope, and Al Wasl Smart Home.",
-   "Contributed to the Terminus AI City Operating System (TacOS) and IoC command centre solutions, working with architecture, engineering, OEMs and vendors to test feasibility and clear integration dependencies early.",
+   "Carried Aldar's client-side smart city requirements into Terminus vendor delivery, keeping the work on one thread from specification to delivery.",
+   "Defined AIoT and digital twin products for large GCC real estate and infrastructure portfolios, writing PRDs, system blueprints and integration specifications across device, middleware and application layers, and set technical standards for cybersecurity, data integrity and maintainability.",
+   "Developed the Smart Home Product Definition Document (PDD v1), a 15-use-case library and a market map of 50+ property developers; defined the Al Wasl Smart Home solution and contributed to the Aldar Smart Home mock-up villa.",
+   "Supported an integrated AIoT hospitality solution (guest room automation, service robots, intelligent building energy and a TacOS control tower) and robotics product and presales work covering navigation, elevator integration, automated charging and GRMS, BMS and PMS interoperability (proposed; the 8-15% annual energy saving is a projection).",
+   "Contributed to smart city advisory for a planned 500 to 800 unit residential community across 13 technology domains (proposal), covering architecture, interoperability, data governance and cost modelling.",
+   "Contributed to digital twin architecture and technology comparison for strategic wastewater tunnels (presales) and framed Miral Smart Destination, including a predictive maintenance POC with a projected 3 to 6 month ROI scenario; supported TacOS and IoC platform positioning.",
   ]),
  dict(company="Aldar Properties PJSC", place="Abu Dhabi, UAE", dates="Oct 2024 - Oct 2025",
   title="Product Owner & Smart City Lead, Connected Communities", note="",
@@ -51,9 +52,8 @@ EXPERIENCE = [
    "Owned the roadmap and backlog for IoT SaaS platforms spanning environmental monitoring, fleet and asset tracking, smart parking, energy optimisation, marketplace, CMS and partner management across the UAE, Saudi Arabia and Oman.",
    "Raised platform adoption by improving onboarding and sharpening product-market fit, using operational and product data to set roadmap priorities.",
    "Held acceptance above 95% across documented UAT scenarios through structured QA and cross-functional testing (reported figure).",
-   "Turned customer interviews, operator feedback and support data into requirements, user stories, acceptance criteria and test scenarios for clients including Masdar City, Emirates Golf Club and Al Ghurair Centre.",
+   "Turned customer interviews, operator feedback and support data into requirements, user stories, acceptance criteria and test scenarios for clients including Masdar City, Emirates Golf Club and Al Ghurair Centre, and represented the company at GITEX Dubai.",
    "Specified integration requirements and data flows across sensors, gateways, LoRaWAN, NB-IoT, Sigfox, BLE, Wi-Fi, cellular, APIs and dashboards; began as Product Engineer testing devices and writing integration guides and onboarding procedures.",
-   "Coordinated engineering, QA, partners and customers through sprint planning and release readiness, and represented the company at GITEX Dubai.",
   ]),
  dict(company="Samsung Electro-Mechanics", place="Philippines", dates="Jul 2020 - Feb 2023",
   title="Product Development Manager, R&D & Engineering Programmes",
@@ -61,7 +61,6 @@ EXPERIENCE = [
   bullets=[
    "Drove electronic component development from concept validation through production ramp-up, turning requirements into development plans, engineering trials, test plans and readiness decisions.",
    "Coordinated R&D, process engineering, production, quality, suppliers and Samsung headquarters in South Korea; investigated defects using test, production and quality data, traced root causes and prioritised corrective actions.",
-   "Maintained specifications, test evidence and change records for traceability, reliability validation and production readiness.",
   ]),
 ]
 
