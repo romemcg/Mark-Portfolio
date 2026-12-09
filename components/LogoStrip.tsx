@@ -8,7 +8,7 @@ const about: Record<string, { what: string; role: string }> = {
   samsung: { what: "Global maker of electronic components, including MLCCs, camera modules and semiconductor substrates.", role: "Product Development Engineer, then Manager | Jul 2020 to Feb 2023" },
   disruptx: { what: "Dubai technology company building IoT and facility management platforms for corporate real estate.", role: "Product Engineer, then Product Manager | Mar 2023 to Oct 2024" },
   aldar: { what: "Abu Dhabi's leading real estate developer and manager, behind large master planned communities.", role: "Product Owner and Smart City Lead | Oct 2024 to Oct 2025" },
-  terminus: { what: "Smart city and AIoT technology group building enterprise AI and IoT platforms.", role: "Product Manager, Enterprise AI and IoT Platforms | Oct 2025 to Oct 2026" },
+  terminus: { what: "Smart city and AIoT technology group building enterprise AI and IoT platforms.", role: "Product Manager, Enterprise AI and IoT Platforms | Oct 2025 to Aug 2026" },
 };
 const tech = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Rust", "SQLite", "Expo", "Claude"];
 

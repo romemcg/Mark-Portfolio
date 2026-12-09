@@ -34,3 +34,5 @@ One path, no exceptions:
 - Audience views: `/recruiter/`, `/hiring-manager/`, `/technical/`. Supporting pages: `/lab/` (synthetic demos) and `/evidence/`.
 - Maturity labels, proof points and decision stories live in `content/recruiting.ts`. Add a label for every new project or case study, and only restate verified content.
 - Analytics: `components/Analytics.tsx` sends `document_download`, `contact` and `work_open` events (plus `lab_demo`) to Vercel Web Analytics. View them in the Vercel project dashboard. Custom events depend on the Vercel plan.
+
+- The CV PDF is built from `tools/cv-dna/` (`cvdata.py` holds the content): `cd tools/cv-dna && python3 build_pdf2.py`, then copy `cv_visual.pdf` to `public/Mark-Gomez-CV.pdf`. The one-pager keeps its own landscape layout and builder (`tools/build-onepager.py`, which also holds its achievement-led project and profile text).

@@ -15,7 +15,7 @@ import { site } from "@/content/data";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.seoName} | Technical Product Manager, AIoT and Smart City Platforms`, template: `%s | ${site.seoName}` },
-  description: "Mark Jerome Gomez is a technical product manager based in the UAE. AI products with guardrails, AI agents, AIoT and digital platforms, smart cities, and things he builds.",
+  description: "Mark Jerome Gomez is a Technical Product Manager and Product Owner based in the UAE. AI, IoT and digital platforms, smart cities, digital twins, robotics integration, and products he builds.",
   openGraph: { title: site.seoName, description: site.tagline, siteName: site.seoName, type: "website", images: [{ url: `${site.url}/img/og-cover.jpg`, width: 1200, height: 630, alt: "Mark Jerome Gomez, technical product manager" }] },
   twitter: { card: "summary_large_image", title: site.seoName, description: site.tagline, images: [`${site.url}/img/og-cover.jpg`] },
   alternates: { canonical: "/" },
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org", "@type": "Person", name: site.fullName, alternateName: site.name, url: site.url,
     email: site.email, sameAs: [site.linkedin, site.github], address: { "@type": "PostalAddress", addressCountry: "AE" },
     alumniOf: [{ "@type": "CollegeOrUniversity", name: "University of Batangas" }, { "@type": "CollegeOrUniversity", name: "Philippine Christian University" }],
-    jobTitle: "Technical Product Manager, AIoT and Smart City Platforms", knowsAbout: ["AI product management", "Large language models", "AI agents", "AIoT", "Digital twins", "Smart cities", "IoT"],
+    jobTitle: "Technical Product Manager | Product Owner", knowsAbout: ["AI product management", "Large language models", "AI agents", "AIoT", "Digital twins", "Smart cities", "IoT", "Robotics integration", "Predictive maintenance", "Systems integration"],
   };
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>

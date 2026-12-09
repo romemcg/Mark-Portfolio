@@ -12,6 +12,7 @@ import { PrdSections } from "@/components/PrdSections";
 import { prds } from "@/content/prd";
 import { SectionRail } from "@/components/SectionRail";
 import { NextUp } from "@/components/NextUp";
+import Viz from "@/components/stories/Viz";
 import { LikaroPlayground, LikaroStats } from "@/components/LikaroPlayground";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
@@ -36,6 +37,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <article className="wrap max-w-5xl pb-10 pt-16 md:pt-24"><div className="max-w-3xl">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm"><Link href="/projects/" className="text-soft hover:text-accent">← All projects</Link>{parent && <Link href={`/projects/${parent.slug}/`} className="text-soft hover:text-accent">Part of {parent.name}</Link>}</div>
+      {p.statusNote && <p className="mt-4 rounded-xl border border-line/20 bg-tint px-4 py-3 text-sm"><strong>Status:</strong> {p.statusNote}</p>}
       <div className="mt-6 flex items-center gap-3"><Maturity level={projectLevel[p.slug]} /><span className="text-sm text-soft">{p.period} · {p.type}</span></div>
       <h1 className="display mt-3 text-[clamp(2.4rem,7vw,4.2rem)]">{p.name}</h1>
       {!p.gallery && <div className="mt-6"><ProjectCover index={projects.indexOf(p)} tech={p.tech} title={p.name} slug={p.slug} /></div>}
@@ -56,6 +58,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </figure>
       )}
       </div>
+      {p.viz && <div className="max-w-4xl"><Viz kinds={p.viz} /></div>}
       {p.gallery && (
         <div className="mt-8 grid gap-4 sm:gap-6 md:grid-cols-2">
           {p.gallery.map((g, i) => (
