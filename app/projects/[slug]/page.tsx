@@ -1,4 +1,3 @@
-import SystemsInMotion from "@/components/SystemsInMotion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,6 +12,7 @@ import { PrdSections } from "@/components/PrdSections";
 import { prds } from "@/content/prd";
 import { SectionRail } from "@/components/SectionRail";
 import { NextUp } from "@/components/NextUp";
+import Viz from "@/components/stories/Viz";
 import { LikaroPlayground, LikaroStats } from "@/components/LikaroPlayground";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
@@ -58,6 +58,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </figure>
       )}
       </div>
+      {p.viz && <div className="max-w-4xl"><Viz kinds={p.viz} /></div>}
       {p.gallery && (
         <div className="mt-8 grid gap-4 sm:gap-6 md:grid-cols-2">
           {p.gallery.map((g, i) => (
@@ -84,7 +85,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {p.results && <Block title="Results">{list(p.results)}</Block>}
         {!prd && p.roadmap && <Block title="What is next">{list(p.roadmap)}</Block>}
       </div>
-      {p.viz && <SystemsInMotion only={p.viz} />}
       {prd && <PrdSections prd={prd} />}
       <SectionRail />
       {kids.length > 0 && (

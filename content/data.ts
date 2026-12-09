@@ -408,6 +408,7 @@ export const projects: Project[] = [
       { src: "/img/projects/blueprint.webp", alt: "Smart city use case blueprint", caption: "Reusable use case blueprint." },
     ],
     caseStudies: ["smart-city-solution-blueprint", "live-aldar-app-review"],
+    viz: "parking",
   },
   {
     slug: "terminus-presales-programmes",
@@ -493,7 +494,7 @@ export const projects: Project[] = [
     period: "Oct 2025 to 2026",
     statusNote: "Solution architecture, comparative analysis and technical presales. POC framing for Miral. Nothing here is a completed deployment.",
     parent: "terminus-presales-programmes",
-    viz: "wastewater",
+    viz: "wastewater,maintenance",
     blurb: "Digital twin architecture and sensing technology comparison for strategic wastewater tunnels, plus predictive maintenance POC framing for amusement ride assets at a destination.",
     tech: ["Digital twin", "Structural health monitoring", "Predictive maintenance", "IoT sensing", "Hydraulic monitoring", "AI forecasting"],
     problem: "Underground infrastructure is hard to inspect and expensive to fail. Operators need to see flow, structure, gas and pumping in one place and act before faults become emergencies.",
