@@ -124,7 +124,7 @@ export const roles: Role[] = [
       "Led product development from concept validation through production ramp up.",
       "Coordinated R&D, process engineering, manufacturing, quality and production teams, including teams at Samsung headquarters in South Korea.",
       "Analysed production and quality data to find root causes and drive process improvement.",
-      "Recognised with the Best Practitioner, Most Outstanding Employee (Plating R&D) and Most Improved Process awards.",
+      "Recognised with Employee of the Month (Plating R&D, May 2022), Best Practitioner and Most Improved Process awards.",
     ],
     tools: ["Root cause analysis", "Reliability testing", "Process improvement", "NPI"],
     transferable: ["Systems thinking", "Data informed problem solving", "Shipping when mistakes are costly"],
@@ -414,12 +414,6 @@ export const projects: Project[] = [
       "Keep Mamsha and Saadiyat parking distinct. They are different sites with different commissioning stages.",
     ],
     results: ["Platform and workflow improvements contributed to about 30% better monitoring efficiency, about 40% faster failure response and about 25% lower energy costs. Digital platforms portfolio valued at AED 30M+ (programme scope)."],
-    gallery: [
-      { src: "/img/projects/saadiyat.webp", alt: "Smart parking and mobility across Saadiyat and Mamsha", caption: "Smart parking and mobility platform across Saadiyat and Mamsha." },
-      { src: "/img/projects/nexus.webp", alt: "Command and Control Centre review", caption: "Project Nexus: Command and Control Centre." },
-      { src: "/img/projects/smartcomm.webp", alt: "Smart communities and digital experience strategy", caption: "Smart communities and digital experience strategy." },
-      { src: "/img/projects/blueprint.webp", alt: "Smart city use case blueprint", caption: "Reusable use case blueprint." },
-    ],
     caseStudies: ["smart-city-solution-blueprint", "live-aldar-app-review"],
     viz: "twin,ccc,parking",
   },
@@ -482,7 +476,7 @@ export const projects: Project[] = [
     blurb: "Smart home product definition, a smart home mock up villa, Al Wasl Smart Home and a smart city advisory proposal for a planned 500 to 800 unit residential community.",
     tech: ["Smart home", "IoT", "Systems integration matrix", "Data governance", "TCO modelling"],
     problem: "Developers buy smart community technology from fragmented vendors, so systems do not interoperate, sustainability data is patchy and residents get disconnected experiences.",
-    role: "Product owner for the smart home definition work and a contributor to the community advisory proposal. Ownership of each advisory deliverable is still being confirmed.",
+    role: "Product owner for the smart home definition work, and a contributor to the community advisory proposal and solution definition. The deliverables listed describe the proposal scope, not individual ownership of each one.",
     features: [
       "Smart Home Product Definition Document (PDD v1), a 15 use case library and a market map of 50+ property developers.",
       "Al Wasl Smart Home solution definition and contribution to an Aldar smart home mock up villa.",
@@ -580,7 +574,7 @@ export const projects: Project[] = [
       "Investigated defects with test, production and quality data, traced root causes and prioritised corrective actions.",
       "Coordinated R&D, process engineering, production, quality, suppliers and Samsung headquarters in South Korea.",
     ],
-    results: ["Recognised with the Best Practitioner, Most Outstanding Employee (Plating R&D) and Most Improved Process awards. No yield or cost figures are published."],
+    results: ["Recognised with Employee of the Month (Plating R&D, May 2022), Best Practitioner and Most Improved Process awards. No yield or cost figures are published."],
     viz: "smt",
   },
   {
@@ -1029,7 +1023,7 @@ export const recruiter = {
     terminus: ["Owned product definition, roadmap and platform architecture for AIoT and Digital Twin platforms deployed across large scale real estate and infrastructure portfolios in the GCC.", "Produced PRDs, system blueprints and integration flow specifications across device, middleware and application layers, and set technical governance standards for cybersecurity, data integrity and lifecycle maintainability."],
     aldar: ["Delivered connected community platforms across Saadiyat, Mamsha and The Grove with Siemens, ID Cube and Parkonic, including smart parking and building intelligence.", "Created the Smart City Solution Blueprint, a reusable scoring framework for use cases and vendors, applied across three developments."],
     disruptx: ["Promoted from Product Engineer to Product Manager within six months, owning IoT SaaS platforms across the UAE, Saudi Arabia and Oman.", "Drove platform development and device integrations over LoRaWAN, NB-IoT, Sigfox and BLE through structured UAT."],
-    samsung: ["Led electronic component development from concept validation to mass production, working across R&D, quality and Samsung headquarters in South Korea.", "Recognised with the Best Practitioner, Most Outstanding Employee (Plating R&D) and Most Improved Process awards."],
+    samsung: ["Led electronic component development from concept validation to mass production, working across R&D, quality and Samsung headquarters in South Korea.", "Recognised with Employee of the Month (Plating R&D, May 2022), Best Practitioner and Most Improved Process awards."],
   } as Record<string, string[]>,
   profile: [
     { who: "Aldar", what: "owned requirements and delivery across Aldar communities; created a reusable smart city blueprint." },
@@ -1069,7 +1063,7 @@ export const recruiter = {
     { group: "AI and Connected Platforms", items: ["AI Products", "LLM Applications", "AI Agents", "IoT", "AIoT", "Smart Cities", "Digital Twins"] },
     { group: "Technical Delivery and Integration", items: ["APIs", "System Integration", "Data Flows", "Solution Blueprints", "UAT", "Release Readiness"] },
     { group: "Programme and Delivery Governance", items: ["Multi Vendor Delivery", "RAID Management", "Change Control", "Requirements Traceability"] },
-    { group: "Tools and Prototyping", items: ["Jira", "Confluence", "Power BI", "Excel", "MS Project", "n8n", "AI Assisted Prototyping"] },
+    { group: "Tools and Prototyping", items: ["Jira", "Confluence", "Power BI", "Excel", "MS Project", "SharePoint", "Figma", "Miro", "n8n", "Primavera P6 (read only, contractor schedules)", "AI Assisted Prototyping"] },
   ],
   credentials: [
     { group: "Professional Licences", items: ["Registered Electronics Engineer (REE), Philippines", "Registered Electronics Technician (RTech), Philippines"] },

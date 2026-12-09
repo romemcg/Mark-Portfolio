@@ -78,6 +78,12 @@ export const villaScene: SceneDef = {
     const bedLamp = cyl(0.12, 0.15, 0.2, glow(0xffe2a8, 1.0), -2.1, H + 1.0, -3.4, root); pend.push(bedLamp as unknown as THREE.Mesh);
     for (const [x, z] of [[-6.4, -3.6], [6.4, 3.6], [-0.4, 3.8]]) { cyl(0.22, 0.17, 0.4, std(0xe9e4da, 0.6), x, 0.22, z, root); sphere(0.42, std(0x3f7a4d, 0.8), x, 0.78, z, root); sphere(0.3, std(0x4f9460, 0.8), x + 0.15, 1.1, z, root); }
     box(1.6, 1.1, 0.04, std(0xc9b79a, 0.6), -6.8, 1.9, 0.3, 0, root).rotation.y = Math.PI / 2;
+    // extra realism: window mullions, wall art, loungers, hedge, driveway car, garden lights
+    for (const x of [-5.25, -3.5, -1.75]) box(0.04, H - 0.3, 0.05, dark, x, H / 2, 4.5, 0, root);
+    box(1.4, 0.9, 0.04, std(0x2d4a6b, 0.5), -6.85, 1.9, -1.5, Math.PI / 2, root); box(1.0, 0.7, 0.04, std(0xc98f4a, 0.5), -6.85, 1.8, 1.8, Math.PI / 2, root);
+    for (const dx of [-7.2, -5.6]) { box(0.7, 0.12, 1.8, std(0xf1ede4, 0.8), dx, 0.22, 10, 0, root); box(0.7, 0.4, 0.06, std(0xf1ede4, 0.8), dx, 0.45, 9.1, 0, root); }
+    for (let i = 0; i < 14; i++) sphere(0.55, std(0x3f7a4d, 0.9), -12 + i * 1.3, 0.55, 15.5, root);
+    for (const [gx, gz] of [[-1, 8], [9, 8], [9, 15]] as const) { cyl(0.04, 0.04, 0.5, dark, gx, 0.25, gz, root); sphere(0.1, glow(0xffe2a8, 1.2), gx, 0.55, gz, root); }
     // trees
     for (const [x, z] of [[-10, 3], [10, 6], [-9, 12]]) { cyl(0.12, 0.2, 1.8, std(0x6b5640, 0.9), x, 0.9, z, root); sphere(1.4, std(0x4f8a5b, 0.9), x, 2.7, z, root); }
     const person = makePerson(0x3a5b8c); root.add(person);

@@ -4,10 +4,10 @@ import { PageHeader } from "@/components/PageHeader";
 export const metadata: Metadata = { title: "Credits", description: "Attribution for third party 3D models and image sources used on this site.", alternates: { canonical: "/credits/" } };
 
 const models = [
-  { name: "Car Concept", use: "Vehicles in the smart parking scene", credit: "Khronos glTF Sample Assets (Wayfair, LLC and contributors)", licence: "CC BY 4.0" },
-  { name: "Glam Velvet Sofa", use: "Villa interior", credit: "Eric Chadwick, Khronos glTF Sample Assets (Wayfair product model)", licence: "CC BY 4.0" },
-  { name: "Sheen Chair", use: "Villa interior", credit: "Khronos glTF Sample Assets (Wayfair, LLC and contributors)", licence: "CC BY 4.0" },
-  { name: "Cesium Milk Truck", use: "Fleet telematics scene", credit: "Cesium, donated for glTF testing", licence: "CC BY 4.0" },
+  { name: "Car Concept", use: "Vehicles in the smart parking scene", credit: "© 2024 Darmstadt Graphics Group GmbH. Model and textures by Eric Chadwick. Khronos glTF Sample Assets.", licence: "CC BY 4.0" },
+  { name: "Glam Velvet Sofa", use: "Villa interior", credit: "© 2021 Wayfair, LLC. Eric Chadwick. Khronos glTF Sample Assets.", licence: "CC BY 4.0" },
+  { name: "Sheen Chair", use: "Villa interior", credit: "© 2020 Wayfair, LLC. Eric Chadwick. Khronos glTF Sample Assets.", licence: "CC0 1.0 (credit given as courtesy)" },
+  { name: "Cesium Milk Truck", use: "Fleet telematics scene", credit: "© 2017 Cesium. Khronos glTF Sample Assets.", licence: "CC BY 4.0" },
 ];
 
 export default function Credits() {
@@ -23,8 +23,8 @@ export default function Credits() {
           </table>
         </div>
         <p className="mt-3 text-sm text-soft">Licence text: creativecommons.org/licenses/by/4.0. Changes made: mesh and texture optimisation, material recolouring, scaling.</p>
-        <h2 className="display mt-10 text-2xl">Project images</h2>
-        <p className="mt-3 max-w-2xl text-soft">Client and site images on project pages are supplied by the site owner from own work and client materials. Where a source has not been independently verified, treat the image as illustrative. All other scenes, diagrams and software interfaces are original illustrations.</p>
+        <h2 className="display mt-10 text-2xl">Images</h2>
+        <p className="mt-3 max-w-2xl text-soft">Project visuals on this site are original illustrations and renders made for it, labelled illustrative where they depict a concept. Screenshots of my own products are my own work. Personal photographs are my own. Third party photographs of client sites were removed because their reuse could not be verified. No client confidential material is shown.</p>
       </section>
     </>
   );

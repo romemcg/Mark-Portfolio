@@ -34,7 +34,7 @@ export function mount(canvas: HTMLCanvasElement, def: SceneDef, reduced: boolean
   let step = 0, active = false, raf = 0, last = 0, t = 0, w = 1, h = 1;
   const cp = new THREE.Vector3(...def.cams[0].pos), cl = new THREE.Vector3(...def.cams[0].look); let cf = def.cams[0].fov ?? 30;
   const tp = cp.clone(), tl = cl.clone(); let tf = cf;
-  const apply = () => { camera.position.copy(cp); camera.lookAt(cl); camera.fov = cf; camera.updateProjectionMatrix(); };
+  let dr = 0; const apply = () => { camera.position.copy(cp); if (dr) { const d = cp.distanceTo(cl) * 0.012; camera.position.x += Math.sin(dr * 0.33) * d; camera.position.y += Math.sin(dr * 0.21 + 1) * d * 0.5; camera.position.z += Math.cos(dr * 0.27) * d; } camera.lookAt(cl); camera.fov = cf; camera.updateProjectionMatrix(); };
   apply(); live.onStep(0);
 
   const frame = (now: number) => {
@@ -44,7 +44,7 @@ export function mount(canvas: HTMLCanvasElement, def: SceneDef, reduced: boolean
     const k = 1.35;
     cp.x = damp(cp.x, tp.x, k, dt); cp.y = damp(cp.y, tp.y, k, dt); cp.z = damp(cp.z, tp.z, k, dt);
     cl.x = damp(cl.x, tl.x, k, dt); cl.y = damp(cl.y, tl.y, k, dt); cl.z = damp(cl.z, tl.z, k, dt); cf = damp(cf, tf, k, dt);
-    apply(); live.update(t, dt); renderer.render(scene, camera);
+    dr = t; apply(); live.update(t, dt); renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
   };
   const once = () => { live.update(t += 0.016, 0.016); apply(); renderer.render(scene, camera); };
