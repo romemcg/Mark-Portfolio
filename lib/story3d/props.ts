@@ -82,3 +82,32 @@ export function makePerson(shirt = 0x4b78b5, skin = 0xd9a77f) {
   for (const z of [-0.07, 0.07]) box(0.11, 0.78, 0.13, std(0x2b3040, 0.8), 0, 0.39, z, 0.04, g);
   shade(g); return g;
 }
+
+// ---- open-licence glTF models (see public/models and the asset register) ----
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+const cache = new Map<string, Promise<THREE.Group>>();
+const base = () => (typeof document !== "undefined" ? (document.querySelector("base")?.getAttribute("href") ?? "/") : "/");
+export function loadGlbRaw(url: string) {
+  if (!cache.has(url)) cache.set(url, new Promise((res, rej) => { const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); l.load(base() + url.replace(/^\//, ""), (g) => res(g.scene), undefined, rej); }));
+  return cache.get(url)!;
+}
+/** Placeholder group that fills with the model (scaled so its longest horizontal side equals `len`, base on y=0). */
+export function glbProp(url: string, len: number, opts: { tint?: number; tintNames?: RegExp; hide?: RegExp; bounds?: [number,number,number,number,number,number]; plain?: boolean; yaw?: number; onLoad?: (g: THREE.Group) => void } = {}) {
+  const holder = new THREE.Group();
+  loadGlbRaw(url).then((src) => {
+    const m = src.clone(true);
+    m.traverse((o) => { const me = o as THREE.Mesh; if (me.isMesh && opts.hide?.test((me.material as THREE.Material).name)) me.visible = false; });
+    const vbox = (o: THREE.Object3D) => { const b = new THREE.Box3(); o.updateMatrixWorld(true); o.traverse((x) => { const me = x as THREE.Mesh; if (me.isMesh && me.visible) b.expandByObject(me); }); return b; };
+    const B = opts.bounds ? new THREE.Box3(new THREE.Vector3(opts.bounds[0], opts.bounds[1], opts.bounds[2]), new THREE.Vector3(opts.bounds[3], opts.bounds[4], opts.bounds[5])) : vbox(m);
+    const sz = B.getSize(new THREE.Vector3()); const s = len / Math.max(sz.x, sz.z); m.scale.setScalar(s);
+    const c = B.getCenter(new THREE.Vector3());
+    m.position.set(-c.x * s, -B.min.y * s, -c.z * s);
+    const wrap = new THREE.Group(); wrap.add(m); if (opts.yaw) wrap.rotation.y = opts.yaw;
+    m.traverse((o) => { const me = o as THREE.Mesh; if (!me.isMesh || !me.visible) return; me.castShadow = true; me.receiveShadow = true;
+      if (opts.plain) { const pm = (me.material as THREE.MeshStandardMaterial).clone(); pm.map = null; me.material = pm; }
+      if (opts.tint !== undefined && (!opts.tintNames || opts.tintNames.test((me.material as THREE.Material).name))) { const mt = (me.material as THREE.MeshPhysicalMaterial).clone(); mt.map = null; mt.color.setHex(opts.tint); mt.metalness = 0.55; mt.roughness = 0.28; mt.clearcoat = 1; mt.clearcoatRoughness = 0.08; me.material = mt; } });
+    holder.add(wrap); opts.onLoad?.(holder);
+  }).catch((e) => console.error("glb", url, e));
+  return holder;
+}

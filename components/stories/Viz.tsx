@@ -6,6 +6,10 @@ const map = {
   home: dynamic(() => import("./VillaStory"), { ssr: false, loading: () => <Ph /> }),
   wastewater: dynamic(() => import("./WastewaterStory"), { ssr: false, loading: () => <Ph /> }),
   parking: dynamic(() => import("./ParkingStory"), { ssr: false, loading: () => <Ph /> }),
+  twin: dynamic(() => import("./TwinStory"), { ssr: false, loading: () => <Ph /> }),
+  ccc: dynamic(() => import("./CccStory"), { ssr: false, loading: () => <Ph /> }),
+  fleet: dynamic(() => import("./FleetStory"), { ssr: false, loading: () => <Ph /> }),
+  smt: dynamic(() => import("./SmtStory"), { ssr: false, loading: () => <Ph /> }),
   maintenance: dynamic(() => import("./MaintenanceStory"), { ssr: false, loading: () => <Ph /> }),
 } as const;
 

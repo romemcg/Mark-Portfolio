@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-export type Cam = { pos: [number, number, number]; look: [number, number, number]; fov?: number };
-export type Live = { onStep(step: number): void; update(t: number, dt: number): void };
+export type Cam = { pos: [number, number, number]; look: [number, number, number]; fov?: number; follow?: boolean };
+export type Live = { onStep(step: number): void; update(t: number, dt: number): void; focus?(): [number, number, number] };
 export type Rig = { THREE: typeof THREE; scene: THREE.Scene; camera: THREE.PerspectiveCamera; renderer: THREE.WebGLRenderer; sun: THREE.DirectionalLight; mobile: boolean };
 export type SceneDef = { cams: Cam[]; sky?: [string, string]; build(rig: Rig): Live };
 export type Handle = { setStep(s: number): void; resize(w: number, h: number): void; setActive(on: boolean): void; dispose(): void };
@@ -39,7 +39,8 @@ export function mount(canvas: HTMLCanvasElement, def: SceneDef, reduced: boolean
 
   const frame = (now: number) => {
     raf = 0; if (!active) return;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt;
+    const dt = Math.max(0.001, Math.min(0.05, (now - last) / 1000 || 0.016)); last = now; t += dt;
+    const cc = def.cams[Math.min(step, def.cams.length - 1)]; const fo = cc.follow ? live.focus?.() : undefined; if (fo) { tl.set(fo[0], fo[1], fo[2]); tp.set(fo[0] + cc.pos[0] - cc.look[0], fo[1] + cc.pos[1] - cc.look[1], fo[2] + cc.pos[2] - cc.look[2]); }
     const k = 1.35;
     cp.x = damp(cp.x, tp.x, k, dt); cp.y = damp(cp.y, tp.y, k, dt); cp.z = damp(cp.z, tp.z, k, dt);
     cl.x = damp(cl.x, tl.x, k, dt); cl.y = damp(cl.y, tl.y, k, dt); cl.z = damp(cl.z, tl.z, k, dt); cf = damp(cf, tf, k, dt);

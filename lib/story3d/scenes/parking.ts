@@ -1,7 +1,8 @@
 import * as THREE from "three";
-import { box, cyl, sphere, std, glow, screen, packets, makeCar, shade, emissiveScreen } from "../props";
+import { glbProp, box, cyl, sphere, std, glow, screen, packets, makeCar, shade, emissiveScreen } from "../props";
 import { damp, type Rig, type SceneDef, type Live } from "../harness";
 
+const CAR_YAW = Math.PI / 2;
 export const PARK_DUR = [4800, 4200, 4800, 6500, 5200];
 type KF = number[][];
 function at(kf: KF, t: number): number[] { if (t <= kf[0][0]) return kf[0].slice(1); for (let i = 1; i < kf.length; i++) if (t <= kf[i][0]) { const a = kf[i - 1], b = kf[i]; const u = (t - a[0]) / (b[0] - a[0]); const s = u * u * (3 - 2 * u); return a.slice(1).map((v, k) => v + (b[k + 1] - v) * s); } return kf[kf.length - 1].slice(1); }
@@ -40,13 +41,16 @@ export const parkingScene: SceneDef = {
       const m = glow(occ ? 0xff4d4d : 0x2ee59d, 1.7); cyl(0.2, 0.2, 0.04, m, x, 0.06, z - rowSign * 0.8, root, 20); pucks.push({ m, occ, x, z });
       return x;
     };
+    const PAINT = new Set([0xe9ecf1]);void PAINT;
+    let vi = 0; const VAR = ["Carmine", "Pearl", "Graphite"];
+    const car = (paint: number) => { void VAR; void vi; const group = new THREE.Group(); group.add(glbProp("models/CarConcept.glb", 4.6, { yaw: CAR_YAW, bounds: [-1.27, 0, -1.94, 1.27, 1.15, 2.41], tint: paint, tintNames: /PaletteMaterial00[67]/ })); return { group, wheels: [] as THREE.Mesh[] }; };
     const cols = [0xe9ecf1, 0x1f3b73, 0x9aa3b2, 0xb8332f, 0x2c2f36, 0xd4c6a8, 0x3d6a52];
     let ci = 0;
-    BAYX.forEach((x, i) => { const occ = OCC_A.includes(i); bay(i, -5, occ, -1); if (occ) { const c = makeCar(cols[ci++ % cols.length]); c.group.position.set(x, 0.0, -5); c.group.rotation.y = Math.PI / 2; root.add(c.group); } });
-    BAYX.forEach((x, i) => { const occ = OCC_B.includes(i); bay(i, 5, occ, 1); if (occ) { const c = makeCar(cols[ci++ % cols.length]); c.group.position.set(x, 0.0, 5); c.group.rotation.y = -Math.PI / 2; root.add(c.group); } });
+    BAYX.forEach((x, i) => { const occ = OCC_A.includes(i); bay(i, -5, occ, -1); if (occ) { const c = car(cols[ci++ % cols.length]); c.group.position.set(x, 0.0, -5); c.group.rotation.y = Math.PI / 2; root.add(c.group); } });
+    BAYX.forEach((x, i) => { const occ = OCC_B.includes(i); bay(i, 5, occ, 1); if (occ) { const c = car(cols[ci++ % cols.length]); c.group.position.set(x, 0.0, 5); c.group.rotation.y = -Math.PI / 2; root.add(c.group); } });
     const targetPuck = pucks[7 + 2]; // row B bay index 2
     // moving car
-    const hero = makeCar(0x2f6bd1, "A 48215"); root.add(hero.group); hero.group.scale.setScalar(1);
+    const hero = car(0x2f6bd1); root.add(hero.group); hero.group.scale.setScalar(1);
     // gate, booth, barrier
     box(1.0, 1.2, 1.0, std(0xe8ebf0, 0.5), -5, 0.6, 2.5, 0.05, root); box(1.04, 0.06, 1.04, std(0x2d6cdf, 0.5), -5, 1.22, 2.5, 0, root);
     box(1.0, 1.2, 1.0, std(0xe8ebf0, 0.5), -5, 0.6, -2.6, 0.05, root);
