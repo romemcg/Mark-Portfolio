@@ -411,3 +411,24 @@ header { view-transition-name: site-header; }
 /* The portrait is never warped or turned: only the wall behind it moves. */
 .stage-me { transform: translateX(-50%); }
 .stage-floor::after { transform: translate(-50%, 50%); }
+
+/* Wordmark: written on a loop, like handwriting */
+.wordmark-wrap { position: relative; display: inline-block; padding-right: .08em; }
+.wordmark-text { display: inline-block; clip-path: inset(-20% 100% -20% 0); animation: wmWrite 8s cubic-bezier(.45,.05,.3,1) infinite; }
+.wordmark-pen { position: absolute; top: 8%; bottom: 4%; left: 0; width: 2px; border-radius: 2px; background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent) / .7); opacity: 0; animation: wmPen 8s cubic-bezier(.45,.05,.3,1) infinite; }
+@keyframes wmWrite {
+  0% { clip-path: inset(-20% 100% -20% 0); opacity: 1; }
+  32% { clip-path: inset(-20% 0 -20% 0); opacity: 1; }
+  88% { clip-path: inset(-20% 0 -20% 0); opacity: 1; }
+  95% { clip-path: inset(-20% 0 -20% 0); opacity: 0; }
+  96%, 100% { clip-path: inset(-20% 100% -20% 0); opacity: 0; }
+}
+@keyframes wmPen {
+  0% { left: 0; opacity: 1; }
+  32% { left: 100%; opacity: 1; }
+  34%, 100% { left: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-text { animation: none; clip-path: none; opacity: 1; }
+  .wordmark-pen { display: none; }
+}
