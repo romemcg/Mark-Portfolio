@@ -11,7 +11,7 @@ export const site = {
   email: "mjerome.gomez@gmail.com",
   phone: "+971558443157",
   phoneDisplay: "+971 55 844 3157",
-  linkedin: "https://www.linkedin.com/in/romemcg",
+  linkedin: "https://www.linkedin.com/in/markgomezco",
   github: "https://github.com/romemcg",
   base: "United Arab Emirates",
   home: "Batangas, Philippines",

@@ -40,7 +40,7 @@ c.setFillColor(white); c.setFont("Helvetica-Bold", 22); c.drawString(tx, H - 36,
 c.setFillColor(SKY); c.setFont("Helvetica-Bold", 10.5); c.drawString(tx, H - 52, r["headline"])
 c.setFillColor(white); c.setFont("Helvetica", 8); c.drawString(tx, H - 66, r["domains"].replace("·", "  ·  "))
 x = W - M
-for t, link in reversed([("mjerome.gomez@gmail.com", "mailto:mjerome.gomez@gmail.com"), ("linkedin.com/in/romemcg", "https://www.linkedin.com/in/romemcg"), (domain, site["url"])]):
+for t, link in reversed([("mjerome.gomez@gmail.com", "mailto:mjerome.gomez@gmail.com"), ("linkedin.com/in/markgomezco", "https://www.linkedin.com/in/markgomezco"), (domain, site["url"])]):
     c.setFont("Helvetica", 8); w = c.stringWidth(t, "Helvetica", 8); c.drawRightString(x, H - 36 if t.startswith("mjerome") else (H - 50 if t.startswith("linkedin") else H - 64), t)
     c.linkURL(link, (x - w, (H - 38 if t.startswith("mjerome") else (H - 52 if t.startswith("linkedin") else H - 66)), x, (H - 30 if t.startswith("mjerome") else (H - 44 if t.startswith("linkedin") else H - 58))), relative=0)
 

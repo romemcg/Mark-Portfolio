@@ -26,7 +26,7 @@ export function BusinessCard() {
   const rows = [
     { href: `mailto:${site.email}`, label: site.email, icon: <MailIcon className="h-3.5 w-3.5" /> },
     { href: `tel:${site.phone}`, label: site.phoneDisplay, icon: <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg> },
-    { href: site.linkedin, label: "linkedin.com/in/romemcg", icon: <LinkedinIcon className="h-3.5 w-3.5" /> },
+    { href: site.linkedin, label: "linkedin.com/in/markgomezco", icon: <LinkedinIcon className="h-3.5 w-3.5" /> },
     { href: site.github, label: "github.com/romemcg", icon: <GithubIcon className="h-3.5 w-3.5" /> },
   ];
   return (
