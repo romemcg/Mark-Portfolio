@@ -169,7 +169,7 @@ export function CaseStudy() {
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           {[
             ["Aldar Properties", "Oct 2024 to Oct 2025", "Product Owner and Smart City Lead", "Smart city and connected infrastructure initiatives, including building platforms at Saadiyat Grove, digital twin related integrations, smart parking and command and control environments."],
-            ["Terminus Group", "Oct 2025 to Oct 2026", "Product Manager, Enterprise AI and IoT Platforms", "AIoT and smart city platform strategy, connected product requirements, solution evaluation and predictive maintenance use cases."],
+            ["Terminus Group", "Oct 2025 to Aug 2026", "Product Manager, Enterprise AI and IoT Platforms", "AIoT and smart city platform strategy, connected product requirements, solution evaluation and predictive maintenance use cases."],
             ["Disrupt-X", "Mar 2023 to Oct 2024", "Product Engineer, then Product Manager", "IoT platforms, connected devices, telemetry and platform workflows for facility management."],
           ].map(([o, d, r, t]) => (
             <div key={o} className="rounded-2xl border border-line/10 bg-card/80 p-5 text-sm">
