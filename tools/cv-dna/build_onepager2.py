@@ -8,21 +8,31 @@ body{{font-size:7.9pt;line-height:1.26}}
 .body{{padding:3.2mm 14mm 0}}
 h2{{margin:2.6mm 0 1.3mm;font-size:8.6pt}}
 .tiles{{display:flex;gap:2mm;margin-top:1.8mm}}.tiles div{{flex:1;border:1px solid {LINE};border-top:1.2mm solid {ACC};background:{TINT};border-radius:1.6mm;padding:1.2mm 2mm}}
-.tiles b{{display:block;font-family:SG;font-size:12pt;color:{ACC};line-height:1.1}}.tiles span{{font-size:6.8pt;color:{SOFT};line-height:1.15;display:block}}.tiles i{{font-style:normal;font-family:SG;font-weight:700;font-size:6.4pt;color:{INK};letter-spacing:.6px}}
+.tiles b{{display:block;font-family:SG;font-size:11pt;color:{ACC};line-height:1.1}}.tiles span{{font-size:6.8pt;color:{SOFT};line-height:1.15;display:block}}.tiles i{{font-style:normal;font-family:SG;font-weight:700;font-size:6.4pt;color:{INK};letter-spacing:.6px}}
 .job{{margin-top:1.8mm}}
 .sm{{margin-top:.6mm}}
 '''
 LOGO={'Terminus Group':('terminus.png',True),'Aldar Properties PJSC':('aldar.png',False),'Disrupt-X DMCC':('disruptx.png',False),'Samsung Electro-Mechanics':('samsung.png',False)}
 J=d.EXPERIENCE
 NB={'Terminus Group':1,'Aldar Properties PJSC':2,'Disrupt-X DMCC':1,'Samsung Electro-Mechanics':1}
+ACH={
+'Terminus Group':["Defined the AIoT and digital twin product for large GCC real estate and infrastructure portfolios, writing the PRDs, blueprints and integration specifications across device, middleware and application layers.",
+ "Framed solutions and POC paths for Miral Smart Destination, Dubai Municipality wastewater management (proposed) and Al Wasl Smart Home, and kept Aldar's client-side requirements on one thread into vendor delivery."],
+'Aldar Properties PJSC':["Drove the results above by using platform and operational data to prioritise monitoring, failure-response and energy improvements within an AED 30M+ digital platforms portfolio.",
+ "Created the Smart City Solution Blueprint and applied it across three developments, replacing vendor-led selection with a repeatable, defensible process.",
+ "Reviewed technical site surveys for 80+ assets on the Project Nexus Command & Control Centre and coordinated Siemens, ID Cube, Parkonic and consultants through acceptance."],
+'Disrupt-X DMCC':["Earned promotion to Product Manager within six months, then grew platform adoption by improving onboarding and sharpening product-market fit across the UAE, Saudi Arabia and Oman.",
+ "Held UAT acceptance above 95% (reported) and delivered requirements for Masdar City, Emirates Golf Club and Al Ghurair Centre; represented the company at GITEX Dubai."],
+'Samsung Electro-Mechanics':["Earned promotion to Product Development Manager and three awards (Best Practitioner, Most Outstanding Employee, Most Improved Process).",
+ "Drove component development from concept validation to production ramp-up and traced defect root causes with R&D, production, quality and Samsung headquarters in South Korea."]}
 def job(j):
     f,dk=LOGO[j['company']]
     n=f'<div class="jn">{b(j["note"])}</div>' if j["note"] else ''
-    li=''.join(f'<li>{b(x)}</li>' for x in j['bullets'][:NB[j['company']]])
+    li=''.join(f'<li>{b(x)}</li>' for x in ACH[j['company']])
     return (f'<div class="job"><div class="jt0"><div class="logo{" dk" if dk else ""}"><img src="img/{f}" alt="{b(j["company"])} logo"></div>'
       f'<div class="jx"><div class="jh"><div class="co">{b(j["company"].upper())} <span>| {b(j["place"])}</span></div><div class="dt">{b(j["dates"])}</div></div>'
       f'<div class="jt">{b(j["title"])}</div>{n}</div></div><ul>{li}</ul></div>')
-tiles='<div class="tiles">'+''.join(f'<div><b>{v}</b><span>{b(l)}</span><i>{w.upper()}</i></div>' for v,l,w in d.RESULTS)+'</div><p class="note">Figures are approximate, shared outcomes delivered with cross-functional teams and vendors.</p>'
+tiles='<div class="tiles">'+''.join(f'<div><b>{v}</b><span>{b(l)}</span><i>{w.upper()}</i></div>' for v,l,w in d.RESULTS+[('AED 30M+','digital platforms portfolio','Aldar'),('95%+','UAT acceptance (reported)','Disrupt-X')])+'</div><p class="note">Figures are approximate, shared outcomes delivered with cross-functional teams and vendors.</p>'
 work=[('blueprint','Aldar','Smart City Solution Blueprint'),('alwasl','Disrupt-X','Al Wasl Residence'),('golf','Disrupt-X','Emirates Golf Club'),('ghurair','Disrupt-X','Al Ghurair Centre')]
 strip=''.join(f'<figure><img src="img/{i}.jpg" alt="{b(c)}"><figcaption><b>{o}</b> | {b(c)}</figcaption></figure>' for i,o,c in work)
 pimg={'CareerOS':'careeros-cv','Smart City Intelligence Hub':'hub-home','LIFE OS and LIKARO':'lifeos-today'}
@@ -36,8 +46,7 @@ ind=f'<div class="job"><div class="jh"><div class="co" style="font-size:8.4pt">{
 doc=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{d.NAME} One-Pager</title><style>{css}</style></head><body>
 <div class="hdr"><div class="art" role="img" aria-label="Digital twin platform illustration"></div><div class="top"><img class="ph" src="photo.jpg" alt="Portrait of {d.NAME}"><div><h1>{d.NAME}</h1><div class="rule"></div><div class="ttl">{b(d.HEADLINE)}</div><div class="sub">{b(d.SUBLINE)}</div><div class="pills">{''.join('<span>'+b(x.strip())+'</span>' for x in d.CREDS.split('·'))}</div></div></div><div class="bar">{' &nbsp;|&nbsp; '.join(b(c) for c in d.CONTACT)}</div></div>
 <div class="body"><h2 style="margin-top:0">Professional Summary</h2><p>{b(d.SUMMARY)}</p>{tiles}
-<h2>Experience Highlights</h2>{''.join(job(x) for x in J)}{ind}
-<h2>Selected Client Work</h2><div class="strip">{strip}</div>
+<h2>Key Achievements by Role</h2>{''.join(job(x) for x in J)}{ind}
 <h2>Selected Projects and AI Builds (personal, not employment)</h2>{proj}
 <div class="row"><div><h2>Education</h2>{ed}</div><div><h2>Licences and Certifications</h2><ul class="sm">{lic}{cert3}</ul></div></div>
 </div></body></html>'''
