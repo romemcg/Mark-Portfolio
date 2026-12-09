@@ -16,6 +16,19 @@ from reportlab.lib.enums import TA_LEFT
 E = lambda t: t.replace("&", "&amp;")
 d = json.load(open(sys.argv[1])); out = sys.argv[2]; photo = sys.argv[3]
 r = d["recruiter"]; site = d["site"]
+# Achievement-led overrides (one-pager only; the site Recruiter View data is unchanged)
+r["profile"] = [
+ {"who": "Aldar", "what": "Delivered the results below within an AED 30M+ platforms portfolio; created a reusable smart city blueprint."},
+ {"who": "Disrupt-X", "what": "Promoted to Product Manager in six months; grew platform adoption ~15%."},
+ {"who": "Terminus", "what": "Defined AIoT and digital twin products for large GCC portfolios; framed Miral POC paths."},
+ {"who": "Samsung Electro-Mechanics", "what": "Promoted to Manager; earned three awards."}]
+r["projects"] = [
+ {"name": "Smart City Solution Blueprint", "org": "Aldar", "status": "Delivered", "what": "Seven evaluation criteria, vendor checklist and scoring matrix, applied across three developments to replace vendor-led selection."},
+ {"name": "Project Nexus Command & Control Centre", "org": "Aldar", "status": "Delivered", "what": "Reviewed technical site surveys for 80+ assets across BMS, security, access control, CCTV and fire alarm for consultants."},
+ {"name": "Enterprise IoT SaaS Platform", "org": "Disrupt-X", "status": "Delivered", "what": "Owned the roadmap across environmental, fleet, parking and energy modules in the UAE, Saudi Arabia and Oman; grew adoption ~15%."},
+ {"name": "Miral Smart Destination", "org": "Terminus", "status": "POC framing", "what": "Defined the full use-case scope and framed the POC validation path and success criteria."},
+ {"name": "CareerOS", "org": "Personal", "status": "Built", "what": "Local-first AI CV engine where the LLM can only select human-verified facts; the no-invention rule is enforced in the database."},
+ {"name": "Smart City Intelligence Hub", "org": "Personal", "status": "Built", "what": "Reference platform modelling 22+ IoT protocols and 18 solution architectures across connectivity, platform, data and applications."}]
 NAVY, BLUE, SKY, INK, SOFT, LINE = HexColor("#0A162E"), HexColor("#2563EB"), HexColor("#93C5FD"), HexColor("#0A162E"), HexColor("#5B6B82"), HexColor("#D5DCEA")
 W, H = landscape(A4); M = 30
 c = canvas.Canvas(out, pagesize=(W, H))

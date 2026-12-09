@@ -35,4 +35,4 @@ One path, no exceptions:
 - Maturity labels, proof points and decision stories live in `content/recruiting.ts`. Add a label for every new project or case study, and only restate verified content.
 - Analytics: `components/Analytics.tsx` sends `document_download`, `contact` and `work_open` events (plus `lab_demo`) to Vercel Web Analytics. View them in the Vercel project dashboard. Custom events depend on the Vercel plan.
 
-- CV and one-pager now share one visual design. Sources live in `tools/cv-dna/` (`cvdata.py` holds the content). Rebuild with `cd tools/cv-dna && python3 build_pdf2.py && python3 build_onepager2.py` (Google Chrome headless), then copy `cv_visual.pdf` to `public/Mark-Gomez-CV.pdf` and `op2.pdf` to `public/Mark-Gomez-One-Pager.pdf`. This replaces the older reportlab one-pager build.
+- The CV PDF is built from `tools/cv-dna/` (`cvdata.py` holds the content): `cd tools/cv-dna && python3 build_pdf2.py`, then copy `cv_visual.pdf` to `public/Mark-Gomez-CV.pdf`. The one-pager keeps its own landscape layout and builder (`tools/build-onepager.py`, which also holds its achievement-led project and profile text).
