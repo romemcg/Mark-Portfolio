@@ -12,6 +12,7 @@ export function WelcomeAudio() {
   const path = usePathname();
   const [show, setShow] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [voice, setVoice] = useState(false); // true while the browser voice is reading the script
   const el = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -33,6 +34,7 @@ export function WelcomeAudio() {
   const speak = () => {
     const synth = window.speechSynthesis;
     if (!synth) return setPlaying(false);
+    setVoice(true);
     const u = new SpeechSynthesisUtterance(script);
     const v = synth.getVoices().find((x) => /^en(-|_)(GB|US|AU)/i.test(x.lang) && /natural|premium|enhanced|google|samantha|daniel/i.test(x.name)) ?? synth.getVoices().find((x) => x.lang.startsWith("en"));
     if (v) u.voice = v;
@@ -59,7 +61,7 @@ export function WelcomeAudio() {
         <p className="text-sm font-medium">{playing ? "Welcome to my portfolio" : "Want a 20 second welcome?"}</p>
         <button onClick={close} aria-label="Dismiss welcome" className="-mr-1 -mt-1 rounded-md px-1.5 text-lg leading-none opacity-60 hover:opacity-100">×</button>
       </div>
-      {playing && <p className="mt-2 text-xs leading-relaxed opacity-75">{script}</p>}
+      {playing && voice && <p className="mt-2 text-xs leading-relaxed opacity-75">{script}</p>}
       <button onClick={playing ? stop : play} className="mt-3 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-onaccent hover:opacity-90">{playing ? "Stop" : "Play"}</button>
     </div>
   );
