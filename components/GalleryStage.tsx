@@ -64,7 +64,7 @@ export function RingIntro() {
   }, []);
   useEffect(() => {
     if (!on) return;
-    const done = () => { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); };
+    const done = () => { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); window.dispatchEvent(new Event("intro-done")); };
     const t = setTimeout(done, 3400);
     const key = (e: KeyboardEvent) => e.key === "Escape" && done();
     addEventListener("keydown", key);
@@ -84,7 +84,7 @@ export function RingIntro() {
         ))}
       </div>
       <p className="intro-text display">Hi, I&apos;m Mark.<span>Product, built end to end.</span></p>
-      <button className="intro-skip" onClick={() => { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); }}>Skip intro</button>
+      <button className="intro-skip" onClick={() => { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); window.dispatchEvent(new Event("intro-done")); }}>Skip intro</button>
     </div>,
     document.body
   );
