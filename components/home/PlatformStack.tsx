@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useInView } from "motion/react";
 import * as sfx from "@/lib/sound";
+import StackImages from "./StackImages";
 
 // Bottom to top. Evidence lines restate verified experience from content/data.ts.
 const layers = [
@@ -14,7 +14,6 @@ const layers = [
   { name: "Decisions", plain: "What the people running the place do differently because of all this.", tech: "Dashboards, adoption tracking, governance and supervised automation.", where: "Aldar: workflow improvements contributed to about 40% faster failure response.", href: "/case-studies/smart-city-solution-blueprint/" },
 ];
 
-const StackScene = dynamic(() => import("./StackScene"), { ssr: false, loading: () => <div className="h-[540px]" /> });
 
 export function PlatformStack() {
   const [on, setOn] = useState(3);
@@ -28,10 +27,9 @@ export function PlatformStack() {
     return () => clearInterval(t);
   }, [auto, seen]);
   const [open, setOpen] = useState(0);        // 0 = stacked, 1 = pulled fully apart
-  const [reduced, setReduced] = useState(false);
   const [quiet, setQuiet] = useState(false);
   const prev = useRef(0);
-  useEffect(() => { setQuiet(sfx.readMuted()); setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
+  useEffect(() => { setQuiet(sfx.readMuted()); }, []);
   const arm = () => { sfx.enable(); };
   const pick = (i: number) => { arm(); setAuto(false); setOn(i); sfx.tick(i, true); };
   const setOpenTo = (v: number) => {
@@ -61,8 +59,8 @@ export function PlatformStack() {
           <li key={x.name}><button onClick={() => pick(i)} aria-pressed={on === i} className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition ${on === i ? "border-accent bg-accent/15" : "border-line/10 text-soft hover:border-accent/50 hover:text-ink"}`}><span className="mono text-[.65rem] text-accent">L{i + 1}</span>{x.name}</button></li>
         ); })}
       </ol>
-      <div className="order-1 hidden sm:block lg:order-2">
-      <StackScene on={on} open={open} reduced={reduced} onPick={pick} onHover={() => sfx.hover()} onTouch={arm} />
+      <div className="order-1 lg:order-2">
+      <StackImages on={on} open={open} onPick={pick} onHover={() => sfx.hover()} />
       <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-3">
         <button type="button" onClick={toggleApart} className="btn text-sm">{open > 0.5 ? "Put it back together" : "Pull it apart"}</button>
         <label className="flex items-center gap-2 text-xs text-soft">Explode
@@ -70,7 +68,7 @@ export function PlatformStack() {
         </label>
         <button type="button" onClick={toggleSound} aria-pressed={!quiet} className="chip text-xs">{quiet ? "Sound off" : "Sound on"}</button>
       </div>
-      <p className="mt-2 text-center text-xs text-soft">Drag to turn. Tap a layer to read it.</p>
+      <p className="mt-2 text-center text-xs text-soft">Tap a layer to read it.</p>
       </div>
       <div className="card order-3 p-6" aria-live={auto ? "off" : "polite"}>
         <div className="seg" role="group" aria-label="Explanation level">
