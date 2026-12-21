@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { welcome, useWelcomePlaying } from "@/lib/welcome";
 import { createPortal } from "react-dom";
 
 // Decorative only: a curved wall of project screens behind a cutout portrait, with a short skippable ring intro.
@@ -57,23 +58,28 @@ export function GalleryStage() {
 
 export function RingIntro() {
   const [on, setOn] = useState(false);
+  const playing = useWelcomePlaying();
+  const [heard, setHeard] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try { if (sessionStorage.getItem("intro")) return; } catch {}
     setOn(true);
+    welcome.start().then((ok) => setBlocked(!ok)); // sound needs a tap on most browsers; then the button below shows
   }, []);
+  useEffect(() => { if (playing) setHeard(true); else if (heard) { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); window.dispatchEvent(new Event("intro-done")); } }, [playing, heard]);
   useEffect(() => {
     if (!on) return;
     const done = () => { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); window.dispatchEvent(new Event("intro-done")); };
-    const t = setTimeout(done, 3400);
+    const t = setTimeout(() => { if (!playing) done(); }, blocked ? 9000 : 3400);
     const key = (e: KeyboardEvent) => e.key === "Escape" && done();
     addEventListener("keydown", key);
     return () => { clearTimeout(t); removeEventListener("keydown", key); };
-  }, [on]);
+  }, [on, blocked, playing]);
   if (!on) return null;
   // Portal to body so the overlay sits above the nav and the mobile action bar.
   return createPortal(
-    <div className="intro">
+    <div className={`intro${blocked || playing ? " hold" : ""}`}>
       <div className="intro-ring" aria-hidden>
         {[{ n: 18, r: 34 }, { n: 24, r: 46 }].map((ring, k) => (
           <div key={k} className={`intro-spin intro-spin-${k}`}>
@@ -84,6 +90,7 @@ export function RingIntro() {
         ))}
       </div>
       <p className="intro-text display">Hi, I&apos;m Mark.<span>Product, built end to end.</span></p>
+      {!playing && <button className="intro-sound" onClick={() => welcome.start()}>Play welcome with sound</button>}
       <button className="intro-skip" onClick={() => { try { sessionStorage.setItem("intro", "1"); } catch {} setOn(false); window.dispatchEvent(new Event("intro-done")); }}>Skip intro</button>
     </div>,
     document.body
