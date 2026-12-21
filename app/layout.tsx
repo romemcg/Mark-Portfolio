@@ -9,6 +9,7 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { Providers } from "@/components/Providers";
 import { Analytics } from "@/components/Analytics";
 import { MobileBar } from "@/components/MobileBar";
+import { WelcomeAudio } from "@/components/WelcomeAudio";
 import { themeScript } from "@/lib/theme";
 import { site } from "@/content/data";
 
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <TechBackground />
           <main id="main">{children}</main>
+          <WelcomeAudio />
           <Footer />
           <Spotlight />
           <CommandPalette />
