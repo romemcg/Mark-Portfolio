@@ -54,13 +54,15 @@ export function PlatformStack() {
   const l = layers[on];
   return (
     <div ref={ref} className="mt-10 grid items-center gap-8 lg:grid-cols-[.7fr_1.6fr_1fr]">
-      <ol className="order-2 grid gap-2 lg:order-1">
+      <div className="order-2 lg:order-1"><ol className="grid gap-2">
         {[...layers].reverse().map((x) => { const i = layers.indexOf(x); return (
           <li key={x.name}><button onClick={() => pick(i)} aria-pressed={on === i} className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition ${on === i ? "border-accent bg-accent/15" : "border-line/10 text-soft hover:border-accent/50 hover:text-ink"}`}><span className="mono text-[.65rem] text-accent">L{i + 1}</span>{x.name}</button></li>
         ); })}
       </ol>
+      <div className="mt-6"><StackImages part="mini" on={on} open={open} onPick={pick} onHover={() => sfx.hover()} /></div>
+      </div>
       <div className="order-1 lg:order-2">
-      <StackImages on={on} open={open} onPick={pick} onHover={() => sfx.hover()} />
+      <StackImages part="main" on={on} open={open} onPick={pick} onHover={() => sfx.hover()} />
       <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-3">
         <button type="button" onClick={toggleApart} className="btn text-sm">{open > 0.5 ? "Put it back together" : "Pull it apart"}</button>
         <label className="flex items-center gap-2 text-xs text-soft">Explode
@@ -68,7 +70,7 @@ export function PlatformStack() {
         </label>
         <button type="button" onClick={toggleSound} aria-pressed={!quiet} className="chip text-xs">{quiet ? "Sound off" : "Sound on"}</button>
       </div>
-      <p className="mt-2 text-center text-xs text-soft">Tap a layer to read it.</p>
+      <p className="mt-2 text-center text-xs text-soft">Pick a layer to see it up close.</p>
       </div>
       <div className="card order-3 p-6" aria-live={auto ? "off" : "polite"}>
         <div className="seg" role="group" aria-label="Explanation level">
