@@ -432,3 +432,5 @@ header { view-transition-name: site-header; }
   .wordmark-text { animation: none; clip-path: none; opacity: 1; }
   .wordmark-pen { display: none; }
 }
+.intro-sound { position: absolute; left: 50%; bottom: max(84px, calc(env(safe-area-inset-bottom) + 60px)); transform: translateX(-50%); border-radius: 999px; padding: 12px 22px; font-size: .95rem; font-weight: 600; background: rgb(var(--accent)); color: rgb(var(--on-accent)); box-shadow: 0 8px 30px -8px rgb(var(--accent) / .7); }
+.intro.hold, .intro.hold .intro-ring, .intro.hold .intro-text { animation: none; }
