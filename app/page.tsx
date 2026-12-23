@@ -12,7 +12,7 @@ import { PlatformStack } from "@/components/home/PlatformStack";
 import { Showcase } from "@/components/home/Showcase";
 import { ExperienceMap } from "@/components/home/ExperienceMap";
 import { TalkCta } from "@/components/TalkCta";
-import { ProjectStack } from "@/components/showcase/ProjectStack";
+import { ProjectGallery } from "@/components/film/ProjectGallery";
 import { RotatingClaim, ParticleLines } from "@/components/showcase/Kinetic";
 import { Signature } from "@/components/film/Signature";
 import { VoiceStages } from "@/components/home/VoiceStages";
@@ -35,11 +35,9 @@ export default function Home() {
         <Link href="/career/" className="btn btn-ghost mt-6">The full career timeline <span aria-hidden>→</span></Link>
       </section>
 
-      <section className="wrap sec">
-        <SectionHead eyebrow="Selected work" title="Personal & Professional Projects." />
-        <ProjectStack />
-        <div className="mt-8 flex flex-wrap gap-3"><Link href="/projects/" className="btn btn-ghost">All projects <span aria-hidden>→</span></Link><Link href="/lab/" className="btn btn-ghost">Try the interactive demos</Link></div>
-      </section>
+      <ProjectGallery head={<SectionHead eyebrow="Selected work" title={<>Personal <i>&amp;</i> Professional Projects.</>} />}>
+          <div className="mt-6 flex flex-wrap gap-3"><Link href="/projects/" className="btn btn-ghost">All projects <span aria-hidden>→</span></Link><Link href="/lab/" className="btn btn-ghost">Try the interactive demos</Link></div>
+        </ProjectGallery>
 
       <section>
         <VoiceStages head={<SectionHead eyebrow="Voices" title="What people who worked with me say." />} />
