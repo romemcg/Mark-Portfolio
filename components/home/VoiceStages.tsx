@@ -7,19 +7,23 @@ import { useStory } from "./useStory";
 // Three featured recommendations, in source order; the complete list stays one link away.
 const featured = recommendations.slice(0, 3);
 const initials = (n: string) => n.split(" ").map((x) => x[0]).slice(0, 2).join("").toUpperCase();
-const photos = ["/img/mark-about.webp", "/img/mark-travel.webp"];
+// Mark's own photographs, set around the quote. [src, side, top, tilt, drift]
+const photos: [string, "left" | "right", string, number, number][] = [
+  ["mark-lounge", "left", "38%", -5, -26], ["mark-venue", "left", "72%", 4, 14],
+  ["mark-night", "right", "24%", 6, 24], ["mark-travel", "right", "68%", -4, -22],
+];
 
 function Voice({ i }: { i: number }) {
   const r = featured[i];
   return (
     <figure className="voice">
-      <p className="mono text-[.7rem] uppercase tracking-[0.18em] text-accent">{r.org}</p>
+      <p className="display voice-org">{r.org}</p>
       <blockquote className="voice-quote">“{r.quote}”</blockquote>
       <figcaption className="mt-6 flex flex-col items-center">
         <span aria-hidden className="orb voices-avatar">{initials(r.name)}</span>
         <b className="mt-3 text-ink">{r.name}</b><span className="text-sm text-soft">{r.role}, {r.org}</span>
       </figcaption>
-      <p className="mono mt-4 text-[.7rem] text-soft">{i + 1} / {featured.length}</p>
+      
     </figure>
   );
 }
@@ -42,21 +46,21 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
   }, [story]);
 
   if (!story) return (
-    <div className="wrap sec">
+    <div className="dark-stage"><div className="wrap py-16">
       {head}
       <div className="mt-8 grid gap-4">{featured.map((r, k) => <div key={r.name} className="card p-6"><Voice i={k} /></div>)}</div>
       <div className="mt-6">{all}</div>
-    </div>
+    </div></div>
   );
   return (
-    <div ref={outer} style={{ height: `${(featured.length + 1) * 100}vh` }}>
-      <div className="story-stage">
-        <div className="wrap">{head}</div>
-        <div className="voice-stack">
-          {photos.map((src, k) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt="" loading="lazy" className="voice-photo" style={{ [k ? "right" : "left"]: "max(24px, calc(50vw - 36rem))", top: k ? "46%" : "12%", rotate: `${k ? 5 : -5}deg`, translate: `0 ${(k ? -1 : 1) * i * 18}px` }} />
-          ))}
+    <div ref={outer} className="dark-stage" style={{ height: `${(featured.length + 1) * 100}vh` }}>
+      <div className="story-stage voice-bg">
+        <div className="wrap text-center">{head}<p className="mono mt-2 text-xs tracking-[0.2em] text-soft">{String(i + 1).padStart(2, "0")} / {String(featured.length).padStart(2, "0")}</p></div>
+        {photos.map(([src, side, top, tilt, drift]) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={src} src={`/img/${src}.webp`} alt="" loading="lazy" className="voice-photo" style={{ [side]: "max(20px, calc(50vw - 39rem))", top, rotate: `${tilt}deg`, translate: `0 ${i * drift}px` }} />
+        ))}
+        <div className="voice-stack wrap">
           {featured.map((r, k) => (
             <div key={r.name} className="voice-slide" data-on={k === i} aria-hidden={k !== i} style={{ translate: `0 ${k === i ? 0 : k < i ? -24 : 24}px` }}><Voice i={k} /></div>
           ))}

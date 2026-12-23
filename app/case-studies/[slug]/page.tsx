@@ -9,6 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionRail } from "@/components/SectionRail";
 import { NextUp } from "@/components/NextUp";
 import { FlowDiagram } from "@/components/FlowDiagram";
+import { BlueprintStory } from "@/components/stories/BlueprintStory";
 
 export function generateStaticParams() { return caseStudies.map((c) => ({ slug: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const c = caseStudies.find((x) => x.slug === slug);
   if (!c) notFound();
+  if (c.slug === "smart-city-solution-blueprint") return <BlueprintStory />;
   const Sec = ({ t, children }: { t: string; children: React.ReactNode }) => <Reveal><section data-rail={t} className="scroll-mt-24 border-t border-line/10 py-8"><h2 className="display text-2xl">{t}</h2><div className="prose-s mt-3">{children}</div></section></Reveal>;
   const ul = (a: string[]) => <ul>{a.map((x) => <li key={x}>{x}</li>)}</ul>;
   const next = caseStudies[(caseStudies.indexOf(c) + 1) % caseStudies.length];

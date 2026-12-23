@@ -2,73 +2,80 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Maturity } from "@/components/Maturity";
-import { ProjectCover } from "@/components/ProjectCover";
-import { projects } from "@/content/data";
 import { projectLevel } from "@/content/recruiting";
 import { useStory } from "./useStory";
 
-// Selected work. Vertical scrolling moves the cards sideways; the page scroll itself is never intercepted.
+// Selected work: one active project at a time, its media leading. Vertical scrolling moves the stage; page scroll is never intercepted.
+const work = [
+  { slug: "likaro", name: "LIKARO", img: "likaro-twin", alt: "LIKARO mission screen linking a meeting room sensor reading to the digital twin", title: "Learn connected systems by making them break.", line: "I built a 3D studio where a sensor you place, wire and unplug changes what the digital twin knows." },
+  { slug: "smart-city-intelligence-hub", name: "Smart City Intelligence Hub", img: "hub-graph", alt: "Knowledge graph view of Smart City Intelligence Hub", title: "See how the smart city stack connects.", line: "I made relationships the main view, so an unfamiliar term leads to the system it belongs to." },
+  { slug: "life-os", name: "LIFE OS", img: "lifeos-today", alt: "LIFE OS Today screen with the daily plan", title: "A day you can actually finish.", line: "I made capacity the rule: what does not fit moves to Later instead of becoming an overdue pile." },
+];
+
 export function StoryTrack({ head, children }: { head: React.ReactNode; children: React.ReactNode }) {
-  const pick = projects.filter((p) => p.type === "Personal").slice(0, 3);
-  const story = useStory(768, 720);
-  const outer = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
+  const story = useStory(768, 640);
+  const outer = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null), bar = useRef<HTMLSpanElement>(null);
   const span = useRef(0);
-  const [active, setActive] = useState(0), [preview, setPreview] = useState<number | null>(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const o = outer.current!, t = track.current!;
-    if (!story) { o.style.height = ""; t.style.transform = ""; return; }
+    const cards = Array.from(t.children) as HTMLElement[];
+    if (!story) { o.style.height = ""; t.style.transform = ""; cards.forEach((c) => c.style.removeProperty("--d")); return; }
     let raf = 0, travel = 0;
-    const cards = () => Array.from(t.children) as HTMLElement[];
     const update = () => {
       raf = 0;
-      const p = Math.min(1, Math.max(0, -o.getBoundingClientRect().top / span.current));
+      const p = Math.min(1, Math.max(0, -o.getBoundingClientRect().top / span.current)), at = p * (work.length - 1);
       t.style.transform = `translate3d(${-p * travel}px,0,0)`;
-      setActive(Math.round(p * (pick.length - 1)));
+      cards.forEach((c, i) => c.style.setProperty("--d", String(Math.max(-1, Math.min(1, i - at)))));
+      bar.current!.style.scale = `${(1 + at) / work.length} 1`;
+      setActive(Math.round(at));
     };
     const queue = () => { raf ||= requestAnimationFrame(update); };
     const measure = () => {
-      const c = cards();
-      travel = c[c.length - 1].offsetLeft - c[0].offsetLeft;
-      span.current = Math.max(travel, (pick.length - 1) * window.innerHeight * 0.75);
+      travel = cards[cards.length - 1].offsetLeft - cards[0].offsetLeft;
+      span.current = Math.max(travel, (work.length - 1) * window.innerHeight * 0.9);
       o.style.height = `${window.innerHeight + span.current}px`;
       update();
     };
     // a card reached by keyboard is scrolled to, so focus is never off screen
     const focus = (e: FocusEvent) => {
       if (!(e.target as HTMLElement).matches(":focus-visible")) return;
-      const i = cards().findIndex((c) => c.contains(e.target as Node));
+      const i = cards.findIndex((c) => c.contains(e.target as Node));
       if (i < 0) return;
       (t.parentElement as HTMLElement).scrollLeft = 0;
-      window.scrollTo({ top: o.getBoundingClientRect().top + window.scrollY + (i / (pick.length - 1)) * span.current, behavior: "auto" });
+      window.scrollTo({ top: o.getBoundingClientRect().top + window.scrollY + (i / (work.length - 1)) * span.current, behavior: "auto" });
     };
     const ro = new ResizeObserver(measure); ro.observe(t);
     window.addEventListener("resize", measure); window.addEventListener("scroll", queue, { passive: true }); t.addEventListener("focusin", focus);
     measure();
     return () => { ro.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("resize", measure); window.removeEventListener("scroll", queue); t.removeEventListener("focusin", focus); };
-  }, [story, pick.length]);
+  }, [story]);
 
-  const shown = preview ?? active;
   return (
-    <div ref={outer}>
-      <div className={story ? "story-stage" : undefined}>
+    <div ref={outer} className="dark-stage">
+      <div className={story ? "story-stage" : "py-16"}>
         <div className="wrap">{head}</div>
         <div className={story ? "story-window" : "wrap"}>
-          <div ref={track} className={story ? "story-track" : "mt-10 grid gap-4 md:grid-cols-3"}>
-            {pick.map((p, i) => (
-              <article key={p.slug} className="card story-card relative flex flex-col p-3" data-on={!story || i === shown}
-                onPointerEnter={() => setPreview(i)} onPointerLeave={() => setPreview(null)}>
-                <div className="story-shot"><ProjectCover index={i} tech={p.tech} title={p.name} slug={p.slug} /></div>
-                <div className="flex flex-1 flex-col p-2 pt-4">
-                  <p className="mono text-[.68rem] text-accent">{i + 1} / {pick.length}</p>
-                  <h3 className="display mt-1 text-2xl"><Link href={`/projects/${p.slug}/`} className="after:absolute after:inset-0">{p.name}</Link></h3>
-                  <p className="mt-2 line-clamp-3 flex-1 text-sm text-soft">{p.blurb}</p>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><Maturity level={projectLevel[p.slug]} /><span aria-hidden className="text-sm font-semibold text-accent">View project →</span></div>
+          <div ref={track} className={story ? "story-track" : "mt-10 grid gap-14"}>
+            {work.map((p, i) => (
+              <article key={p.slug} className="work" data-on={!story || i === active}>
+                <span aria-hidden className="work-num">{String(i + 1).padStart(2, "0")}</span>
+                <div className={`work-media work-media-${i}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/img/projects/${p.img}.webp`} alt={p.alt} width={1440} height={900} loading="lazy" />
+                </div>
+                <div className="work-text">
+                  <p className="mono flex flex-wrap items-center gap-3 text-[.72rem] uppercase tracking-[0.16em] text-accent">{p.name}<Maturity level={projectLevel[p.slug]} /></p>
+                  <h3 className="display work-title"><Link href={`/projects/${p.slug}/`}>{p.title}</Link></h3>
+                  <p className="mt-2 max-w-xl text-soft">{p.line}</p>
+                  <Link href={`/projects/${p.slug}/`} tabIndex={-1} aria-hidden className="mt-3 inline-block text-sm font-semibold text-accent">View project ↗</Link>
                 </div>
               </article>
             ))}
           </div>
         </div>
+        {story && <div className="wrap flex items-center gap-4"><span className="mono text-xs text-accent">{String(active + 1).padStart(2, "0")}</span><span className="work-bar"><span ref={bar} /></span><span className="mono text-xs text-soft">{String(work.length).padStart(2, "0")}</span></div>}
         <div className="wrap">{children}</div>
       </div>
     </div>

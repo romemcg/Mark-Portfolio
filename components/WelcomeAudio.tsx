@@ -22,6 +22,14 @@ export function WelcomeAudio() {
     return () => { clearTimeout(t); window.removeEventListener("intro-done", reveal); };
   }, [path]);
 
+  // resolve the welcome near entry: once the reader scrolls on, the card gets out of the way
+  useEffect(() => {
+    if (!show || playing) return;
+    const away = () => { if (window.scrollY > window.innerHeight * 0.6) setShow(false); };
+    window.addEventListener("scroll", away, { passive: true });
+    return () => window.removeEventListener("scroll", away);
+  }, [show, playing]);
+
   useEffect(() => { if (playing) try { localStorage.setItem(KEY, "1"); } catch {} }, [playing]);
   useEffect(() => () => welcome.stop(), []);
 

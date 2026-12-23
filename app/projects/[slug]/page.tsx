@@ -14,6 +14,7 @@ import { SectionRail } from "@/components/SectionRail";
 import { NextUp } from "@/components/NextUp";
 import Viz from "@/components/stories/Viz";
 import { LikaroPlayground, LikaroStats } from "@/components/LikaroPlayground";
+import { LikaroHead, LikaroChain } from "@/components/stories/LikaroStory";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -34,14 +35,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const list = (a?: string[]) => a && <ul>{a.map((x) => <li key={x}>{x}</li>)}</ul>;
   const sibs = projects.filter((x) => !x.parent);
   const next = sibs[(sibs.findIndex((x) => x.slug === (p.parent ?? p.slug)) + 1) % sibs.length];
+  const likaro = p.slug === "likaro";
   return (
-    <article className="wrap max-w-5xl pb-10 pt-16 md:pt-24"><div className="max-w-3xl">
+    <>{likaro && <><LikaroHead /><LikaroChain /></>}
+    <article className={`wrap max-w-5xl pb-10 ${likaro ? "" : "pt-16 md:pt-24"}`}><div className="max-w-3xl">
+      {!likaro && <>
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm"><Link href="/projects/" className="text-soft hover:text-accent">← All projects</Link>{parent && <Link href={`/projects/${parent.slug}/`} className="text-soft hover:text-accent">Part of {parent.name}</Link>}</div>
       {p.statusNote && <p className="mt-4 rounded-xl border border-line/20 bg-tint px-4 py-3 text-sm"><strong>Status:</strong> {p.statusNote}</p>}
       <div className="mt-6 flex items-center gap-3"><Maturity level={projectLevel[p.slug]} /><span className="text-sm text-soft">{p.period} · {p.type}</span></div>
       <h1 className="display mt-3 text-[clamp(2.4rem,7vw,4.2rem)]">{p.name}</h1>
       {!p.gallery && <div className="mt-6"><ProjectCover index={projects.indexOf(p)} tech={p.tech} title={p.name} slug={p.slug} /></div>}
       <p className="mt-4 text-xl text-ink/90">{p.blurb}</p>
+      </>}
+      {likaro && p.statusNote && <p className="rounded-xl border border-line/20 bg-tint px-4 py-3 text-sm"><strong>Status:</strong> {p.statusNote}</p>}
       {p.links?.some((l) => l.label.startsWith("Live")) && (
         <div className="mt-5 flex flex-wrap gap-3">
           {p.links.filter((l) => l.label.startsWith("Live")).map((l) => (
@@ -59,7 +65,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       )}
       </div>
       {p.viz && <div className="max-w-4xl"><Viz kinds={p.viz} /></div>}
-      {p.gallery && (
+      {p.gallery && !likaro && (
         <div className="mt-8 grid gap-4 sm:gap-6 md:grid-cols-2">
           {p.gallery.map((g, i) => (
             <Reveal key={g.src}>
@@ -72,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           ))}
         </div>
       )}
-      {p.slug === "likaro" && <><LikaroPlayground /><LikaroStats /></>}
+      {likaro && <><LikaroPlayground /><LikaroStats /><p className="mt-3 text-center text-xs text-soft">From the project&rsquo;s build notes. These show scope and build checks, not learning outcomes.</p></>}
       <div className="mt-8 max-w-3xl">
         {p.flow && <Block title="The flow"><div className="not-prose"><FlowDiagram steps={p.flow} /></div></Block>}
         {p.problem && <Block title="The problem"><p>{p.problem}</p></Block>}
@@ -102,6 +108,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {p.links && <Block title="Links"><ul>{p.links.map((l) => <li key={l.href}><a className="underline decoration-accent" href={l.href}>{l.label}</a></li>)}</ul></Block>}
       </div>
       <NextUp label="Next project" title={next.name} text={next.blurb} href={`/projects/${next.slug}/`} />
-    </article>
+    </article></>
   );
 }

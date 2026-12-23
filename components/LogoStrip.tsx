@@ -29,11 +29,12 @@ export function LogoStrip() {
       const held = stopped.current || el.matches(":hover") || el.contains(document.activeElement);
       if (last && !held) angle.current += ((t - last) / 36000) * Math.PI * 2; // one turn in 36 seconds
       last = t;
-      const rx = Math.min(el.clientWidth * 0.36, 420);
+      const rx = Math.min(el.clientWidth * 0.37, 470);
       links.forEach((a, i) => {
         const th = angle.current + (i / links.length) * Math.PI * 2, x = Math.cos(th) * rx, depth = (Math.sin(th) + 1) / 2;
-        a.style.transform = `translate(${x}px, ${Math.sin(th) * 46 + x * 0.08}px) scale(${0.8 + depth * 0.4})`;
-        a.style.opacity = String(0.65 + depth * 0.35);
+        a.style.transform = `translate(${x}px, ${Math.sin(th) * 82 + x * 0.1}px) scale(${0.55 + depth * 0.75})`;
+        a.style.opacity = String(0.5 + depth * 0.5);
+        a.style.filter = `blur(${(1 - depth) * 0.9}px)`;
         if (!a.matches(":hover, :focus-visible")) a.style.zIndex = String(Math.round(depth * 10)); else a.style.zIndex = "20";
       });
       raf = seen ? requestAnimationFrame(draw) : 0;
@@ -44,7 +45,8 @@ export function LogoStrip() {
   }, [band]);
   return (
     <Reveal className="wrap pb-12">
-      <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-soft">Where I have worked</p>
+      <p className="eyebrow text-center">Where I have worked</p>
+      <h2 className="display sec-title mx-auto text-center">Factory floor to smart city.</h2>
       <div ref={list} className={band ? "band" : "mt-6 grid grid-cols-2 justify-items-center gap-x-6 gap-y-7 md:grid-cols-4"}>
         {places.map(([id, n]) => (
           <a key={id} href={urls[id]} target="_blank" rel="noopener noreferrer" aria-label={`${n} website`} className={`group flex flex-col items-center gap-2.5 ${band ? "" : "relative transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5"}`}>
