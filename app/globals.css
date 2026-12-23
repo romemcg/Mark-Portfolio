@@ -434,3 +434,49 @@ header { view-transition-name: site-header; }
 }
 .intro-sound { position: absolute; left: 50%; bottom: max(84px, calc(env(safe-area-inset-bottom) + 60px)); transform: translateX(-50%); border-radius: 999px; padding: 12px 22px; font-size: .95rem; font-weight: 600; background: rgb(var(--accent)); color: rgb(var(--on-accent)); box-shadow: 0 8px 30px -8px rgb(var(--accent) / .7); }
 .intro.hold, .intro.hold .intro-ring, .intro.hold .intro-text { animation: none; }
+
+/* ============ Depth layer: raised buttons, tilting cards, larger type ============ */
+:root, :root[data-theme="dark"] { --edge3d: 4 10 24; --btn-face: 22 38 68; --btn-side: 3 9 22; }
+:root[data-theme="light"] { --edge3d: 178 194 224; --btn-face: 255 255 255; --btn-side: 184 199 228; }
+
+/* Buttons have a visible side wall and sink into it when pressed. */
+.btn, :root[data-theme="light"] .btn-accent, .btn-accent { --side: rgb(var(--btn-side)); --lift: 5px; border-radius: 16px; font-weight: 700; position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 var(--lift) 0 var(--side), 0 calc(var(--lift) + 12px) 22px -10px rgb(var(--shadow) / .45); margin-bottom: 5px; transition: translate .18s var(--ease), box-shadow .18s var(--ease), filter .25s; }
+.btn { border-color: rgb(var(--ink) / .14); background: linear-gradient(180deg, rgb(var(--btn-face)), rgb(var(--tint))); padding: 12px 22px; font-size: .98rem; min-height: 46px; }
+.btn-accent, :root[data-theme="light"] .btn-accent { --side: #123a96; background: linear-gradient(180deg, #5aa2ff 0%, #2b6fe8 55%, #1f59d0 100%); border-color: #6fb0ff; color: #fff; }
+.btn-solid { background: rgb(var(--ink)); color: rgb(var(--bg)); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .5) 50%, transparent 70%); translate: -120% 0; transition: translate .6s var(--ease); pointer-events: none; }
+.btn:hover, .cta-pulse:hover, .cta-glow:hover { transform: none; translate: 0 -2px; --lift: 7px; filter: saturate(1.1) brightness(1.04); }
+.btn:hover::before { translate: 120% 0; }
+.btn:active { translate: 0 4px; --lift: 1px; transition-duration: .06s; }
+.cta-pulse, .cta-glow { animation: none; }
+
+/* Small controls share the same physical feel. */
+.seg button, .voices-btn, .nav-search, header button[aria-label*="theme" i] { box-shadow: 0 3px 0 rgb(var(--btn-side) / .7); transition: translate .15s var(--ease), box-shadow .15s var(--ease), background .25s, color .25s, border-color .25s; }
+.seg button { background: rgb(var(--btn-face) / .8); }
+.seg button:hover, .voices-btn:hover, .nav-search:hover { translate: 0 -1px; }
+.seg button:active, .voices-btn:active, .nav-search:active, .seg button[aria-pressed="true"] { translate: 0 2px; box-shadow: 0 1px 0 rgb(var(--btn-side) / .7); }
+.seg button[aria-pressed="true"] { background: linear-gradient(180deg, #5aa2ff, #245fd6); color: #fff; box-shadow: 0 1px 0 #123a96; }
+.seg { gap: 6px; padding: 6px 6px 8px; }
+
+/* Cards: thick bottom edge, deep shadow, tilt toward the cursor (--rx/--ry from Spotlight.tsx). */
+.card { border-radius: 26px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 6px 0 -1px rgb(var(--edge3d)), 0 34px 60px -32px rgb(var(--shadow) / var(--shadow-a)), 0 14px 28px -20px rgb(59 130 246 / .45); transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+:root:not([data-theme="light"]) .card { box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 6px 0 -1px rgb(var(--edge3d)), 0 34px 60px -30px #000, 0 14px 34px -22px rgb(96 165 250 / .6); }
+@media (hover: hover) { .card:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 8px 0 -1px rgb(var(--edge3d)), 0 44px 70px -34px rgb(var(--shadow) / var(--shadow-a)), 0 20px 44px -22px rgb(59 130 246 / .7); } }
+
+/* Type: larger, calmer, with one accent line per heading. */
+body { font-size: 17px; }
+.eyebrow { font-size: .8rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: rgb(var(--btn-face)); box-shadow: 0 3px 0 rgb(var(--btn-side) / .8); }
+.eyebrow::before { width: 8px; height: 8px; border-radius: 99px; background: rgb(var(--accent)); box-shadow: 0 0 0 4px rgb(var(--accent) / .18); }
+.sec { padding-top: 6rem; padding-bottom: 2rem; }
+@media (min-width: 768px) { .sec { padding-top: 9.5rem; } }
+.sec-title { font-size: clamp(2.3rem, 5.4vw, 4.2rem); margin-top: 1.4rem; line-height: 1.04; }
+.sec-title .hi { display: block; background: linear-gradient(95deg, #1f5fe0, #6366f1 45%, #0891d1); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+:root:not([data-theme="light"]) .sec-title .hi { background-image: linear-gradient(95deg, #7ab6ff, #a5a8ff 45%, #5fd4ff); }
+.sec-lead { font-size: 1.2rem; margin-top: 1.25rem; }
+/* lift the tiny labels to a readable floor */
+.text-\[10px\] { font-size: 12px; } .text-\[11px\] { font-size: 12.5px; } .text-\[\.65rem\], .text-\[\.68rem\] { font-size: .78rem; }
+
+@media (prefers-reduced-motion: reduce) { .card { transform: none; } .card, .btn, .btn::before, .seg button { transition: none; } .btn::before { display: none; } }
+@media print { .card, .btn { box-shadow: none; transform: none; } }
+.sec-title { max-width: 58rem; }
+@media (max-width: 767px) { .eyebrow { font-size: .72rem; letter-spacing: .12em; } }

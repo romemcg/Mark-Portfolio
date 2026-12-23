@@ -24,29 +24,29 @@ export default function Home() {
       <LogoStrip />
 
       <section className="wrap sec">
-        <SectionHead eyebrow="Journey" title="Engineering first. Product ever since." lead="From electronics manufacturing in the Philippines to IoT, digital twin and smart city platforms in the Gulf." />
+        <SectionHead eyebrow="Journey" title="Engineering first.| Product ever since." lead="From electronics manufacturing in the Philippines to IoT, digital twin and smart city platforms in the Gulf." />
         <ExperienceMap />
         <Link href="/career/" className="btn btn-ghost mt-6">The full career timeline <span aria-hidden>→</span></Link>
       </section>
 
       <section className="wrap sec">
-        <SectionHead eyebrow="Expertise" title="From a sensor on a wall to a decision in a room." lead="The platform work I do, layer by layer. Switch between plain language and technical detail." />
+        <SectionHead eyebrow="Expertise" title="From a sensor on a wall| to a decision in a room." lead="The platform work I do, layer by layer. Switch between plain language and technical detail." />
         <PlatformStack />
       </section>
 
       <section className="wrap sec">
-        <SectionHead eyebrow="Evidence" title="Adoption, not launch, is the finish line." lead="What changed in each role. Pick a chapter." />
+        <SectionHead eyebrow="Evidence" title="Adoption, not launch,| is the finish line." lead="What changed in each role. Pick a chapter." />
         <ImpactDashboard />
       </section>
 
       <section className="wrap sec">
-        <SectionHead eyebrow="Judgment" title="Problems, decisions and trade offs." />
+        <SectionHead eyebrow="Judgment" title="Problems, decisions| and trade offs." />
         <Showcase />
         <Link href="/case-studies/" className="btn btn-ghost mt-6">All case studies <span aria-hidden>→</span></Link>
       </section>
 
       <section className="wrap sec">
-        <SectionHead eyebrow="Innovation" title="Products I design and build myself." />
+        <SectionHead eyebrow="Innovation" title="Products I design| and build myself." />
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {pick.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
@@ -61,7 +61,7 @@ export default function Home() {
       </section>
 
       <Reveal className="wrap sec">
-        <SectionHead eyebrow="Voices" title="What people who worked with me say." />
+        <SectionHead eyebrow="Voices" title="What people who| worked with me say." />
         <div className="mt-8"><Voices /></div>
         <p className="mt-4 text-center"><Link href="/about/#recommendations" className="text-sm text-accent underline underline-offset-4">Read them all</Link></p>
       </Reveal>
