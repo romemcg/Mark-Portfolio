@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, useEffect } from "react";
 import { recommendations } from "@/content/data";
 import { useScrollProgress } from "../film/useScrollProgress";
 
@@ -27,6 +27,25 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
     setOn(Math.round(f));
   }, []);
   useScrollProgress(ref, "pin", onP);
+  // size every quote to the screen it is on, so none is cut off and large screens are not left with small type
+  useEffect(() => {
+    const fit = () => {
+      const words = ref.current!.querySelector<HTMLElement>(".reel-words")!;
+      const stacked = getComputedStyle(words).overflow === "visible";
+      ref.current!.querySelectorAll<HTMLElement>(".say").forEach((say) => {
+        const q = say.querySelector("blockquote")!;
+        q.style.fontSize = "";
+        if (stacked) return;
+        const k = { l: 0.038, m: 0.028, s: 0.023 }[q.dataset.size as "l" | "m" | "s"];
+        const height = () => Array.from(say.children).reduce((a, c) => a + (c as HTMLElement).offsetHeight, 36);
+        let size = Math.max(14, Math.min(window.innerHeight * k, window.innerWidth * 0.055));
+        q.style.fontSize = `${size}px`;
+        while (size > 11 && height() > words.clientHeight) q.style.fontSize = `${(size -= 0.5)}px`;
+      });
+    };
+    document.fonts.ready.then(fit); window.addEventListener("resize", fit); fit();
+    return () => window.removeEventListener("resize", fit);
+  }, []);
   return (
     <section ref={ref} className="reel" style={{ ["--n" as string]: N }}>
       <div className="reel-pin">
