@@ -647,7 +647,7 @@ header { view-transition-name: site-header; }
 .closing { padding-block: 8rem 3rem; }
 .closing-title { margin-top: 2.5rem; font-weight: 340; font-size: clamp(3.6rem, 12vw, 9.5rem); line-height: .95; font-style: italic; }
 .signature { --p: .7; overflow: hidden; text-align: center; padding: 1rem 0 2rem; line-height: 1.2; }
-.signature span { display: inline-block; font-family: "Playfair Display", serif; font-weight: 800; font-size: 14.5vw; white-space: nowrap; clip-path: inset(-20% calc((1 - clamp(0, calc(var(--p) * 2.2 - .15), 1)) * 100%) -20% 0); }
+.signature span { display: inline-block; font-family: "Playfair Display", serif; font-weight: 800; font-size: 14.5vw; white-space: nowrap; clip-path: inset(-20% calc((1 - clamp(0, calc(var(--p) * 5 - .3), 1)) * 100%) -20% 0); }
 .signature b { color: rgb(var(--accent)); }
 
 /* case study opening */
