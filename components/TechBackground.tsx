@@ -122,7 +122,7 @@ export function TechBackground() {
     let lastDraw = 0;
     const onScroll = () => { scrolled = performance.now(); };
     window.addEventListener("scroll", onScroll, { passive: true });
-    const covered = () => Array.from(document.querySelectorAll(".city, .film, .gallery, .night")).some((el) => { const r = el.getBoundingClientRect(); return r.top <= 1 && r.bottom >= h - 1; });
+    const covered = () => Array.from(document.querySelectorAll(".passage, .city, .film, .gallery, .night")).some((el) => { const r = el.getBoundingClientRect(); return r.top <= 1 && r.bottom >= h - 1; });
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
       const exploring = m.x > -999;
@@ -136,7 +136,7 @@ export function TechBackground() {
     if (reduce) { draw(0); } else {
       raf = requestAnimationFrame(loop);
       // desktop: build the scene once the page is idle so the first reveal is instant (touch builds on first touch)
-      if (eligible && (nav.deviceMemory ?? 8) >= 4) {
+      if (eligible && (nav.deviceMemory ?? 8) >= 4 && window.matchMedia("(pointer: fine)").matches) {
         const start = () => { idleHandle = window.setTimeout(() => { if ("requestIdleCallback" in window) (window as Window).requestIdleCallback(() => void loadTwin(), { timeout: 4000 }); else void loadTwin(); }, 1800); };
         if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
       }

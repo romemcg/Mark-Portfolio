@@ -19,7 +19,7 @@ export function RobotMask() {
     let cells: Cell[] = [], W = 0, H = 0, R = 0, raf = 0, last = 0, dead = false, ro: ResizeObserver | undefined;
     const pointer = { x: 0, y: 0, ex: 0, ey: 0, on: false };
     let full = false, wave = { x: 0, y: 0, t: -1e9 }, scan = -1e9, hold: ReturnType<typeof setTimeout>, intro: ReturnType<typeof setInterval>;
-    const SCAN = 2600;
+    const SCAN = 2600, dive = el.closest(".dive");
 
     const hex = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => {
       g.moveTo(x, y - r);
@@ -35,6 +35,9 @@ export function RobotMask() {
       pointer.ex += (pointer.x - pointer.ex) * k; pointer.ey += (pointer.y - pointer.ey) * k;
       const sweep = (now - scan) / SCAN, band = sweep >= 0 && sweep <= 1 ? sweep * 1.35 * H - 0.1 * H : null;
       let busy = pointer.on || band !== null;
+      // scrolling into the opening builds the robot from the feet up; scrolling back takes it off again
+      const d = dive?.getBoundingClientRect();
+      const made = d && !reduce ? Math.min(1, Math.max(0, (-d.top / Math.max(1, d.height - window.innerHeight) - 0.03) / 0.26)) : 0;
       for (const s of cells) {
         let t = 0;
         if (pointer.on && Math.hypot(s.x - pointer.ex, s.y - pointer.ey) < R * (0.75 + s.n * 0.55)) t = 1;
@@ -42,6 +45,7 @@ export function RobotMask() {
         // a click sends a wave outwards, changing each plate as the wave reaches it
         const reached = now - wave.t > (Math.hypot(s.x - wave.x, s.y - wave.y) / H) * 900 + s.n * 160;
         if (full ? reached : !reached) t = 1;
+        if (made > 0 && s.y / H > 1.04 - made * 1.12 - s.n * 0.06) t = 1;
         const speed = reduce ? 1 : t > s.a ? 1 - Math.exp(-dt / 90) : 1 - Math.exp(-dt / (170 + s.n * 260));
         s.a += (t - s.a) * speed;
         if (s.a < 0.004) s.a = 0;
@@ -117,13 +121,14 @@ export function RobotMask() {
       size(a, b);
       el.classList.add("is-ready");
       window.addEventListener("pointermove", move, { passive: true }); window.addEventListener("pointerdown", move, { passive: true });
+      window.addEventListener("scroll", wake, { passive: true });
       window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up); window.addEventListener("click", click);
       // wait for the intro to leave the screen before the one-off scan
       if (!reduce) intro = setInterval(() => { if (!document.querySelector(".intro")) { clearInterval(intro); scan = performance.now() + 700; wake(); } }, 250);
     }).catch(() => {});
 
     return () => {
-      dead = true; cancelAnimationFrame(raf); clearTimeout(hold); clearInterval(intro); ro?.disconnect();
+      dead = true; window.removeEventListener("scroll", wake); cancelAnimationFrame(raf); clearTimeout(hold); clearInterval(intro); ro?.disconnect();
       window.removeEventListener("pointermove", move); window.removeEventListener("pointerdown", move);
       window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); window.removeEventListener("click", click);
     };

@@ -1,5 +1,5 @@
 // Framing data for my own photographs. focal is the point to keep in view when a frame has to crop.
-export type Photo = { id: string; alt: string; width: number; height: number; focal: string };
+export type Photo = { id: string; alt: string; width: number; height: number; focal: string; fit?: "cover" | "contain" };
 export const photos: Photo[] = [
   { id: "mark-travel", alt: "Mark travelling, in a cream hoodie", width: 900, height: 1125, focal: "50% 28%" },
   { id: "mark-lounge", alt: "Mark in a grey suit, seated with a coffee", width: 900, height: 1200, focal: "48% 30%" },

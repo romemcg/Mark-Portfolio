@@ -1,4 +1,5 @@
 "use client";
+import { SoundControl } from "./SoundControl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -43,8 +44,9 @@ export function Nav() {
         </nav>
         <div className="flex items-center gap-2">
           {search}
-          <ThemeToggle />
-          <Link href="/recruiter/" aria-current={path.startsWith("/recruiter") ? "page" : undefined} className="btn btn-accent whitespace-nowrap !min-h-0 !px-3.5 !py-2 !text-sm"><span className="hidden min-[480px]:inline">Recruiter view</span><span className="min-[480px]:hidden">Hiring</span></Link>
+          <span className="max-[479px]:hidden"><ThemeToggle /></span>
+          <SoundControl />
+          <Link href="/recruiter/" aria-current={path.startsWith("/recruiter") ? "page" : undefined} className="btn btn-accent hire whitespace-nowrap !min-h-0 !px-3.5 !py-2 !text-sm"><i aria-hidden /><span className="hidden min-[480px]:inline">Recruiter view</span><span className="min-[480px]:hidden">Hiring</span><b aria-hidden>→</b></Link>
           <button aria-expanded={open} aria-controls="mobile-nav" aria-label="Menu" onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-xl border border-line/20 lg:hidden">
             <span aria-hidden className="text-lg">{open ? "✕" : "☰"}</span>
           </button>
@@ -52,6 +54,7 @@ export function Nav() {
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="wrap grid max-h-[calc(100dvh-4rem)] gap-1 overflow-y-auto pb-4 lg:hidden">
+          <div className="flex items-center justify-between rounded-xl px-3 py-2 text-lg min-[480px]:hidden">Theme <ThemeToggle /></div>
           {[{ href: "/", label: "Home" }, ...links, { href: "/hiring-manager/", label: "For hiring managers" }, { href: "/technical/", label: "For technical leaders" }, { href: "/lab/", label: "Product lab" }].map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg hover:bg-ink/10">{l.label}</Link>
           ))}

@@ -75,9 +75,10 @@ export function PlatformStack() {
           <button aria-pressed={mode === "tech"} onClick={() => setMode("tech")}>Technical</button>
         </div>
         <p className="mono mt-5 text-[.68rem] uppercase tracking-widest text-accent">Layer {on + 1} of {layers.length}</p>
-        <h3 className="display mt-1 text-3xl">{l.name}</h3>
-        <p className="mt-3 min-h-[5.5rem] leading-relaxed">{mode === "plain" ? l.plain : l.tech}</p>
-        <Link href={l.href} {...(l.href === "/case-study/" ? { prefetch: false } : {})} className="mt-4 block border-t border-line/10 pt-4 text-sm text-soft hover:text-accent">{l.where} →</Link>
+        <h3 className="display mt-1 min-h-[4.5rem] text-3xl">{l.name}</h3>
+        {/* every layer's text shares one cell, so the card keeps one height and the page does not shift */}
+        <div className="mt-3 grid leading-relaxed">{layers.flatMap((x, i) => (["plain", "tech"] as const).map((m) => <p key={x.name + m} aria-hidden={!(i === on && m === mode)} className={`[grid-area:1/1] ${i === on && m === mode ? "" : "invisible"}`}>{x[m]}</p>))}</div>
+        <Link href={l.href} {...(l.href === "/case-study/" ? { prefetch: false } : {})} className="mt-4 block min-h-[3.5rem] border-t border-line/10 pt-4 text-sm text-soft hover:text-accent">{l.where} →</Link>
       </div>
     </div>
   );

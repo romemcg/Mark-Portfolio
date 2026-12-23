@@ -12,9 +12,9 @@ const items = [
   { slug: "smart-city-intelligence-hub", key: "hub", name: "Smart City Intelligence Hub", kind: "Personal product", line: "The smart city and IoT ecosystem mapped as one connected knowledge graph.", shots: ["hub-home", "hub-graph"] },
   { slug: "life-os", key: "life", name: "LIFE OS", kind: "Personal product", line: "Planning that connects long term goals to today and adapts when you fall behind.", shots: ["lifeos-finances", "lifeos-career", "lifeos-today"] },
   { slug: "careeros", key: "career", name: "CareerOS", kind: "Personal product, illustrative screens", line: "Tailored CVs built from verified facts only, so nothing can be invented.", shots: ["careeros-match", "careeros-facts", "careeros-cv"] },
-  { slug: "aldar-connected-communities", key: "aldar", name: "Aldar Connected Communities", kind: "Employer work, illustrative scene", line: "Smart community technology from master plan vision to daily operations.", shots: ["saadiyat"] },
-  { slug: "disrupt-x-iot-platforms", key: "disrupt", name: "Disrupt-X IoT Platforms", kind: "Employer work, illustrative dashboards", line: "IoT SaaS for smart city and enterprise clients in the UAE, Saudi Arabia and Oman.", shots: ["golf", "equestrian", "masdar", "ghurair"] },
-  { slug: "terminus-infrastructure-digital-twins", key: "twin", name: "Infrastructure Digital Twins", kind: "Proposals and POC framing, illustrative", line: "Twin architecture and sensing comparison for wastewater tunnels and destination assets.", shots: ["smartcomm", "nexus"] },
+  { slug: "aldar-connected-communities", key: "aldar", name: "Aldar Connected Communities", kind: "Professional at Aldar, illustrative scene", line: "Smart community technology from master plan vision to daily operations.", shots: ["saadiyat"] },
+  { slug: "disrupt-x-iot-platforms", key: "disrupt", name: "Disrupt-X IoT Platforms", kind: "Professional at Disrupt-X, illustrative dashboards", line: "IoT SaaS for smart city and enterprise clients in the UAE, Saudi Arabia and Oman.", shots: ["golf", "equestrian", "masdar", "ghurair"] },
+  { slug: "terminus-infrastructure-digital-twins", key: "twin", name: "Infrastructure Digital Twins", kind: "Professional at Terminus, illustrative", line: "Twin architecture and sensing comparison for wastewater tunnels and destination assets.", shots: ["smartcomm", "nexus"] },
   { slug: "wakeful-morning", key: "wake", name: "Wakeful Morning", kind: "Personal product", line: "A mobile alarm for heavy sleepers, built around wake challenges.", shots: ["wakeful-morning-onboarding"] },
   { slug: "arte-creative-hub", key: "arte", name: "Arte Creative Hub", kind: "Concept", line: "One connected platform for conferences and corporate events.", shots: ["arte-cover", "arte-ticket"] },
 ];
@@ -31,7 +31,7 @@ export function ProjectGallery({ head, children }: { head: React.ReactNode; chil
     // travel runs from the first card centred to the last card centred
     const centre = (c: HTMLElement) => c.offsetLeft + c.offsetWidth / 2;
     const travel = () => centre(cards[cards.length - 1]) - centre(cards[0]);
-    const size = () => { s.style.height = flat.matches ? "" : `${travel() * 0.8 + window.innerHeight}px`; frame(); };
+    const size = () => { s.style.height = flat.matches ? "" : `${travel() * 0.6 + window.innerHeight}px`; frame(); };
     const paint = () => {
       raf = 0;
       if (flat.matches) { t.style.transform = ""; return; }
@@ -63,15 +63,16 @@ export function ProjectGallery({ head, children }: { head: React.ReactNode; chil
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", frame); window.removeEventListener("resize", size); t.removeEventListener("focusin", focus); };
   }, []);
 
+  const step = (d: number) => (track.current!.children[on + d] as HTMLElement | undefined)?.scrollIntoView({ inline: "center", block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+
   return (
     <section ref={section} className="gallery" aria-label="Selected projects">
       <div className="gallery-pin">
         <div className="wrap gallery-head">{head}<p className="gallery-count" aria-hidden><b>{String(on + 1).padStart(2, "0")}</b> / {String(items.length).padStart(2, "0")}</p></div>
-        <ol ref={track} className="gallery-track" onScroll={(e) => { const li = e.currentTarget.children[0] as HTMLElement; cue("project", Math.round(e.currentTarget.scrollLeft / li.offsetWidth)); }}>
+        <ol ref={track} className="gallery-track" onScroll={(e) => { const t = e.currentTarget, a = t.children[0] as HTMLElement, b = t.children[1] as HTMLElement; const i = Math.max(0, Math.min(items.length - 1, Math.round(t.scrollLeft / (b.offsetLeft - a.offsetLeft || 1)))); setOn((was) => { if (was !== i) cue("project", i); return i; }); }}>
           {items.map((it, i) => (
             <li key={it.slug} data-on={i === on} className={`work art-${it.key}`}>
               <Link href={`/projects/${it.slug}/`} className="work-link">
-                <span className="work-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                 <span className="work-art" aria-hidden>{it.shots.map((n, k) => <img key={n} className={`k${k}`} src={`/img/projects/${n}.webp`} alt="" loading="lazy" />)}</span>
                 <span className="work-name">{it.name}</span>
                 <span className="work-kind">{it.kind}{projectLevel[it.slug] && !it.kind.includes(projectLevel[it.slug]) ? ` · ${projectLevel[it.slug]}` : ""}</span>
@@ -80,6 +81,11 @@ export function ProjectGallery({ head, children }: { head: React.ReactNode; chil
             </li>
           ))}
         </ol>
+        <div className="gallery-step">
+          <button type="button" onClick={() => step(-1)} disabled={on === 0} aria-label="Previous project">← Previous</button>
+          <span aria-live="polite">{on + 1} of {items.length}</span>
+          <button type="button" onClick={() => step(1)} disabled={on === items.length - 1} aria-label="Next project">Next →</button>
+        </div>
         <div className="wrap gallery-foot">{children}</div>
       </div>
     </section>

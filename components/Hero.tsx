@@ -1,4 +1,5 @@
 "use client";
+import { Passage } from "./film/Passage";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -66,9 +67,9 @@ export function Hero() {
               <a href="/Mark-Gomez-CV.pdf" download className="px-2 py-2 text-sm text-soft underline decoration-accent underline-offset-4 hover:text-accent">Download CV</a>
             </div>
           </div>
-          <div className="portal" aria-hidden><p>Factory floor <i>to smart city.</i></p></div>
         </div>
       </section>
+      <Passage />
       <section className="wrap py-10 text-center lg:py-16">
         <p className="display text-[clamp(1.75rem,5vw,4rem)]">Mark Jerome Gomez</p>
         <p className="mt-2 text-sm text-soft md:text-lg lg:text-xl">Engineer by training, product leader by practice</p>

@@ -37,7 +37,7 @@ export function WelcomeAudio() {
   if (!show && !playing) return null;
   if (path !== "/") return null;
   return (
-    <div role="region" aria-label="Welcome message" className="fixed bottom-24 left-4 z-40 max-w-[300px] rounded-2xl border border-line bg-card/95 p-4 text-ink shadow-xl backdrop-blur md:bottom-6 md:left-6">
+    <div role="region" aria-label="Welcome message" className="welcome-card fixed bottom-24 left-4 z-40 max-w-[300px] rounded-2xl border border-line bg-card/95 p-4 text-ink shadow-xl backdrop-blur md:bottom-6 md:left-6">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-medium">{playing ? "Welcome to my portfolio" : "Want a 20 second welcome?"}</p>
         <button onClick={close} aria-label="Dismiss welcome" className="-mr-1 -mt-1 rounded-md px-1.5 text-lg leading-none opacity-60 hover:opacity-100">×</button>

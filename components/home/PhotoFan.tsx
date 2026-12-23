@@ -16,7 +16,7 @@ export function PhotoFan() {
         <ul className="curve-drum" data-paused={paused}>
           {ring.map((x, i) => (
             <li key={i} style={{ ["--i" as string]: i }} aria-hidden={i >= photos.length}>
-              <img src={`/img/${x.id}.webp`} alt={i < photos.length ? x.alt : ""} style={{ objectPosition: x.focal }} loading="lazy" />
+              <img src={`/img/${x.id}.webp`} alt={i < photos.length ? x.alt : ""} style={{ objectPosition: x.focal, objectFit: x.fit }} loading="lazy" />
             </li>
           ))}
         </ul>

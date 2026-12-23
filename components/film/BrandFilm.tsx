@@ -5,13 +5,10 @@ import { hold } from "@/lib/audio";
 
 // "Connected Intelligence": the film opens out of a narrow window as the reader scrolls, between two words that
 // part to make room. Files go in public/film/ (see that folder's README); until then a still stands in.
-// one line per passage of the film, timed to its cuts (seconds)
-const passages: [number, string][] = [[0, "A city, awake."], [4.5, "Everything moves."], [8, "Machines work."], [11, "Sensors notice."], [17.5, "Signals become a picture."], [21, "The picture becomes a model."], [25, "People decide."], [28.5, "The city answers."]];
-
 export function BrandFilm({ webm, mp4, poster }: { webm?: string; mp4?: string; poster?: string }) {
   const ref = useRef<HTMLElement>(null), video = useRef<HTMLVideoElement>(null);
   const [ratio, setRatio] = useState(16 / 9), [loud, setLoud] = useState(false);
-  const [passage, setPassage] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const has = !!(webm || mp4);
   useScrollProgress(ref, "pin");
   useEffect(() => {
@@ -29,16 +26,14 @@ export function BrandFilm({ webm, mp4, poster }: { webm?: string; mp4?: string; 
   }, []);
   const toggle = () => {
     const v = video.current!, next = !loud;
-    if (next) v.currentTime = 0;
     v.muted = !next; void v.play().catch(() => {}); setLoud(next); hold("film", next);
   };
   return (
     <section ref={ref} className="film night" aria-label="Brand film: Connected Intelligence">
       <div className="film-pin">
-        <p className="film-word film-word-a" aria-hidden>Connected</p>
         <div className="film-window" style={{ ["--ar" as string]: ratio }}>
           {has ? (
-            <video ref={video} onTimeUpdate={(e) => { const t = e.currentTarget.currentTime; setPassage(passages.findLastIndex(([s]) => t >= s)); }} muted loop playsInline preload="metadata" poster={poster}>
+            <video ref={video} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="Connected Intelligence, a film of city, machines, sensors, control room and night skyline" muted loop playsInline preload="metadata" poster={poster}>
               {webm && <source src={webm} type="video/webm" />}
               {mp4 && <source src={mp4} type="video/mp4" />}
             </video>
@@ -47,9 +42,13 @@ export function BrandFilm({ webm, mp4, poster }: { webm?: string; mp4?: string; 
             <img src="/img/mark-venue.webp" alt="" loading="lazy" />
           )}
         </div>
-        {has && <p key={passage} className="film-line" aria-hidden>{passages[Math.max(0, passage)][1]}</p>}
-        <p className="film-word film-word-b" aria-hidden><i>Intelligence</i></p>
-        {has ? <button type="button" className="btn btn-ghost film-sound" aria-pressed={loud} onClick={toggle}>{loud ? "Mute the film" : "Watch with sound"}</button> : <p className="film-note">Film coming soon</p>}
+        {has ? (
+          <div className="film-bar" role="group" aria-label="Film controls">
+            <button type="button" onClick={() => { const v = video.current!; if (v.paused) void v.play().catch(() => {}); else v.pause(); }}>{playing ? "Pause" : "Play"}</button>
+            <button type="button" aria-pressed={loud} onClick={toggle}>{loud ? "Mute" : "Sound on"}</button>
+            <button type="button" onClick={() => { const v = video.current!; v.currentTime = 0; void v.play().catch(() => {}); }}>Replay</button>
+          </div>
+        ) : <p className="film-note">Film coming soon</p>}
       </div>
     </section>
   );

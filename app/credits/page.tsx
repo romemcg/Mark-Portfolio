@@ -23,6 +23,8 @@ export default function Credits() {
           </table>
         </div>
         <p className="mt-3 text-sm text-soft">Licence text: creativecommons.org/licenses/by/4.0. Changes made: mesh and texture optimisation, material recolouring, scaling.</p>
+        <h2 className="display mt-10 text-2xl">Film and sound</h2>
+        <p className="mt-3 text-soft">The Connected Intelligence film was supplied for this site and is edited from stock footage. The opening sequence uses still frames from the same film; the footage is illustrative and does not show any employer site. Site sound effects are original and generated in the browser.</p>
         <h2 className="display mt-10 text-2xl">Images</h2>
         <p className="mt-3 max-w-2xl text-soft">Project visuals on this site are original illustrations and renders made for it, labelled illustrative where they depict a concept. Screenshots of my own products are my own work. Personal photographs are my own. Third party photographs of client sites were removed because their reuse could not be verified. No client confidential material is shown.</p>
       </section>
