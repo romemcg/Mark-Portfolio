@@ -3,11 +3,12 @@ import Link from "next/link";
 import { existsSync } from "node:fs";
 import { ProjectStage } from "@/components/film/ProjectStage";
 import { notFound } from "next/navigation";
-import { projects, caseStudies } from "@/content/data";
+import { projects, caseStudies, aldarProjects } from "@/content/data";
 import { Maturity } from "@/components/Maturity";
 import { projectLevel } from "@/content/recruiting";
 import { Reveal } from "@/components/Reveal";
-import { ProjectCover } from "@/components/ProjectCover";
+import { Frame } from "@/components/pages/Frame";
+import { projectVisual } from "@/content/visuals";
 import { TechIcon } from "@/components/Icons";
 import { FlowDiagram } from "@/components/FlowDiagram";
 import { PrdSections } from "@/components/PrdSections";
@@ -47,8 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm"><Link href="/projects/" className="text-soft hover:text-accent">← All projects</Link>{parent && <Link href={`/projects/${parent.slug}/`} className="text-soft hover:text-accent">Part of {parent.name}</Link>}</div>
       {p.statusNote && <p className="mt-4 rounded-xl border border-line/20 bg-tint px-4 py-3 text-sm"><strong>Status:</strong> {p.statusNote}</p>}
       <div className="mt-6 flex items-center gap-3"><Maturity level={projectLevel[p.slug]} /><span className="text-sm text-soft">{p.period} · {p.type}</span></div>
-      <h1 className="display mt-3 text-[clamp(2.4rem,7vw,4.2rem)]">{p.name}</h1>
-      {!p.gallery && !art && <div className="mt-6"><ProjectCover index={projects.indexOf(p)} tech={p.tech} title={p.name} slug={p.slug} /></div>}
+      <h1 className="po-title po-title-sm mt-4"><span>{p.name}</span></h1>
       <p className="mt-4 text-xl text-ink/90">{p.blurb}</p>
       </>}
       {likaro && p.statusNote && <p className="rounded-xl border border-line/20 bg-tint px-4 py-3 text-sm"><strong>Status:</strong> {p.statusNote}</p>}
@@ -68,6 +68,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </figure>
       )}
       </div>
+      {!likaro && !shots.length && !p.shot && projectVisual[p.slug] && <Frame visual={projectVisual[p.slug]} eager className="mt-8" />}
+      {p.slug === "aldar-connected-communities" && (
+        <ol className="work">{aldarProjects.map((w) => <li key={w.name}><Frame visual={{ src: `/img/projects/${w.img}.webp`, alt: w.name, note: "Illustrative, not a system capture" }} /><div><h2>{w.name}</h2><p>{w.body}</p></div></li>)}</ol>
+      )}
       {!likaro && shots.length > 0 && <ProjectStage shots={shots} kind={shots.length > 3 ? "wall" : /intelligence|twin/.test(p.slug) ? "lens" : "laptop"} />}
       {p.viz && <div className="max-w-4xl"><Viz kinds={p.viz} /></div>}
       {p.gallery && !likaro && (
