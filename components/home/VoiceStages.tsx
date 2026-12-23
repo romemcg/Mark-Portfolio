@@ -6,7 +6,9 @@ import { useScrollProgress } from "../film/useScrollProgress";
 
 /* eslint-disable @next/next/no-img-element */
 // Featured recommendations are the ones with portraits. Quotes are shown in full; the complete list is one link away.
-const featured = ["Tony Pagliocco", "George Ding", "Salah Berkane", "Muhammad Uzair Akhtar", "Ronnie Francisco", "Numan Al Omary", "Kuhan Jaganathan"].map((n) => recommendations.find((r) => r.name === n)!);
+const lead = ["Tony Pagliocco", "George Ding", "Salah Berkane", "Muhammad Uzair Akhtar", "Ronnie Francisco", "Numan Al Omary", "Kuhan Jaganathan"];
+// all of them: those with a portrait lead, the rest follow with their initials
+const featured = [...lead.map((n) => recommendations.find((r) => r.name === n)!), ...recommendations.filter((r) => !lead.includes(r.name))];
 const logo = (org: string) => (/aldar/i.test(org) ? "aldar" : /terminus/i.test(org) ? "terminus" : /disrupt/i.test(org) ? "disruptx" : null);
 // my own photographs, placed as in the reference: varied sizes and depths down both sides of the quote
 // [file, left %, top %, width vw, travel vh, depth]
@@ -59,13 +61,13 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
                 <figure key={r.name} data-i={i} className="say" style={{ ["--d" as string]: i }}>
                   <div className="say-org">{mark ? <><img src={`/logos/${mark}-dark.png`} alt={r.org} className="logo-on-light" /><img src={`/logos/${mark}-light.png`} alt={r.org} className="logo-on-dark" /></> : <span>{r.org}</span>}</div>
                   <blockquote data-size={r.quote.length > 400 ? "s" : r.quote.length > 230 ? "m" : "l"}>“{r.quote}”</blockquote>
-                  <figcaption><span><b>{r.name}</b>{[r.role, r.org].filter(Boolean).join(", ")}</span><img src={r.photo} alt="" loading="lazy" /></figcaption>
+                  <figcaption><span><b>{r.name}</b>{[r.role, r.org].filter(Boolean).join(", ")}</span>{r.photo ? <img src={r.photo} alt="" loading="lazy" /> : <i className="say-initials" aria-hidden>{r.name.split(" ").map((w) => w[0]).join("")}</i>}</figcaption>
                 </figure>
               );
             })}
           </div>
         </div>
-        <p className="reel-all"><Link href="/about/#recommendations">Read all {recommendations.length} recommendations</Link></p>
+        <p className="reel-all"><Link href="/about/#recommendations">See all {recommendations.length} on one page</Link></p>
       </div>
     </section>
   );
