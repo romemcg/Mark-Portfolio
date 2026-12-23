@@ -1130,6 +1130,7 @@ export const recommendations: Rec[] = [
   },
   {
     "name": "Kuhan Jaganathan",
+    "photo": "/img/people/kuhan-jaganathan.webp",
     "role": "Product Manager",
     "org": "Disrupt-X",
     "quote": "Mark has been an invaluable member that has constantly prioritises self improvement. His efforts in product development has been of great value as he has the ability to concisely deliver large scale ideas. Never walking away from a task, he has supported numerous developments. With excellent documentation skills, he has elevated collaboration across the teams and clients. Great experience working with him."
