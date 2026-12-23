@@ -33,9 +33,6 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
         {loose.map(([src, x, y, w, t, depth], i) => <img key={src} src={`/img/${src}.webp`} alt="" loading="lazy" className={`loose loose-${depth} loose-${i}`} style={{ left: `${x}%`, top: `${y}%`, width: `${w}vw`, ["--t" as string]: `${t}vh` }} />)}
         <div className="wrap reel-head">{head}<p className="reel-count"><b>{String(on + 1).padStart(2, "0")}</b> / {String(N).padStart(2, "0")}</p></div>
         <div className="wrap reel-body">
-          <div className="reel-faces" aria-hidden>
-            {featured.map((r, i) => <div key={r.name} data-i={i} className="face" style={{ ["--d" as string]: i, zIndex: i }}><img src={r.photo} alt="" loading="lazy" /></div>)}
-          </div>
           <div className="reel-words">
             {featured.map((r, i) => {
               const mark = logo(r.org);
@@ -43,7 +40,7 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
                 <figure key={r.name} data-i={i} className="say" style={{ ["--d" as string]: i }}>
                   <div className="say-org">{mark ? <><img src={`/logos/${mark}-dark.png`} alt={r.org} className="logo-on-light" /><img src={`/logos/${mark}-light.png`} alt={r.org} className="logo-on-dark" /></> : <span>{r.org}</span>}</div>
                   <blockquote data-size={r.quote.length > 400 ? "s" : r.quote.length > 230 ? "m" : "l"}>“{r.quote}”</blockquote>
-                  <figcaption><img src={r.photo} alt="" loading="lazy" /><span><b>{r.name}</b>{[r.role, r.org].filter(Boolean).join(", ")}</span></figcaption>
+                  <figcaption><span><b>{r.name}</b>{[r.role, r.org].filter(Boolean).join(", ")}</span><img src={r.photo} alt="" loading="lazy" /></figcaption>
                 </figure>
               );
             })}
