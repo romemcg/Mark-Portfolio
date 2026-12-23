@@ -45,7 +45,7 @@ export function CaseDeck({ cases }: { cases: CaseSlide[] }) {
                 {c.decision && <p className="csd-call"><b>A call I made</b>{c.decision}</p>}
                 <Link href={c.href} className="csd-go" onFocus={() => at >= 0 && at !== i && go(i)}>Read the case <span aria-hidden>→</span></Link>
               </div>
-              <figure><img src={c.img} alt={c.alt} loading={i < 2 ? "eager" : "lazy"} decoding="async" /><figcaption>{c.note}</figcaption></figure>
+              <figure><img src={c.img} alt={c.alt} loading={i < 2 ? "eager" : "lazy"} decoding="async" /></figure>
               <ol className="csd-flow" aria-label="Path">{c.flow.map((f, j) => <li key={f} style={{ ["--j" as string]: j }}>{f}</li>)}</ol>
             </li>
           ))}

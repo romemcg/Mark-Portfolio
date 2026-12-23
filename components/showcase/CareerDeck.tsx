@@ -78,7 +78,7 @@ export function CareerDeck() {
                     <ul className="cd-did">{r.bullets.map((b, j) => <li key={b} style={{ ["--n" as string]: j }}>{b}</li>)}</ul>
                   </div>
                   <aside>
-                    <figure className="cd-art"><img src={v.src} alt={v.alt} loading="lazy" decoding="async" /><figcaption>{v.note}</figcaption></figure>
+                    <figure className="cd-art"><img src={v.src} alt={v.alt} loading="lazy" decoding="async" /></figure>
                     <ul className="cd-stats">{x.stats.map(([big, small], j) => <li key={small} style={{ ["--n" as string]: j }}><b>{big}</b><span>{small}</span></li>)}</ul>
                   </aside>
                 </div>

@@ -47,7 +47,7 @@ export function ProjectStack({ type = "All" }: { type?: string }) {
                 <ul>{p.tech.slice(0, 4).map((t) => <li key={t}>{t}</li>)}</ul>
                 <p className="stk-end"><span><b>{p.status ?? projectLevel[p.slug]}</b>{p.period}</span><span className="stk-go">View project <i aria-hidden>→</i></span></p>
               </div>
-              <figure className="smoke"><img src={v.src} alt={v.alt} loading={i ? "lazy" : "eager"} decoding="async" className={v.portrait ? "tall" : ""} /><figcaption>{v.note}</figcaption></figure>
+              <figure className={v.photo ? "smoke photo" : "smoke"}><img src={v.src} alt={v.alt} loading={i ? "lazy" : "eager"} decoding="async" className={v.portrait ? "tall" : ""} /></figure>
             </Link>
           </li>
         );

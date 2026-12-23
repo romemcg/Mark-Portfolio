@@ -542,10 +542,10 @@ export const projects: Project[] = [
     approach: ["Owned the lifecycle from concept to market deployment.", "Improved onboarding and product market fit using operational and product data.", "Ran structured QA and cross functional testing."],
     results: ["About 15% platform adoption growth and acceptance above 95% across documented UAT scenarios (reported figure)."],
     gallery: [
-      { src: "/img/projects/masdar.webp", alt: "Masdar City smart city solutions", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
-      { src: "/img/projects/equestrian.webp", alt: "Abu Dhabi Equestrian Club", caption: "Abu Dhabi Equestrian Club: environmental monitoring." },
-      { src: "/img/projects/golf.webp", alt: "Emirates Golf Club", caption: "Emirates Golf Club: environmental monitoring and asset tracking." },
-      { src: "/img/projects/ghurair.webp", alt: "Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
+      { src: "/img/photo/map.webp", alt: "Masdar City smart city solutions", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
+      { src: "/img/photo/skyline.webp", alt: "Abu Dhabi Equestrian Club", caption: "Abu Dhabi Equestrian Club: environmental monitoring." },
+      { src: "/img/photo/highway.webp", alt: "Emirates Golf Club", caption: "Emirates Golf Club: environmental monitoring and asset tracking." },
+      { src: "/img/photo/city-night.webp", alt: "Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
     ],
     viz: "fleet",
   },
@@ -639,7 +639,6 @@ export const projects: Project[] = [
     problem: "Conditions in and around equestrian facilities affect the comfort and welfare of animals and people, and teams that check them by hand react late.",
     users: "Facility and operations teams responsible for stables, arenas and public areas.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/equestrian.webp", alt: "Abu Dhabi Equestrian Club", caption: "Abu Dhabi Equestrian Club: Environmental Monitoring." }],
   },
   {
     slug: "emirates-golf-club",
@@ -652,7 +651,6 @@ export const projects: Project[] = [
     problem: "A large site with many assets and changing conditions is hard to supervise without live data, and equipment is easy to lose track of.",
     users: "Grounds, facilities and operations teams.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/golf.webp", alt: "Emirates Golf Club", caption: "Emirates Golf Club: Environmental Monitoring and Asset Tracking." }],
   },
   {
     slug: "masdar-city",
@@ -665,7 +663,6 @@ export const projects: Project[] = [
     problem: "A district built around sustainability needs measured data on conditions and on how spaces are used, so that decisions about energy, comfort and space rest on evidence.",
     users: "City district operators, facility managers and sustainability teams.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/masdar.webp", alt: "Masdar City", caption: "Masdar City: Smart City Solutions, Environmental Monitoring and Occupancy Tracking." }],
   },
   {
     slug: "al-ghurair-centre",
@@ -678,7 +675,6 @@ export const projects: Project[] = [
     problem: "Large public buildings need to keep conditions comfortable and equipment accounted for, and managing both manually does not scale.",
     users: "Building and facilities management teams.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/ghurair.webp", alt: "Al Ghurair Centre", caption: "Al Ghurair Centre: Environmental Monitoring and Asset Tracking." }],
   },
   {
     slug: "al-wasl-residence",
@@ -691,7 +687,6 @@ export const projects: Project[] = [
     problem: "Residential communities benefit from a shared view of conditions and building systems, so management can respond before residents notice a problem.",
     users: "Community management teams and residents.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/alwasl.webp", alt: "Al Wasl Residence", caption: "Al Wasl Residence: Smart City Solutions and Environmental Monitoring." }],
   },
   {
     slug: "arte-creative-hub",

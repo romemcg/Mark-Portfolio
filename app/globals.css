@@ -880,7 +880,6 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 /* ---------- passage: factory floor to smart cities ---------- */
 .passage { position: relative; height: 180vh; background: #050b18; color: #eef4ff; }
 .passage-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.passage-pin canvas { display: block; width: 100%; height: 100%; }
 .passage-note { position: absolute; right: 14px; bottom: 10px; font-size: .65rem; color: rgb(255 255 255 / .55); }
 .passage-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .passage-list img { display: none; }
@@ -1001,7 +1000,6 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 
 /* the explainer players are always light panels, so they keep light theme ink in both themes */
 .stg { --ink: 13 22 40; --soft: 74 86 108; --line: 13 22 40; --accent: 24 92 214; color: rgb(var(--ink)); }
-.passage-film { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 .passage-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse farthest-corner at center, transparent 45%, rgb(3 8 20 / .6)); }
 
 /* view chooser: three doors, each with its own question */
@@ -1240,3 +1238,51 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .cd-grid, .cd-intro { grid-template-columns: minmax(0, 1fr); } .cd-did { columns: 1; } .cd-line, .cd-anchor { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .drop i { animation: none !important; opacity: 1 !important; } }
+/* factory to city: stacked layers */
+.ps-shot, .ps-media, .ps-shade, .ps-front { position: absolute; inset: 0; }
+.ps-shot { visibility: hidden; overflow: hidden; background: #050b18; will-change: clip-path, opacity; }
+.ps-media { transform: scale(var(--z, 1)); will-change: transform; }
+.ps-media video, .ps-media img { width: 100%; height: 100%; object-fit: cover; }
+.ps-shade { background: linear-gradient(to right, rgb(4 10 26 / .8), transparent 70%); }
+.ps-c0 .ps-shade { background: linear-gradient(to top, rgb(4 10 26 / .82), transparent 75%); }
+.ps-c2 .ps-shade, .ps-c4 .ps-shade { background: rgb(4 10 26 / .5); }
+.ps-words { position: absolute; left: 7vw; top: 42%; font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; font-size: min(8.2vw, 13.5vh); line-height: .96; color: #f4f7ff; opacity: var(--ink, 1); text-shadow: 0 4px 30px rgb(3 8 20 / .5); }
+.ps-words span { display: block; overflow: hidden; padding-bottom: .08em; }
+.ps-words i { display: block; font-style: normal; transform: translateY(105%); transition: transform .55s var(--ease); transition-delay: calc(var(--n) * 90ms); }
+.ps-words span + span i { color: #8fb2ff; }
+.ps-shot.in .ps-words i { transform: none; }
+.ps-c0 .ps-words { top: 54%; }
+.ps-c2 .ps-words, .ps-c4 .ps-words { left: 0; right: 0; text-align: center; font-size: min(10vw, 17vh); top: 18%; }
+.ps-c4 .ps-words { top: 46%; } .ps-c4 .ps-words span { display: inline-block; margin: 0 .14em; }
+.ps-meta { position: absolute; left: 7vw; bottom: 14%; max-width: 86vw; color: #d9e4ff; font-weight: 500; font-size: clamp(14px, 1.3vw, 20px); opacity: var(--ink, 1); }
+.ps-c2 .ps-meta, .ps-c4 .ps-meta { left: 50%; translate: -50% 0; width: max-content; text-align: center; background: rgb(4 10 26 / .72); border-radius: 99px; padding: 8px 20px; }
+@media (orientation: portrait) { .ps-words { font-size: 15vw; } .ps-c2 .ps-words, .ps-c4 .ps-words { font-size: 15vw; } .ps-c4 .ps-words span { display: block; } .ps-meta { font-size: 1rem; } .ps-c2 .ps-meta, .ps-c4 .ps-meta { width: 86vw; border-radius: 16px; } }
+/* photographs fill their frame */
+.stk-card figure.photo { padding: 0; overflow: hidden; }
+.stk-card figure.photo img { object-fit: cover; filter: none; }
+/* card text always fits its card */
+.stk-text h3 { font-size: clamp(1.5rem, min(3.6vw, 6.4vh), 3.4rem); overflow-wrap: break-word; }
+.stk-blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; flex: none; }
+.stk-text ul, .stk-end, .stk-top { flex: none; }
+@media (max-height: 760px) { .stk-text ul { display: none; } .stk-blurb { -webkit-line-clamp: 3; font-size: .92rem; } }
+/* homepage gallery: size the pictures from the height left, so the buttons under them are never cut */
+@media (min-width: 900px) and (min-height: 561px) {
+  .gallery-pin { justify-content: flex-start; padding-top: 74px; gap: clamp(8px, 2vh, 28px); }
+  .gallery-track { --card: max(300px, min(46vw, calc((100svh - 400px) * 1.6), 900px)); margin-block: auto; }
+  .gallery .work-name { margin-top: .7rem; font-size: clamp(1.15rem, 3.4vh, 2.3rem); }
+  .gallery-foot { padding-bottom: 14px; }
+}
+@media (min-width: 900px) and (min-height: 561px) and (max-height: 760px) { .gallery .work-line { display: none; } .gallery-track { --card: max(300px, min(46vw, calc((100svh - 340px) * 1.6))); } .gallery-head .eyebrow { display: none; } }
+/* moving strip of other projects */
+.mq { margin: 3.5rem 0 2rem; }
+.mq-head { text-align: center; font: 500 .68rem "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--accent)); margin-bottom: 1rem; }
+.mq-view { overflow: hidden; width: 100vw; margin-inline: calc(50% - 50vw); }
+.mq-run { display: flex; width: max-content; animation: mq linear infinite; }
+.mq-run:hover, .mq-run:focus-within { animation-play-state: paused; }
+.mq-run li { flex: none; padding-right: 1rem; width: clamp(220px, 26vw, 360px); }
+.mq-run a { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: #0a1330; }
+.mq-run img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s; }
+.mq-run a:hover img { transform: scale(1.06); }
+.mq-run span { position: absolute; inset: auto 0 0 0; padding: 2.4rem 1rem .85rem; color: #fff; font-weight: 600; line-height: 1.25; background: linear-gradient(transparent, rgb(5 10 28 / .92)); }
+@keyframes mq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .mq-run { animation: none; } .mq-view { overflow-x: auto; } }

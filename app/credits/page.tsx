@@ -26,7 +26,7 @@ export default function Credits() {
         <h2 className="display mt-10 text-2xl">Film and sound</h2>
         <p className="mt-3 text-soft">The factory to smart city sequence uses still frames from the Connected Intelligence film, which was supplied for this site and is edited from stock footage. The footage is illustrative and does not show any employer site. Site sound effects are original and generated in the browser.</p>
         <h2 className="display mt-10 text-2xl">Images</h2>
-        <p className="mt-3 max-w-2xl text-soft">Project visuals on this site are original illustrations and renders made for it, labelled illustrative where they depict a concept. Screenshots of my own products are my own work. Personal photographs are my own. Third party photographs of client sites were removed because their reuse could not be verified. No client confidential material is shown.</p>
+        <p className="mt-3 max-w-2xl text-soft">Photographs used for company work and concepts are still frames from the same stock edited film, not pictures of employer sites or systems. Other project visuals are original illustrations made for this site. Screenshots of my own products are my own work. Personal photographs are my own. Third party photographs of client sites were removed because their reuse could not be verified. No client confidential material is shown.</p>
       </section>
     </>
   );

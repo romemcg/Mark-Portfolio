@@ -14,7 +14,7 @@ import { FlowDiagram } from "@/components/FlowDiagram";
 import { PrdSections } from "@/components/PrdSections";
 import { prds } from "@/content/prd";
 import { SectionRail } from "@/components/SectionRail";
-import { NextUp } from "@/components/NextUp";
+import { ProjectMarquee } from "@/components/ProjectMarquee";
 import Viz from "@/components/stories/Viz";
 import { LikaroPlayground, LikaroStats } from "@/components/LikaroPlayground";
 import { LikaroHead, LikaroChain } from "@/components/stories/LikaroStory";
@@ -36,8 +36,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const kids = projects.filter((x) => x.parent === p.slug);
   const parent = p.parent ? projects.find((x) => x.slug === p.parent) : undefined;
   const list = (a?: string[]) => a && <ul>{a.map((x) => <li key={x}>{x}</li>)}</ul>;
-  const sibs = projects.filter((x) => !x.parent);
-  const next = sibs[(sibs.findIndex((x) => x.slug === (p.parent ?? p.slug)) + 1) % sibs.length];
   const likaro = p.slug === "likaro";
   const art = existsSync(`public/img/projects/${p.slug}.webp`) ? [{ src: `/img/projects/${p.slug}.webp`, alt: `${p.name} artwork` }] : [];
   const shots = p.gallery?.length ? p.gallery : art;
@@ -70,7 +68,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
       {!likaro && !shots.length && !p.shot && projectVisual[p.slug] && <Frame visual={projectVisual[p.slug]} eager className="mt-8" />}
       {p.slug === "aldar-connected-communities" && (
-        <ol className="work">{aldarProjects.map((w) => <li key={w.name}><Frame visual={{ src: `/img/projects/${w.img}.webp`, alt: w.name, note: "Illustrative, not a system capture" }} /><div><h2>{w.name}</h2><p>{w.body}</p></div></li>)}</ol>
+        <ol className="work">{aldarProjects.map((w) => <li key={w.name}><Frame visual={{ src: `/img/photo/${({ saadiyat: "city-night" } as Record<string, string>)[w.img] ?? "skyline"}.webp`, alt: "", note: "" }} /><div><h2>{w.name}</h2><p>{w.body}</p></div></li>)}</ol>
       )}
       {!likaro && shots.length > 0 && <ProjectStage shots={shots} kind={shots.length > 3 ? "wall" : /intelligence|twin/.test(p.slug) ? "lens" : "laptop"} />}
       {p.viz && <div className="max-w-4xl"><Viz kinds={p.viz} /></div>}
@@ -116,7 +114,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         )}
         {p.links && <Block title="Links"><ul>{p.links.map((l) => <li key={l.href}><a className="underline decoration-accent" href={l.href}>{l.label}</a></li>)}</ul></Block>}
       </div>
-      <NextUp label="Next project" title={next.name} text={next.blurb} href={`/projects/${next.slug}/`} />
+      <ProjectMarquee skip={p.slug} />
     </article></>
   );
 }

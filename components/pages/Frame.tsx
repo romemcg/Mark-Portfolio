@@ -8,7 +8,6 @@ export function Frame({ visual, eager, className = "" }: { visual: Visual; eager
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={visual.src} alt={visual.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
       </div>
-      <figcaption>{visual.note}</figcaption>
     </figure>
   );
 }
