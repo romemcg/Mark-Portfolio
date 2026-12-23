@@ -12,11 +12,11 @@ import { proof } from "@/content/recruiting";
 function HeroText({ i }: { i: number }) {
   return (
     <>
-      <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }} className="display mt-6 text-[clamp(2.9rem,6vw,4.4rem)] !leading-none" data-twin-line="">
+      <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }} className="display mt-6 whitespace-nowrap text-[clamp(2.7rem,5.2vw,4.7rem)] !leading-none" data-twin-line="">
         Hi, I&apos;m Mark.
         <span className="relative mt-1 block h-[1.2em] overflow-hidden lg:h-[1.05em]" aria-live="off">
           <AnimatePresence mode="wait">
-            <motion.span key={i} initial={{ opacity: 0, y: "60%" }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: "-60%" }} transition={{ duration: 0.4 }} className="grad absolute inset-x-0 top-0 block whitespace-nowrap pb-2 text-[clamp(1.7rem,7vw,2.6rem)] sm:text-[.72em] lg:text-[.64em]" data-twin-line="">{identity[i]}</motion.span>
+            <motion.span key={i} initial={{ opacity: 0, y: "60%" }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: "-60%" }} transition={{ duration: 0.4 }} className="grad absolute inset-x-0 top-0 block whitespace-nowrap pb-2 text-[clamp(1.7rem,7vw,2.6rem)] sm:text-[.72em] lg:text-[.62em]" data-twin-line="">{identity[i]}</motion.span>
           </AnimatePresence>
         </span>
       </motion.h1>

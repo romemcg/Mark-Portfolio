@@ -1,4 +1,5 @@
 "use client";
+import { cue } from "@/lib/audio";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projectLevel } from "@/content/recruiting";
@@ -45,7 +46,7 @@ export function ProjectGallery({ head, children }: { head: React.ReactNode; chil
         c.style.setProperty("--d", Math.max(-1.6, Math.min(1.6, d)).toFixed(3));
         if (Math.abs(d) < dist) { dist = Math.abs(d); best = i; }
       });
-      setOn(best);
+      setOn((was) => { if (was !== best) cue("project", best); return best; });
       if (x !== goal) frame();
     };
     const frame = () => { if (!raf) raf = requestAnimationFrame(paint); };

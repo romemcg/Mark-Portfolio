@@ -1,4 +1,5 @@
 "use client";
+import { cue } from "@/lib/audio";
 import { useEffect, useRef } from "react";
 
 // My photo, with a robot version of me underneath. Hexagon armour plates assemble where the cursor or finger
@@ -99,7 +100,7 @@ export function RobotMask() {
     const move = (e: PointerEvent) => {
       const p = local(e);
       clearTimeout(hold);
-      if (p.over && !pointer.on) { pointer.ex = p.x; pointer.ey = p.y; }
+      if (p.over && !pointer.on) { pointer.ex = p.x; pointer.ey = p.y; cue("plate"); }
       pointer.x = p.x; pointer.y = p.y; pointer.on = p.over;
       wake();
     };
@@ -107,7 +108,7 @@ export function RobotMask() {
     const click = (e: MouseEvent) => {
       const p = local(e);
       if (!p.over || (e.target as Element).closest("a, button, input")) return;
-      full = !full; wave = { x: p.x, y: p.y, t: performance.now() }; wake();
+      cue("transform"); full = !full; wave = { x: p.x, y: p.y, t: performance.now() }; wake();
     };
 
     Promise.all([load("/img/mark-cutout.webp"), load("/img/mark-robot.webp")]).then(([a, b]) => {

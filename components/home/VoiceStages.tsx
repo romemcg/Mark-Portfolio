@@ -17,6 +17,17 @@ const loose: [string, number, number, number, number, "near" | "mid" | "far"][] 
   ["mark-travel", 86, 20, 10, -16, "mid"], ["mark-about", 88, 60, 9, -28, "near"], ["mark-card", 80, 83, 5, -8, "far"],
 ];
 const N = featured.length;
+// one phrase from each, word for word, set in blue
+const stress: Record<string, string> = {
+  "Tony Pagliocco": "technical depth with human empathy", "George Ding": "very proactive attitude", "Salah Berkane": "strong problem-solving ability",
+  "Muhammad Uzair Akhtar": "extensive knowledge of IoT", "Ronnie Francisco": "leadership and strategic thinking", "Numan Al Omary": "real asset to any organization",
+  "Kuhan Jaganathan": "elevated collaboration across the teams and clients", "Nazha Nayim": "quickly learn and adapt to new challenges",
+  "Ruba Ibrahim": "breaking down complex needs into detailed story maps", "Hanaa Othman": "dedicated and collaborative",
+};
+const twoTone = (quote: string, name: string) => {
+  const key = stress[name], at = key ? quote.indexOf(key) : -1;
+  return at < 0 ? quote : <>{quote.slice(0, at)}<em>{key}</em>{quote.slice(at + key.length)}</>;
+};
 const ease = (t: number) => t * t * (3 - 2 * t);
 
 export function VoiceStages({ head }: { head: React.ReactNode }) {
@@ -60,7 +71,7 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
               return (
                 <figure key={r.name} data-i={i} className="say" style={{ ["--d" as string]: i }}>
                   <div className="say-org">{mark ? <><img src={`/logos/${mark}-dark.png`} alt={r.org} className="logo-on-light" /><img src={`/logos/${mark}-light.png`} alt={r.org} className="logo-on-dark" /></> : <span>{r.org}</span>}</div>
-                  <blockquote data-size={r.quote.length > 400 ? "s" : r.quote.length > 230 ? "m" : "l"}>“{r.quote}”</blockquote>
+                  <blockquote data-size={r.quote.length > 400 ? "s" : r.quote.length > 230 ? "m" : "l"}>“{twoTone(r.quote, r.name)}”</blockquote>
                   <figcaption><span><b>{r.name}</b>{[r.role, r.org].filter(Boolean).join(", ")}</span>{r.photo ? <img src={r.photo} alt="" loading="lazy" /> : <i className="say-initials" aria-hidden>{r.name.split(" ").map((w) => w[0]).join("")}</i>}</figcaption>
                 </figure>
               );

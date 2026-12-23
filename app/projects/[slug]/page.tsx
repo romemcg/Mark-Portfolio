@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { existsSync } from "node:fs";
+import { ProjectStage } from "@/components/film/ProjectStage";
 import { notFound } from "next/navigation";
 import { projects, caseStudies } from "@/content/data";
 import { Maturity } from "@/components/Maturity";
@@ -36,6 +38,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const sibs = projects.filter((x) => !x.parent);
   const next = sibs[(sibs.findIndex((x) => x.slug === (p.parent ?? p.slug)) + 1) % sibs.length];
   const likaro = p.slug === "likaro";
+  const art = existsSync(`public/img/projects/${p.slug}.webp`) ? [{ src: `/img/projects/${p.slug}.webp`, alt: `${p.name} artwork` }] : [];
+  const shots = p.gallery?.length ? p.gallery : art;
   return (
     <>{likaro && <><LikaroHead /><LikaroChain /></>}
     <article className={`wrap max-w-5xl pb-10 ${likaro ? "" : "pt-16 md:pt-24"}`}><div className="max-w-3xl">
@@ -44,7 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {p.statusNote && <p className="mt-4 rounded-xl border border-line/20 bg-tint px-4 py-3 text-sm"><strong>Status:</strong> {p.statusNote}</p>}
       <div className="mt-6 flex items-center gap-3"><Maturity level={projectLevel[p.slug]} /><span className="text-sm text-soft">{p.period} · {p.type}</span></div>
       <h1 className="display mt-3 text-[clamp(2.4rem,7vw,4.2rem)]">{p.name}</h1>
-      {!p.gallery && <div className="mt-6"><ProjectCover index={projects.indexOf(p)} tech={p.tech} title={p.name} slug={p.slug} /></div>}
+      {!p.gallery && !art && <div className="mt-6"><ProjectCover index={projects.indexOf(p)} tech={p.tech} title={p.name} slug={p.slug} /></div>}
       <p className="mt-4 text-xl text-ink/90">{p.blurb}</p>
       </>}
       {likaro && p.statusNote && <p className="rounded-xl border border-line/20 bg-tint px-4 py-3 text-sm"><strong>Status:</strong> {p.statusNote}</p>}
@@ -64,6 +68,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </figure>
       )}
       </div>
+      {!likaro && shots.length > 0 && <ProjectStage shots={shots} kind={shots.length > 3 ? "wall" : /intelligence|twin/.test(p.slug) ? "lens" : "laptop"} />}
       {p.viz && <div className="max-w-4xl"><Viz kinds={p.viz} /></div>}
       {p.gallery && !likaro && (
         <div className="mt-8 grid gap-4 sm:gap-6 md:grid-cols-2">

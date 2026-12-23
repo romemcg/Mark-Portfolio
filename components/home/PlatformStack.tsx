@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useInView } from "motion/react";
-import * as sfx from "@/lib/sound";
+import { cue } from "@/lib/audio";
+import { useScrollProgress } from "../film/useScrollProgress";
 import StackImages from "./StackImages";
 
 // Bottom to top. Evidence lines restate verified experience from content/data.ts.
@@ -27,30 +28,27 @@ export function PlatformStack() {
     return () => clearInterval(t);
   }, [auto, seen]);
   const [open, setOpen] = useState(0);        // 0 = stacked, 1 = pulled fully apart
-  const [quiet, setQuiet] = useState(false);
   const prev = useRef(0);
-  useEffect(() => { setQuiet(sfx.readMuted()); }, []);
-  const arm = () => { sfx.enable(); };
-  const pick = (i: number) => { arm(); setAuto(false); setOn(i); sfx.tick(i, true); };
+  const pick = (i: number) => { setAuto(false); setOn(i); cue("layer", i); };
   const setOpenTo = (v: number) => {
-    arm(); setAuto(false);
-    const n = layers.length;
-    for (let i = 0; i < n; i++) { const th = (i + 0.5) / n; if ((prev.current < th) !== (v < th)) sfx.tick(i, v > prev.current); }
-    if (v < 0.02 && prev.current >= 0.02) sfx.settle();
+    setAuto(false);
+    layers.forEach((_, i) => { const th = (i + 0.5) / layers.length; if ((prev.current < th) !== (v < th)) cue("layer", i); });
     prev.current = v; setOpen(v);
   };
+  // until someone takes over, the layers lift apart as the section scrolls into the middle of the screen
+  const free = useRef(true); free.current = auto;
+  const onScroll = useCallback((p: number) => { if (free.current) { const v = Math.min(1, Math.max(0, (p - 0.28) * 3)); prev.current = v; setOpen(v); } }, []);
+  useScrollProgress(ref, "pass", onScroll);
   const toggleApart = () => {
-    arm(); setAuto(false);
+    setAuto(false); free.current = false;
     const to = open > 0.5 ? 0 : 1, from = open, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sfx.riffle(layers.length, to > from);
-    if (to === 0) window.setTimeout(sfx.settle, 380);
+    layers.forEach((_, i) => window.setTimeout(() => cue("layer", to ? i : layers.length - 1 - i), i * 90));
     prev.current = to;
     if (reduce) { setOpen(to); return; }
     const t0 = performance.now();
     const step = (t: number) => { const k = Math.min(1, (t - t0) / 700), e = k * k * (3 - 2 * k); setOpen(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
-  const toggleSound = () => { const m = !quiet; setQuiet(m); sfx.setMuted(m); if (!m) { sfx.enable(); sfx.tick(2, true); } };
   const l = layers[on];
   return (
     <div ref={ref} className="mt-10 grid items-center gap-8 lg:grid-cols-[.7fr_1.6fr_1fr]">
@@ -59,16 +57,15 @@ export function PlatformStack() {
           <li key={x.name}><button onClick={() => pick(i)} aria-pressed={on === i} className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition ${on === i ? "border-accent bg-accent/15" : "border-line/10 text-soft hover:border-accent/50 hover:text-ink"}`}><span className="mono text-[.65rem] text-accent">L{i + 1}</span>{x.name}</button></li>
         ); })}
       </ol>
-      <div className="mt-6"><StackImages part="mini" on={on} open={open} onPick={pick} onHover={() => sfx.hover()} /></div>
+      <div className="mt-6"><StackImages part="mini" on={on} open={open} onPick={pick} onHover={() => cue("photo")} /></div>
       </div>
       <div className="order-1 lg:order-2">
-      <StackImages part="main" on={on} open={open} onPick={pick} onHover={() => sfx.hover()} />
+      <StackImages part="main" on={on} open={open} onPick={pick} onHover={() => cue("photo")} />
       <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-3">
         <button type="button" onClick={toggleApart} className="btn text-sm">{open > 0.5 ? "Put it back together" : "Pull it apart"}</button>
         <label className="flex items-center gap-2 text-xs text-soft">Explode
           <input type="range" min={0} max={100} value={Math.round(open * 100)} onChange={(e) => setOpenTo(+e.target.value / 100)} aria-label="Pull the layers apart" />
         </label>
-        <button type="button" onClick={toggleSound} aria-pressed={!quiet} className="chip text-xs">{quiet ? "Sound off" : "Sound on"}</button>
       </div>
       <p className="mt-2 text-center text-xs text-soft">Pick a layer to see it up close.</p>
       </div>

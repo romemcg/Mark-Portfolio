@@ -7,8 +7,8 @@ export function Signature() {
   const ref = useRef<HTMLDivElement>(null);
   useScrollProgress(ref, "pass");
   return (
-    <div ref={ref} className="signature" aria-hidden>
-      <span>Mark Gomez<b>.</b></span><i />
+    <div ref={ref} className="signature" aria-hidden data-cue="close">
+      <span>{[..."Mark Gomez"].map((ch, i) => <em key={i} style={{ ["--c" as string]: i }}>{ch === " " ? "\u00a0" : ch}</em>)}<b>.</b></span><i />
     </div>
   );
 }

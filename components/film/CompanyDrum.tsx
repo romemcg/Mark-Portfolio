@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 
 // The four employers set letter by letter around a drum. It turns on its own and faster while the page scrolls.
 const places = [
-  { name: "SAMSUNG", serif: false, url: "https://www.samsungsem.com", line: "Samsung Electro-Mechanics, 2020 to 2023" },
-  { name: "Disrupt-X", serif: true, url: "https://www.disrupt-x.io", line: "Disrupt-X, Product Manager, 2023 to 2024" },
-  { name: "ALDAR", serif: false, url: "https://www.aldar.com", line: "Aldar Properties, Smart City Lead, 2024 to 2025" },
-  { name: "Terminus", serif: true, url: "https://www.terminusgroup.com", line: "Terminus Group, AIoT platforms, 2025 to 2026" },
+  { name: "SAMSUNG", logo: "samsung-light", serif: false, url: "https://www.samsungsem.com", line: "Samsung Electro-Mechanics, 2020 to 2023" },
+  { name: "Disrupt-X", logo: "disruptx-light", serif: true, url: "https://www.disrupt-x.io", line: "Disrupt-X, Product Manager, 2023 to 2024" },
+  { name: "ALDAR", logo: "aldar-light", serif: false, url: "https://www.aldar.com", line: "Aldar Properties, Smart City Lead, 2024 to 2025" },
+  { name: "Terminus", logo: "terminus-light", serif: true, url: "https://www.terminusgroup.com", line: "Terminus Group, AIoT platforms, 2025 to 2026" },
 ];
 // two drums turning against each other, two employers on each, so no name is ever shown twice
 const rows = [[0, 2], [1, 3]].map((ids) => ids.flatMap((c) => [...[...places[c].name].map((ch) => ({ ch, serif: places[c].serif, star: false })), { ch: "✦", serif: false, star: true }]));
@@ -62,7 +62,7 @@ export function CompanyDrum() {
           </div>
         </div>
       ))}
-      <ul className="drum-caption">{places.map((p) => <li key={p.name}><a href={p.url} target="_blank" rel="noopener noreferrer">{p.line} ↗</a></li>)}</ul>
+      <ul className="drum-caption">{places.map((p) => <li key={p.name}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={`/logos/${p.logo}.png`} alt="" className="mono-logo" />{p.line} ↗</a></li>)}</ul>
       <button type="button" aria-pressed={paused} onClick={() => setPaused((v) => !v)} className="drum-pause">{paused ? "Play" : "Pause"} motion</button>
     </section>
   );
