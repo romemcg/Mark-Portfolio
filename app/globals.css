@@ -604,9 +604,9 @@ header { view-transition-name: site-header; }
 @media (prefers-reduced-motion: reduce), (max-height: 560px) { .reel .reel-words { height: auto; } }
 .reel { position: relative; height: calc(var(--n) * 90vh); background: rgb(var(--tint)); }
 .reel-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; padding-top: 60px; isolation: isolate; }
-.loose { position: absolute; z-index: -1; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; translate: 0 calc((var(--p, 0) - .5) * var(--t)); box-shadow: 0 28px 40px -24px rgb(3 10 34 / .65); }
+.loose { position: absolute; z-index: -1; height: auto; border-radius: 4px; translate: 0 calc((var(--p, 0) - .5) * var(--t)); box-shadow: 0 28px 40px -24px rgb(3 10 34 / .65); }
 .loose-mid { opacity: .85; } .loose-far { opacity: .4; filter: blur(2px); }
-.loose-0 { rotate: 5deg; aspect-ratio: 1; } .loose-1 { rotate: -6deg; } .loose-2 { rotate: 4deg; aspect-ratio: 4 / 3; } .loose-3 { rotate: -3deg; aspect-ratio: 4 / 3; } .loose-4 { rotate: 6deg; } .loose-5 { rotate: -5deg; }
+.loose-0 { rotate: 3deg; } .loose-1 { rotate: -4deg; } .loose-2 { rotate: 3deg; } .loose-3 { rotate: -3deg; } .loose-4 { rotate: 4deg; } .loose-5 { rotate: -4deg; }
 @media (min-width: 900px) { .reel-head, .reel-body { max-width: min(1040px, 70vw); } }
 .reel-head { display: flex; justify-content: space-between; align-items: end; } .reel-head .sec-title { font-size: clamp(1.4rem, 2.2vw, 2rem); }
 .reel-count { font-family: Fraunces, serif; color: rgb(var(--soft)); white-space: nowrap; } .reel-count b { font-size: 3rem; font-weight: 300; color: rgb(var(--accent)); }

@@ -13,8 +13,8 @@ const logo = (org: string) => (/aldar/i.test(org) ? "aldar" : /terminus/i.test(o
 // my own photographs, placed as in the reference: varied sizes and depths down both sides of the quote
 // [file, left %, top %, width vw, travel vh, depth]
 const loose: [string, number, number, number, number, "near" | "mid" | "far"][] = [
-  ["mark-lounge", -2, 56, 14, -34, "near"], ["mark-venue", 4, 22, 7, -14, "mid"], ["mark-night", 13, 82, 6, -10, "far"],
-  ["mark-travel", 86, 18, 10, -22, "mid"], ["mark-about", 88, 62, 9, -46, "near"], ["mark-card", 79, 86, 5, -8, "far"],
+  ["mark-lounge", 1.5, 50, 12.5, -18, "near"], ["mark-venue", 4, 24, 7, -12, "mid"], ["mark-night", 14, 76, 6, -8, "far"],
+  ["mark-travel", 86, 20, 10, -16, "mid"], ["mark-about", 88, 60, 9, -28, "near"], ["mark-card", 80, 83, 5, -8, "far"],
 ];
 const N = featured.length;
 const ease = (t: number) => t * t * (3 - 2 * t);
