@@ -37,7 +37,7 @@ export function CompanyDrum() {
       el.style.transform = `translateZ(${-radius}px) rotateX(-7deg) rotateZ(-4deg) rotateY(${t}deg)`;
       (Array.from(el.children) as HTMLElement[]).forEach((s, i) => {
         const face = Math.cos(((angles[i] + t) * Math.PI) / 180);
-        s.style.opacity = String(face > 0 ? 0.35 + face * 0.65 : 0.08);
+        s.style.opacity = String(face > 0 ? 0.3 + face * 0.7 : 0);
       });
     });
     const redo = () => { layout(); paint(); };
