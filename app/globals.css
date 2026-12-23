@@ -758,14 +758,15 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 .film-window video, .film-window img { width: 100%; height: 100%; object-fit: cover; scale: calc(1.28 - var(--open) * .28); }
 .film-window img { object-position: 50% 62%; }
 .film-word { position: absolute; z-index: 1; margin: 0;  font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; font-size: clamp(3rem, 12vw, 12rem); line-height: .9; letter-spacing: -.05em; pointer-events: none; text-shadow: 0 4px 40px rgb(0 0 0 / .55); }
-.film-word-a { top: calc(36% - var(--p, 0) * 34%); left: 4vw; translate: calc(var(--p, 0) * -6vw) 0; opacity: calc(1.6 - var(--p, 0) * 2); }
-.film-word-b { bottom: calc(34% - var(--p, 0) * 32%); right: 4vw; color: #8ab8ff; translate: calc(var(--p, 0) * 6vw) 0; opacity: calc(1.6 - var(--p, 0) * 2); }
+.film-word-a { top: 36%; left: 4vw; translate: calc(var(--p, 0) * -6vw) calc(var(--p, 0) * -34vh); opacity: calc(1.6 - var(--p, 0) * 2); }
+.film-word-b { bottom: 34%; right: 4vw; color: #8ab8ff; translate: calc(var(--p, 0) * 6vw) calc(var(--p, 0) * 32vh); opacity: calc(1.6 - var(--p, 0) * 2); }
 .film-sound, .film-note { position: absolute; bottom: 20px; left: 50%; translate: -50% 0; z-index: 2; }
 .film-note { font-size: .8rem; color: #a9bbdc; }
 
 /* ---------- career chapters ---------- */
 .story { margin: 2.5rem 0 3rem; display: grid; gap: 22vh; }
-.story > li { --over: 0; position: sticky; top: calc(92px + var(--i) * 16px); min-height: min(62vh, 520px); overflow: hidden; border-radius: 26px; padding: clamp(1.4rem, 4vw, 3.5rem); color: #eef4ff; background: linear-gradient(140deg, #0b1833, #12366f); border: 1px solid rgb(148 184 255 / .25); box-shadow: 0 -24px 50px -34px rgb(3 10 34 / .8); scale: calc(1 - var(--over) * .06); filter: brightness(calc(1 - var(--over) * .45)) blur(calc(var(--over) * 3px)); transform-origin: 50% 0; }
+.story > li { --over: 0; position: sticky; top: calc(92px + var(--i) * 16px); min-height: min(62vh, 520px); overflow: hidden; border-radius: 26px; padding: clamp(1.4rem, 4vw, 3.5rem); color: #eef4ff; background: linear-gradient(140deg, #0b1833, #12366f); border: 1px solid rgb(148 184 255 / .25); box-shadow: 0 -24px 50px -34px rgb(3 10 34 / .8); scale: calc(1 - var(--over) * .06); transform-origin: 50% 0; }
+.story > li::after { content: ""; position: absolute; inset: 0; z-index: 3; background: #040a18; opacity: calc(var(--over) * .5); pointer-events: none; }
 .story > li:nth-child(even) { background: linear-gradient(140deg, #12366f, #1d5fd0); }
 .story-year { position: absolute; right: -.04em; bottom: -.22em;  font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; font-size: clamp(7rem, 24vw, 20rem); line-height: 1; letter-spacing: -.06em; color: rgb(255 255 255 / .08); }
 .story-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: .8rem; color: #b9ccf0; }
@@ -831,7 +832,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 @media (prefers-reduced-motion: reduce), (max-height: 560px) { .film-line { opacity: 1; } }
 .film-line { animation: lineIn .6s both; }
 @keyframes lineIn { from { translate: 0 18px; filter: blur(6px); } to { translate: 0 0; filter: blur(0); } }
-@media (max-width: 767px) { .film-word-a { top: calc(36% - var(--p, 0) * 18%); } .film-word-b { bottom: calc(34% - var(--p, 0) * 14%); } }
+@media (max-width: 767px) { .film-word-a { translate: 0 calc(var(--p, 0) * -18vh); } .film-word-b { translate: 0 calc(var(--p, 0) * 14vh); } }
 .curve-drum li img { transition: scale .35s ease, filter .35s ease; } .curve-drum li img:hover { scale: 1.08; filter: brightness(1.08) saturate(1.1); }
 /* wide screens: header and opening run close to the edges instead of sitting in a narrow centre column */
 @media (min-width: 1280px) {
@@ -841,3 +842,4 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 @media (min-width: 1500px) { .ed-copy h1 { font-size: 5.6rem !important; } .ed-copy p { font-size: 1.2rem; max-width: 33rem; } }
 /* the opening starts below the header, so lift the copy by that much to keep the buttons on screen */
 @media (min-width: 900px) and (min-height: 561px) { .ed-copy { padding-bottom: calc(2.5rem + 64px); } }
+.story > li, .pstage-main, .pstage-side, .film-window video { will-change: transform; }

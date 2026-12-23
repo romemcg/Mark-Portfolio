@@ -17,7 +17,7 @@ export function CityFlight() {
       return { x: side * (1.1 + Math.floor(rnd(i) * 5) * 1.15), z: (i / 150) * 60, h: 0.6 + rnd(i + 3) ** 2 * 4, w: 0.35 + rnd(i + 7) * 0.3, lit: rnd(i + 11) > 0.72 };
     });
     let raf = 0, W = 0, H = 0, seen = false;
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); W = c.width = Math.round(c.clientWidth * d); H = c.height = Math.round(c.clientHeight * d); draw(0); };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 1.25); W = c.width = Math.round(c.clientWidth * d); H = c.height = Math.round(c.clientHeight * d); draw(0); };
     const draw = (now: number) => {
       raf = 0;
       const p = Number(el.style.getPropertyValue("--p") || 0), cam = p * 34 + (calm ? 0 : now * 0.0006);
