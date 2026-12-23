@@ -412,17 +412,26 @@ header { view-transition-name: site-header; }
 .stage-me { transform: translateX(-50%); }
 .stage-floor::after { transform: translate(-50%, 50%); }
 
-/* Wordmark: the hand-drawn signature, typed letter by letter. Its box never changes size. */
-.wordmark { position: relative; display: inline-block; flex-shrink: 0; height: 42px; aspect-ratio: 1072 / 255; }
-.wordmark-large { height: 52px; }
-.wordmark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.wordmark .sg[data-on="false"], .wordmark .sg-line[data-on="false"] { opacity: 0; }
-.wordmark .sg-line { transition: opacity .35s; }
-.sg-dot { fill: rgb(var(--accent)); }
-.wordmark-caret { position: absolute; top: 6%; bottom: 12%; width: 2px; border-radius: 2px; background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent) / .7); }
-.wordmark-caret[data-idle="true"] { animation: wmBlink 1.1s steps(1) infinite; }
-@keyframes wmBlink { 50% { opacity: 0; } }
-@media (max-width: 479px) { .wordmark { height: 37px; } }
+/* Wordmark: written on a loop, like handwriting */
+.wordmark-wrap { position: relative; display: inline-block; padding-right: .08em; }
+.wordmark-text { display: inline-block; clip-path: inset(-20% 100% -20% 0); animation: wmWrite 8s cubic-bezier(.45,.05,.3,1) infinite; }
+.wordmark-pen { position: absolute; top: 8%; bottom: 4%; left: 0; width: 2px; border-radius: 2px; background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent) / .7); opacity: 0; animation: wmPen 8s cubic-bezier(.45,.05,.3,1) infinite; }
+@keyframes wmWrite {
+  0% { clip-path: inset(-20% 100% -20% 0); opacity: 1; }
+  32% { clip-path: inset(-20% 0 -20% 0); opacity: 1; }
+  88% { clip-path: inset(-20% 0 -20% 0); opacity: 1; }
+  95% { clip-path: inset(-20% 0 -20% 0); opacity: 0; }
+  96%, 100% { clip-path: inset(-20% 100% -20% 0); opacity: 0; }
+}
+@keyframes wmPen {
+  0% { left: 0; opacity: 1; }
+  32% { left: 100%; opacity: 1; }
+  34%, 100% { left: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-text { animation: none; clip-path: none; opacity: 1; }
+  .wordmark-pen { display: none; }
+}
 .intro-sound { position: absolute; left: 50%; bottom: max(84px, calc(env(safe-area-inset-bottom) + 60px)); transform: translateX(-50%); border-radius: 999px; padding: 12px 22px; font-size: .95rem; font-weight: 600; background: rgb(var(--accent)); color: rgb(var(--on-accent)); box-shadow: 0 8px 30px -8px rgb(var(--accent) / .7); }
 .intro.hold, .intro.hold .intro-ring, .intro.hold .intro-text { animation: none; }
 
@@ -649,6 +658,8 @@ header { view-transition-name: site-header; }
 .closing { padding-block: 8rem 3rem; }
 .closing-title { margin-top: 2.5rem; font-weight: 600; font-size: clamp(3.6rem, 12vw, 9.5rem); line-height: .95; letter-spacing: -.045em; }
 .signature { --p: .7; overflow: hidden; text-align: center; padding: 1rem 0 2rem; line-height: 1.2; }
+.signature span { display: inline-block; font-family: "Playfair Display", serif; font-weight: 800; font-size: 14.5vw; white-space: nowrap; clip-path: inset(-20% calc((1 - clamp(0, calc(var(--p) * 5 - .3), 1)) * 100%) -20% 0); }
+.signature b { color: rgb(var(--accent)); }
 
 /* case study opening */
 .opening { position: relative; height: 200vh; --p: .6; }
@@ -677,7 +688,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 @media (max-width: 420px) { header .btn { padding-inline: 12px; } header .wrap { gap: 6px; } header .wrap > div { gap: 4px; } .nav-search { padding-inline: 10px; } }
 /* adapt to very large and very narrow screens */
 @media (min-width: 2000px) { html { font-size: min(.8vw, 21px); } .reel .reel-body { max-width: 46vw; } .curve-view { --w: 13vw; } .reel .say figcaption img { width: 96px; height: 96px; } .say-org img { max-height: 70px; max-width: 230px; } }
-@media (max-width: 340px) { header .wordmark { height: 31px; } header .nav-search { display: none; } }
+@media (max-width: 340px) { header .wordmark { font-size: 1.15rem !important; } header .nav-search { display: none; } }
 .reel .say blockquote { line-height: 1.35; }
 /* phone held sideways: words beside the picture, nothing pinned */
 @media (max-height: 560px) and (min-width: 640px) {
@@ -797,6 +808,8 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 
 /* ---------- logos, viewer, signature ---------- */
 .drum-caption a img { display: block; height: 22px; max-width: 110px; object-fit: contain; margin: 0 auto .4rem; opacity: .9; }
+.signature em { font-style: inherit; display: inline-block; translate: 0 calc(clamp(0, 1 - (var(--p, 1) * 16 - 1.5 - var(--c) * .13), 1) * 105%); }
+.signature span { overflow: clip; overflow-clip-margin: .12em; }
 
 /* ---------- phones: projects are swiped sideways ---------- */
 @media (max-width: 899px) and (min-height: 561px) {
@@ -808,7 +821,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .film-window { clip-path: none; } .film-window video, .film-window img { scale: 1; }
   .city li { top: calc(8% + var(--k) * 26%); opacity: 1; translate: none; }
   .story > li { position: relative; top: 0; filter: none; scale: 1; } .story { gap: 1rem; }
-  .statement span { opacity: 1; } .pstage { --in: 1; } .signature .sg, .signature .sg-line { opacity: 1 !important; clip-path: none !important; }
+  .statement span { opacity: 1; } .pstage { --in: 1; } .signature em { translate: none; }
 }
 
 /* ---------- original type restored: upright headings, blue accent ---------- */
@@ -902,7 +915,3 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 }
 @keyframes windowOpen { from { clip-path: inset(0 9% round 36px); } to { clip-path: inset(0 0% round 0px); } }
 .logo-on-light, .logo-on-dark { object-fit: contain; }
-
-.signature svg { display: block; width: min(92%, 1500px); height: auto; margin-inline: auto; overflow: visible; }
-.signature .sg { opacity: clamp(0, var(--p, 1) * 44 - 5 - var(--c) * .8, 1); }
-.signature .sg-line { clip-path: inset(-40% calc((1 - clamp(0, var(--p, 1) * 10 - 2.4, 1)) * 100%) -40% 0); }
