@@ -9,6 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionRail } from "@/components/SectionRail";
 import { NextUp } from "@/components/NextUp";
 import { FlowDiagram } from "@/components/FlowDiagram";
+import { CaseOpening } from "@/components/film/CaseOpening";
 import { BlueprintStory } from "@/components/stories/BlueprintStory";
 
 export function generateStaticParams() { return caseStudies.map((c) => ({ slug: c.slug })); }
@@ -25,13 +26,13 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const ul = (a: string[]) => <ul>{a.map((x) => <li key={x}>{x}</li>)}</ul>;
   const next = caseStudies[(caseStudies.indexOf(c) + 1) % caseStudies.length];
   return (
-    <article className="wrap max-w-3xl pb-10 pt-16 md:pt-24">
+    <>
+    <CaseOpening category={c.category} title={c.title} context={c.context}>
+      <ProjectCover index={caseStudies.indexOf(c) + 1} tech={[]} title={c.title} slug={c.slug} />
+    </CaseOpening>
+    <article className="wrap max-w-3xl pb-10 pt-12">
       <Link href="/case-studies/" className="text-sm text-soft hover:text-accent">← All case studies</Link>
-      <p className="eyebrow mt-6">{c.category}</p>
-      <div className="my-3"><Maturity level={caseLevel[c.slug]} /></div>
-      <div className="mb-8"><ProjectCover index={caseStudies.indexOf(c) + 1} tech={[]} title={c.title} slug={c.slug} /></div>
-      <h1 className="display mt-2 text-[clamp(2.2rem,6vw,3.8rem)]">{c.title}</h1>
-      <p className="mt-3 text-soft">{c.context}</p>
+      <div className="mt-4"><Maturity level={caseLevel[c.slug]} /></div>
       {c.studio && <div className="mt-6 rounded-2xl border border-line/10 bg-tint p-5"><p className="eyebrow">My role</p><p className="mt-2 text-sm text-ink">{c.studio.role}</p></div>}
       <div className="card mt-8 grid gap-5 p-6 sm:grid-cols-2">
         <div><p className="mono text-[.68rem] uppercase tracking-widest text-accent">In short</p><p className="mt-2 text-sm leading-relaxed">{c.blurb}</p></div>
@@ -58,5 +59,6 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       <SectionRail />
       <NextUp label="Next case study" title={next.title} text={next.blurb} href={`/case-studies/${next.slug}/`} />
     </article>
+    </>
   );
 }
