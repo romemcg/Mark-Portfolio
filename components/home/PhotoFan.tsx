@@ -9,13 +9,17 @@ const links = [["LinkedIn", "https://www.linkedin.com/in/markgomezco"], ["GitHub
 
 export function PhotoFan() {
   const [paused, setPaused] = useState(false);
+  // Touch has no hover: pressing a photo lifts it and holds the curve, letting go releases it.
+  const [held, setHeld] = useState(-1);
+  const release = () => setHeld(-1);
   return (
     <section className="curve" aria-label="Photos of Mark">
       <h2 className="curve-title">Beyond <i>the work.</i></h2>
       <div className="curve-view">
-        <ul className="curve-drum" data-paused={paused}>
+        <ul className="curve-drum" data-paused={paused || held >= 0}>
           {ring.map((x, i) => (
-            <li key={i} style={{ ["--i" as string]: i }} aria-hidden={i >= photos.length}>
+            <li key={i} style={{ ["--i" as string]: i }} aria-hidden={i >= photos.length}
+              data-held={held === i} onPointerDown={(e) => { if (e.pointerType !== "mouse") setHeld(i); }} onPointerUp={release} onPointerCancel={release} onPointerLeave={release} onContextMenu={(e) => e.preventDefault()}>
               <img src={`/img/${x.id}.webp`} alt={i < photos.length ? x.alt : ""} style={{ objectPosition: x.focal, objectFit: x.fit }} loading="lazy" />
             </li>
           ))}

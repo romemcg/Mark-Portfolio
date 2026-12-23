@@ -647,7 +647,8 @@ header { view-transition-name: site-header; }
 .curve-title { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 320; line-height: 1; } .curve-title i { color: rgb(var(--accent)); }
 .curve-view { --w: clamp(150px, 17vw, 260px); max-width: 100%; position: relative; height: calc(var(--w) * 1.75); margin-top: 1.5rem; perspective: 1500px; }
 .curve-drum { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; animation: curveTurn 70s linear infinite; }
-.curve-drum[data-paused="true"], .curve-view:hover .curve-drum { animation-play-state: paused; }
+.curve-drum[data-paused="true"] { animation-play-state: paused; }
+@media (hover: hover) { .curve-view:hover .curve-drum { animation-play-state: paused; } }
 .curve-drum li { position: absolute; width: var(--w); height: calc(var(--w) * 1.35); translate: -50% -50%; transform: rotateY(calc(var(--i) * 24deg)) translateZ(calc(var(--w) * 2.6)); backface-visibility: hidden; }
 .curve-drum img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
 @keyframes curveTurn { from { transform: translateZ(calc(var(--w) * -2.6)) rotateY(0); } to { transform: translateZ(calc(var(--w) * -2.6)) rotateY(-360deg); } }
@@ -833,7 +834,9 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 .film-line { animation: lineIn .6s both; }
 @keyframes lineIn { from { translate: 0 18px; filter: blur(6px); } to { translate: 0 0; filter: blur(0); } }
 @media (max-width: 767px) { .film-word-a { translate: 0 calc(var(--p, 0) * -18vh); } .film-word-b { translate: 0 calc(var(--p, 0) * 14vh); } }
-.curve-drum li img { transition: scale .35s ease, filter .35s ease; } .curve-drum li img:hover { scale: 1.08; filter: brightness(1.08) saturate(1.1); }
+.curve-drum li img { transition: scale .35s ease, filter .35s ease; } .curve-drum li[data-held="true"] img { scale: 1.08; filter: brightness(1.08) saturate(1.1); }
+@media (hover: hover) { .curve-drum li img:hover { scale: 1.08; filter: brightness(1.08) saturate(1.1); } }
+.curve-drum li { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* wide screens: header and opening run close to the edges instead of sitting in a narrow centre column */
 @media (min-width: 1280px) {
   header .wrap, .ed-copy.wrap { max-width: none; padding-inline: clamp(32px, 4.5vw, 104px); }
@@ -894,3 +897,19 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 }
 /* phones: the welcome prompt is one slim bar under the header, clear of the portrait and the text */
 @media (max-width: 767px) { .welcome-card { left: 12px; right: 12px; max-width: none; top: 68px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 99px; } .welcome-card > div { display: contents; } .welcome-card p { flex: 1; font-size: .8rem; } .welcome-card > button { margin-top: 0; order: 1; padding-block: 4px; } .welcome-card > div > button { order: 2; margin: 0; } }
+
+/* The sections after the opening sequence keep its language: full width scenes that open from a window. */
+.story { gap: 14vh; }
+.story > li { margin-inline: calc(50% - 50vw); border-radius: 0; min-height: min(66vh, 580px); padding-inline: max(clamp(1.4rem, 6vw, 5rem), calc((100vw - 72rem) / 2)); display: flex; flex-direction: column; justify-content: center; }
+.story .story-head { border-bottom: 1px solid rgb(255 255 255 / .18); padding-bottom: 1.2rem; }
+.story li ul { gap: .35rem 1.6rem; }
+.story li ul li { border: 0; border-radius: 0; padding: 0; font-size: .85rem; color: #b9ccf0; }
+.curve-view { --w: clamp(170px, 21vw, 340px); margin-inline: calc(50% - 50vw); max-width: none; margin-top: 2.5rem; }
+.closing { min-height: min(88svh, 820px); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.closing .closing-title { font-size: clamp(3.4rem, 13vw, 11rem); line-height: .95; margin-top: 2rem; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story > li, .curve-view { animation: windowOpen linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+  }
+}
+@keyframes windowOpen { from { clip-path: inset(0 9% round 36px); } to { clip-path: inset(0 0% round 0px); } }

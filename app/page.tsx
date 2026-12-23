@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { existsSync } from "node:fs";
 import { CareerStory } from "@/components/film/CareerStory";
 import { CityFlight } from "@/components/film/CityFlight";
 import { Statement } from "@/components/film/Statement";
@@ -14,14 +13,9 @@ import { Showcase } from "@/components/home/Showcase";
 import { ExperienceMap } from "@/components/home/ExperienceMap";
 import { TalkCta } from "@/components/TalkCta";
 import { ProjectGallery } from "@/components/film/ProjectGallery";
-import { BrandFilm } from "@/components/film/BrandFilm";
 import { Signature } from "@/components/film/Signature";
 import { VoiceStages } from "@/components/home/VoiceStages";
 import { PhotoFan } from "@/components/home/PhotoFan";
-
-// Brand film files are picked up at build time, so adding them needs no code change.
-const media = (ext: string) => (existsSync(`public/film/connected-intelligence.${ext}`) ? `/film/connected-intelligence.${ext}` : undefined);
-const film = { webm: media("webm"), mp4: media("mp4"), poster: media("jpg") };
 
 // One narrative: introduction, journey, expertise, evidence, what I build, trust, connection.
 export default function Home() {
@@ -46,8 +40,6 @@ export default function Home() {
       </section>
 
       <CityFlight />
-
-      <BrandFilm {...film} />
 
       <Statement text="I follow the signal from the device all the way to the decision." accent={4} />
 
