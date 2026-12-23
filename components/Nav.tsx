@@ -22,7 +22,7 @@ export function Nav() {
   const { scrollYProgress } = useScroll();
   useEffect(() => setOpen(false), [path]);
   const search = (
-    <button onClick={openPalette} aria-label="Search the site" className="nav-search flex h-10 items-center gap-2 rounded-xl border border-line/15 px-3 text-sm text-soft transition hover:border-accent hover:text-ink">
+    <button onClick={openPalette} aria-label="⌘K, search the site" className="nav-search flex h-10 items-center gap-2 rounded-xl border border-line/15 px-3 text-sm text-soft transition hover:border-accent hover:text-ink">
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
       <kbd className="mono hidden text-[.65rem] lg:inline">⌘K</kbd>
     </button>

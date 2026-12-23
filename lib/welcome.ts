@@ -11,7 +11,7 @@ export const welcome = {
   // Resolves true if playback started. Browsers refuse this without a tap or click, so false is normal on first load.
   start(): Promise<boolean> {
     if (typeof window === "undefined") return Promise.resolve(false);
-    if (!a) { a = new Audio("/audio/welcome.mp3"); a.preload = "auto"; a.onended = () => set(false); a.onpause = () => set(false); }
+    if (!a) { a = new Audio("/audio/welcome.mp3"); a.preload = "none"; a.onended = () => set(false); a.onpause = () => set(false); }
     a.currentTime = 0;
     return a.play().then(() => { set(true); return true; }, () => false);
   },
