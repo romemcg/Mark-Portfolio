@@ -1080,16 +1080,18 @@ export const recruiter = {
 export const recruiterSummary =
   "Technical Product Manager with nearly six years across electronics manufacturing, IoT SaaS, smart city programmes and AIoT platforms in the Philippines and the UAE. Builds AI products end to end, from LLM features with guardrails that keep outputs grounded in verified data to scheduled AI agents. Licensed Electronics Engineer, MBA with Distinction, CSPO. Strongest at platform product ownership, technical documentation, multi vendor delivery and turning stakeholder needs into shippable scope.";
 
-export type Rec = { name: string; role: string; org: string; quote: string };
+export type Rec = { name: string; role: string; org: string; quote: string; photo?: string };
 export const recommendations: Rec[] = [
   {
     "name": "Tony Pagliocco",
+    "photo": "/img/people/tony-pagliocco.webp",
     "role": "Associate Director, Product Management",
     "org": "Aldar Properties PJSC",
     "quote": "Mark’s contributions to our Smart City IoT team were exceptional from day one. He brought both practical and forward-thinking expertise, quickly becoming indispensable to our agile delivery teams. His attention to detail, commitment to quality, and constant drive to learn set him apart. What impressed me most was his ability to combine technical depth with human empathy, earning respect, elevating those around him, and driving true innovation."
   },
   {
     "name": "Salah Berkane",
+    "photo": "/img/people/salah-berkane.webp",
     "role": "IoT Director",
     "org": "Tadoom Oman",
     "quote": "Mark has a deep understanding of IoT technologies and consistently demonstrates a strong problem-solving ability. He always approaches challenges with a positive attitude and is always willing to go the extra mile to ensure our satisfaction. His collaborative mindset and willingness to share knowledge helped us a lot as well."
@@ -1102,12 +1104,14 @@ export const recommendations: Rec[] = [
   },
   {
     "name": "Muhammad Uzair Akhtar",
+    "photo": "/img/people/muhammad-uzair-akhtar.webp",
     "role": "Product Specialist",
     "org": "DynaSys Network Pakistan",
     "quote": "Mark is a great professional with extensive knowledge of IoT. I had the pleasure of being trained by him on the importance of having a marketplace and a CMS for the success of any IoT Platform."
   },
   {
     "name": "Ronnie Francisco",
+    "photo": "/img/people/ronnie-francisco.webp",
     "role": "Technical Supervisor",
     "org": "ABM Olayan Saudi Arabia",
     "quote": "He has consistently impressed me with his expertise as an IoT Product Manager. His deep understanding of IoT technologies, combined with his ability to manage complex projects, sets him apart in the industry. Mark has an exceptional talent for collaborating across teams, solving challenges, and driving innovation. I’ve seen firsthand how his leadership and strategic thinking have contributed to the success of key projects."
@@ -1132,6 +1136,7 @@ export const recommendations: Rec[] = [
   },
   {
     "name": "George Ding",
+    "photo": "/img/people/george-ding.webp",
     "role": "VP of Delivery, Partnership, Operations",
     "org": "Terminus Group",
     "quote": "Mark is a hard working and reliable member, while working as product & presales manager in my team. He is very responsible for any work assigned to him, which usually requires multi-tasking and quick learning capabilities. He demonstrated a very proactive attitude and willingness to take extra effort to deliver quality results. He attended to details to produce thoroughly analyzed and well structured documentations for product requirement specs. He was able to contribute to major opportunities with real estate and municipality customers in UAE, for solutions in the domains of AIoT, smart-city, digital-twin and smart home/building devices."

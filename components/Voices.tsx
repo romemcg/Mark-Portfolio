@@ -31,7 +31,10 @@ export function Voices() {
             transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}>
             <blockquote className="voices-quote">{r.quote}</blockquote>
             <figcaption className="mt-7 flex items-center justify-center gap-4 text-left">
-              <span aria-hidden className="orb voices-avatar">{initials(r.name)}</span>
+              {r.photo
+                // eslint-disable-next-line @next/next/no-img-element
+                ? <img src={r.photo} alt="" className="voices-avatar object-cover" />
+                : <span aria-hidden className="orb voices-avatar">{initials(r.name)}</span>}
               <span><b className="block text-ink">{r.name}</b><span className="block text-sm text-soft">{r.role}, {r.org}</span></span>
             </figcaption>
           </motion.figure>
