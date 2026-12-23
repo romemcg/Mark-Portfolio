@@ -806,12 +806,6 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 
 /* ---------- logos, viewer, signature ---------- */
 .drum-caption a img { display: block; height: 22px; max-width: 110px; object-fit: contain; margin: 0 auto .4rem; opacity: .9; }
-.curve-drum li button { display: block; width: 100%; height: 100%; padding: 0; cursor: zoom-in; }
-.viewer { max-width: min(94vw, 720px); padding: 14px; border: 1px solid rgb(148 184 255 / .25); border-radius: 18px; background: #070f22; color: #eef4ff; text-align: center; }
-.viewer::backdrop { background: rgb(3 8 20 / .86); backdrop-filter: blur(8px); }
-.viewer img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: 74vh; border-radius: 10px; animation: meIn .5s both; }
-.viewer p { font-size: .85rem; color: #b9ccf0; margin: .7rem 0; }
-.viewer button { padding: .5rem 1.1rem; margin: 0 .25rem; border: 1px solid rgb(148 184 255 / .35); border-radius: 99px; font-size: .85rem; }
 .signature em { font-style: inherit; display: inline-block; translate: 0 calc(clamp(0, 1 - (var(--p, 1) * 6 - .5 - var(--c) * .13), 1) * 105%); }
 .signature span { overflow: clip; overflow-clip-margin: .12em; }
 
@@ -838,3 +832,4 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 .film-line { animation: lineIn .6s both; }
 @keyframes lineIn { from { translate: 0 18px; filter: blur(6px); } to { translate: 0 0; filter: blur(0); } }
 @media (max-width: 767px) { .film-word-a { top: calc(36% - var(--p, 0) * 18%); } .film-word-b { bottom: calc(34% - var(--p, 0) * 14%); } }
+.curve-drum li img { transition: scale .35s ease, filter .35s ease; } .curve-drum li img:hover { scale: 1.08; filter: brightness(1.08) saturate(1.1); }
