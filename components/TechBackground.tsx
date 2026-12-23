@@ -27,7 +27,7 @@ export function TechBackground() {
     const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
     const eligible = webgl && !nav.connection?.saveData && (nav.deviceMemory ?? 8) >= 2;
     let twin: Twin | null = null, twinState: "idle" | "loading" | "ready" | "failed" = eligible ? "idle" : "failed";
-    let disposed = false, idleHandle = 0, lastTwin = 0, scrolled = -1e9;
+    let disposed = false, lastTwin = 0, scrolled = -1e9;
     // soft environment anchored to the current page hero; fades out as the hero scrolls away
     let hero: HTMLElement | null = null;
     const ambient = () => {
@@ -56,7 +56,7 @@ export function TechBackground() {
     gl.addEventListener("webglcontextlost", onGlLost);
 
     const reveal = reduce ? null : createReveal({
-      // touch devices build the scene on the first touch; desktops prepare it while idle (below)
+      // the scene is built on the first mouse move or touch
       onActivate: () => { if (twinState === "idle") void loadTwin(); },
     });
     const ink = reduce ? null : createInk();
@@ -135,14 +135,10 @@ export function TechBackground() {
     window.addEventListener("resize", resize);
     if (reduce) { draw(0); } else {
       raf = requestAnimationFrame(loop);
-      // desktop: build the scene once the page is idle so the first reveal is instant (touch builds on first touch)
-      if (eligible && (nav.deviceMemory ?? 8) >= 4 && window.matchMedia("(pointer: fine)").matches) {
-        const start = () => { idleHandle = window.setTimeout(() => { if ("requestIdleCallback" in window) (window as Window).requestIdleCallback(() => void loadTwin(), { timeout: 4000 }); else void loadTwin(); }, 1800); };
-        if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
-      }
+      // the city is built the first time someone explores with a mouse or finger, so loading the page never waits for it
     }
     return () => {
-      disposed = true; window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); window.clearTimeout(idleHandle); mo.disconnect();
+      disposed = true; window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); mo.disconnect();
       window.removeEventListener("resize", resize); reveal?.dispose(); ink?.dispose();
       gl.removeEventListener("webglcontextlost", onGlLost); twin?.dispose(); twin = null;
     };
