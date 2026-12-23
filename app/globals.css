@@ -434,3 +434,25 @@ header { view-transition-name: site-header; }
 }
 .intro-sound { position: absolute; left: 50%; bottom: max(84px, calc(env(safe-area-inset-bottom) + 60px)); transform: translateX(-50%); border-radius: 999px; padding: 12px 22px; font-size: .95rem; font-weight: 600; background: rgb(var(--accent)); color: rgb(var(--on-accent)); box-shadow: 0 8px 30px -8px rgb(var(--accent) / .7); }
 .intro.hold, .intro.hold .intro-ring, .intro.hold .intro-text { animation: none; }
+
+/* Scroll storytelling (components/home/StoryTrack, VoiceStages). Only applied when useStory() allows it. */
+.story-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding-top: 4.5rem; }
+.story-stage .sec-title { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.story-window { overflow: hidden; padding: 8px 0 24px; }
+.story-track { display: flex; gap: 2rem; width: max-content; padding-inline: calc(50vw - min(20rem, 34vw)); will-change: transform; }
+.story-track .story-card { width: min(40rem, 68vw); transition: scale .22s cubic-bezier(.2,.7,.2,1); scale: .92; }
+.story-track .story-card[data-on="true"] { scale: 1; }
+.story-track .story-shot { transition: opacity .22s; opacity: .6; }
+.story-track .story-card[data-on="true"] .story-shot { opacity: 1; }
+.story-track .story-shot > div { height: min(30vh, 20rem); }
+.voice { text-align: center; max-width: 38rem; margin-inline: auto; }
+.voice-quote { margin-top: 1rem; font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.45; color: rgb(var(--ink)); }
+.voice-stack { display: grid; position: relative; }
+.voice-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .45s, translate .45s cubic-bezier(.2,.7,.2,1), visibility .45s; position: relative; z-index: 1; }
+.voice-slide[data-on="true"] { opacity: 1; visibility: visible; }
+.voice-photo { position: absolute; width: 150px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; box-shadow: 0 24px 40px -22px rgb(13 22 40 / .55); transition: translate .6s cubic-bezier(.2,.7,.2,1); display: none; }
+@media (min-width: 1100px) { .voice-photo { display: block; } }
+/* Employer band: the four real links travel an ellipse; back marks are smaller and fainter. */
+.band { position: relative; height: 210px; margin-top: 1.5rem; }
+.band > a { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.band::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(72%, 840px); height: 104px; translate: -50% -62%; rotate: 8deg; border-radius: 50%; border: 1.5px solid rgb(var(--accent) / .35); box-shadow: 0 18px 30px -18px rgb(var(--accent) / .45); }
