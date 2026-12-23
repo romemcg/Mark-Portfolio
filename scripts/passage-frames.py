@@ -24,5 +24,4 @@ for name, a, b, fx, sat in SHOTS:
         if b is None: continue
         loop = f"[0:v]{vf},{grade},split[f][g];[g]reverse[r];[f][r]concat=n=2,format=yuv420p[v]"
         cut = ["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", src, "-filter_complex", loop, "-map", "[v]", "-an"]
-        run(*cut, "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-movflags", "+faststart", out + ".mp4")
-        run(*cut, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "34", "-row-mt", "1", "-cpu-used", "2", out + ".webm")
+        run(*cut, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-movflags", "+faststart", out + ".mp4")

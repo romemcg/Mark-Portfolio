@@ -542,10 +542,8 @@ export const projects: Project[] = [
     approach: ["Owned the lifecycle from concept to market deployment.", "Improved onboarding and product market fit using operational and product data.", "Ran structured QA and cross functional testing."],
     results: ["About 15% platform adoption growth and acceptance above 95% across documented UAT scenarios (reported figure)."],
     gallery: [
-      { src: "/img/photo/map.webp", alt: "Masdar City smart city solutions", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
-      { src: "/img/photo/skyline.webp", alt: "Abu Dhabi Equestrian Club", caption: "Abu Dhabi Equestrian Club: environmental monitoring." },
-      { src: "/img/photo/highway.webp", alt: "Emirates Golf Club", caption: "Emirates Golf Club: environmental monitoring and asset tracking." },
-      { src: "/img/photo/city-night.webp", alt: "Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
+      { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Masdar_City_in_March_2022_01.jpg/1920px-Masdar_City_in_March_2022_01.jpg", alt: "Masdar City, Abu Dhabi, at night", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
+      { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Dining_District%2C_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg/1920px-Dining_District%2C_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg", alt: "Dining District at Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
     ],
     viz: "fleet",
   },
@@ -820,7 +818,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "personal-execution-system",
-    title: "Turning a long plan into today\u2019s three tasks",
+    title: "From a long term plan to three tasks for today",
     category: "Personal Experiments and Product Discovery",
     context: "LIFE OS, personal project, 2026.",
     blurb: "A private planning app that fits ranked tasks into the capacity I have today, and says plainly what it has and has not proven.",

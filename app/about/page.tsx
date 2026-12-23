@@ -16,7 +16,7 @@ function Photo({ name, alt, w, h, className = "" }: { name: string; alt: string;
 export default function About() {
   return (
     <>
-      <section className="ab-hero smoke">
+      <section className="ab-hero">
         <DriftPhotos />
         <div>
           <p className="eyebrow">About</p>

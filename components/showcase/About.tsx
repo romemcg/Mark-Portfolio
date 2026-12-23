@@ -39,7 +39,7 @@ export function VoicePlayer() {
   }, [i, play, hold]);
   const r = recommendations[i];
   return (
-    <section id="recommendations" className="vp smoke scroll-mt-24" onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)} onPointerLeave={() => setHold(false)}>
+    <section id="recommendations" className="vp scroll-mt-24" onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)} onPointerLeave={() => setHold(false)}>
       <h2 className="display">What people say.</h2>
       <p className="text-soft">All {recommendations.length}, as written on LinkedIn.</p>
       <figure>

@@ -5,17 +5,19 @@ import { roles, education, projects, certs } from "@/content/data";
 import { projectVisual } from "@/content/visuals";
 import { Logo } from "@/components/Logo";
 import { Drop } from "./Drop";
+import { RobotReel } from "./RobotReel";
 
 /* eslint-disable @next/next/no-img-element */
 // One full screen per role, everything on it. Scrolling (or the timeline) moves from one to the next.
 const extra: Record<string, { name: string; year: string; art: string; work: string[]; stats: [string, string][] }> = {
-  samsung: { name: "Samsung", year: "2020", art: "samsung-manufacturing-engineering", work: ["samsung-manufacturing-engineering"], stats: [["Feb 2022", "Promoted to Manager"], ["End to end", "Concept to production ramp up"], ["Korea", "Worked with headquarters teams"], ["Awards", "Best Practitioner, Most Improved Process"]] },
+  samsung: { name: "Samsung Electro-Mechanics", year: "2020", art: "samsung-manufacturing-engineering", work: ["samsung-manufacturing-engineering"], stats: [["Feb 2022", "Promoted to Manager"], ["End to end", "Concept to production ramp up"], ["Korea", "Worked with headquarters teams"], ["Awards", "Best Practitioner, Most Improved Process"]] },
   disruptx: { name: "Disrupt-X", year: "2023", art: "disrupt-x-iot-platforms", work: ["disrupt-x-iot-platforms", "disrupt-x-marketplace"], stats: [["6 months", "Engineer to Product Manager"], ["~15%", "Platform adoption growth"], ["95%+", "UAT success rate"], ["3", "Countries: UAE, KSA, Oman"]] },
-  aldar: { name: "Aldar", year: "2024", art: "aldar-connected-communities", work: ["aldar-connected-communities"], stats: [["~40%", "Faster failure response"], ["~25%", "Lower energy costs"], ["AED 30M+", "Digital platforms portfolio"], ["3", "Developments"]] },
-  terminus: { name: "Terminus", year: "2025", art: "terminus-presales-programmes", work: ["terminus-presales-programmes"], stats: [["15", "Smart home use cases"], ["50+", "Property developers mapped"], ["4", "Hospitality solution pillars"], ["13", "Technology domains (proposal)"]] },
+  aldar: { name: "Aldar Properties PJSC", year: "2024", art: "aldar-connected-communities", work: ["aldar-connected-communities"], stats: [["~40%", "Faster failure response"], ["~25%", "Lower energy costs"], ["AED 30M+", "Digital platforms portfolio"], ["3", "Developments"]] },
+  terminus: { name: "Terminus Group", year: "2025", art: "terminus-presales-programmes", work: ["terminus-presales-programmes"], stats: [["15", "Smart home use cases"], ["50+", "Property developers mapped"], ["4", "Hospitality solution pillars"], ["13", "Technology domains (proposal)"]] },
 };
 const list = [...roles].sort((a, b) => a.start - b.start);
-const stops = [["Hello", "Intro"], ...list.map((r) => [extra[r.id].year, extra[r.id].name]), ["Now", "northmark"]];
+const short: Record<string, string> = { samsung: "Samsung", disruptx: "Disrupt-X", aldar: "Aldar", terminus: "Terminus" };
+const stops = [["Hello", "Intro"], ...list.map((r) => [extra[r.id].year, short[r.id]]), ["Now", "northmark"]];
 
 export function CareerDeck() {
   const ref = useRef<HTMLElement>(null);
@@ -33,8 +35,8 @@ export function CareerDeck() {
     const fit = () => el.querySelectorAll<HTMLElement>(".cd-fit").forEach((f) => {
       f.style.zoom = "1";
       if (innerWidth < 900) return;
-      const room = f.parentElement!.clientHeight - 150;
-      if (f.offsetHeight > room) f.style.zoom = String(Math.max(0.68, room / f.offsetHeight));
+      const room = f.parentElement!.clientHeight - 146;
+      if (f.offsetHeight > room) f.style.zoom = String(Math.max(0.74, room / f.offsetHeight));
     });
     const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
     const size = () => { fit(); ask(); };
@@ -48,15 +50,17 @@ export function CareerDeck() {
 
   return (
     <section ref={ref} className="cd" style={{ ["--stops" as string]: n }} aria-label="Career, role by role">
-      <div className="cd-pin smoke">
+      <div className="cd-pin">
         <article className={slide(0)}>
           <div className="cd-fit cd-intro">
             <div>
               <p className="eyebrow">Career</p>
               <Drop as="h1" className="cd-name" text="From components to cities." />
               <p className="cd-lead">Electronics manufacturing first, then IoT, smart city platforms and AI products.</p>
-              <ul className="cd-edu">{education.map((e) => <li key={e.school}><Logo id={e.school.startsWith("Phil") ? "pcu" : "ub"} name={e.school} size={40} square /><div><b>{e.what}</b><span>{e.school} · {e.dates}</span></div></li>)}</ul>
-              <ul className="cd-chips">{certs.map((c) => <li key={c}>{c}</li>)}</ul>
+              <div className="cd-creds">
+                <section><h3>Education</h3><ul className="cd-edu">{education.map((e) => <li key={e.school}><Logo id={e.school.startsWith("Phil") ? "pcu" : "ub"} name={e.school} size={44} square /><div><b>{e.what}</b><span>{e.school} · {e.dates}</span></div></li>)}</ul></section>
+                <section><h3>Licences and certifications</h3><ul className="cd-certs">{certs.map((c) => <li key={c}>{c}</li>)}</ul></section>
+              </div>
               <button type="button" className="btn btn-accent" onClick={() => go(1)}>Start at 2020 <span aria-hidden>→</span></button>
             </div>
             <figure className="cd-photo"><img src="/img/mark-about.webp" alt="Mark Gomez" /></figure>
@@ -67,25 +71,17 @@ export function CareerDeck() {
           const x = extra[r.id], v = projectVisual[x.art];
           return (
             <article key={r.id} className={slide(k + 1)}>
-              <div className="cd-fit">
-                <header className="cd-head">
+              <div className={r.bullets.join("").length > 900 ? "cd-fit cd-job dense" : "cd-fit cd-job"}>
+                <div>
                   <Drop as="h2" className="cd-name" text={x.name} />
-                  <div className="cd-role"><Logo id={r.id} name={r.company} size={44} /><div><b>{r.title}</b><span>{r.company} · {r.place} · {r.dates}</span>{r.earlier && <span>{r.earlier}</span>}</div></div>
-                </header>
-                <div className="cd-grid">
-                  <div>
-                    <p className="cd-lead">{r.summary}</p>
-                    <ul className="cd-did">{r.bullets.map((b, j) => <li key={b} style={{ ["--n" as string]: j }}>{b}</li>)}</ul>
-                  </div>
-                  <aside>
-                    <figure className="cd-art"><img src={v.src} alt={v.alt} loading="lazy" decoding="async" /></figure>
-                    <ul className="cd-stats">{x.stats.map(([big, small], j) => <li key={small} style={{ ["--n" as string]: j }}><b>{big}</b><span>{small}</span></li>)}</ul>
-                  </aside>
+                  <div className="cd-role"><Logo id={r.id} name={r.company} size={44} /><div><b>{r.title}</b><span>{r.place} · {r.dates}</span>{r.earlier && <span>{r.earlier}</span>}</div></div>
+                  <p className="cd-lead">{r.summary}</p>
+                  <ul className="cd-did">{r.bullets.map((b, j) => <li key={b} style={{ ["--n" as string]: j }}>{b}</li>)}</ul>
+                  <ul className="cd-stats">{x.stats.map(([big, small], j) => <li key={small} style={{ ["--n" as string]: j }}><b>{big}</b><span>{small}</span></li>)}</ul>
+                  <p className="cd-tools">{[...r.tools, ...r.transferable].join("  ·  ")}</p>
+                  <p className="cd-links">{x.work.map((w) => { const p = projects.find((q) => q.slug === w); return p && <Link key={w} href={`/projects/${w}/`} tabIndex={at === k + 1 ? 0 : -1}>{p.name} <span aria-hidden>→</span></Link>; })}</p>
                 </div>
-                <footer className="cd-foot">
-                  <ul className="cd-chips" aria-label="Tools, methods and transferable strengths">{[...r.tools, ...r.transferable].map((t) => <li key={t}>{t}</li>)}</ul>
-                  <p>{x.work.map((s) => { const p = projects.find((q) => q.slug === s); return p && <Link key={s} href={`/projects/${s}/`} tabIndex={at === k + 1 ? 0 : -1}>{p.name} <span aria-hidden>→</span></Link>; })}</p>
-                </footer>
+                <figure className="cd-art">{r.id === "terminus" ? <RobotReel active={at === k + 1} /> : <img src={v.src} alt={v.alt} loading="lazy" decoding="async" />}</figure>
               </div>
             </article>
           );

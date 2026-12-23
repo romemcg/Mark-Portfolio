@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
       {!likaro && !shots.length && !p.shot && projectVisual[p.slug] && <Frame visual={projectVisual[p.slug]} eager className="mt-8" />}
       {p.slug === "aldar-connected-communities" && (
-        <ol className="work">{aldarProjects.map((w) => <li key={w.name}><Frame visual={{ src: `/img/photo/${({ saadiyat: "city-night" } as Record<string, string>)[w.img] ?? "skyline"}.webp`, alt: "", note: "" }} /><div><h2>{w.name}</h2><p>{w.body}</p></div></li>)}</ol>
+        <ol className="work plain">{aldarProjects.map((w) => <li key={w.name}><div><h2>{w.name}</h2><p>{w.body}</p></div></li>)}</ol>
       )}
       {!likaro && shots.length > 0 && <ProjectStage shots={shots} kind={shots.length > 3 ? "wall" : /intelligence|twin/.test(p.slug) ? "lens" : "laptop"} />}
       {p.viz && <div className="max-w-4xl"><Viz kinds={p.viz} /></div>}
