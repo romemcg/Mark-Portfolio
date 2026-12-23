@@ -17,10 +17,13 @@ export function SoundControl() {
     let n = 0;
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
-      if ((e.target as HTMLElement).dataset.cue === "close") cue("close"); else cue("section", n++);
+      cue("section", n++);
     }), { rootMargin: "-45% 0px -45% 0px" });
-    document.querySelectorAll("main section, main [data-cue]").forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    document.querySelectorAll("main section").forEach((el) => io.observe(el));
+    // the closing name sits at the very bottom and never reaches mid-screen, so it has its own watcher
+    const end = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && cue("close")), { threshold: 0.6 });
+    document.querySelectorAll("main [data-cue='close']").forEach((el) => end.observe(el));
+    return () => { io.disconnect(); end.disconnect(); };
   }, [path]);
   return (
     <button type="button" className="sound-toggle" aria-pressed={on} onClick={() => setSound(!on)} aria-label={on ? "Turn sound off" : "Turn sound on"} title={on ? "Sound on" : "Sound off"}>

@@ -67,7 +67,7 @@ export function ProjectGallery({ head, children }: { head: React.ReactNode; chil
     <section ref={section} className="gallery" aria-label="Selected projects">
       <div className="gallery-pin">
         <div className="wrap gallery-head">{head}<p className="gallery-count" aria-hidden><b>{String(on + 1).padStart(2, "0")}</b> / {String(items.length).padStart(2, "0")}</p></div>
-        <ol ref={track} className="gallery-track">
+        <ol ref={track} className="gallery-track" onScroll={(e) => { const li = e.currentTarget.children[0] as HTMLElement; cue("project", Math.round(e.currentTarget.scrollLeft / li.offsetWidth)); }}>
           {items.map((it, i) => (
             <li key={it.slug} data-on={i === on} className={`work art-${it.key}`}>
               <Link href={`/projects/${it.slug}/`} className="work-link">
