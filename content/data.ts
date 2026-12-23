@@ -1143,6 +1143,7 @@ export const recommendations: Rec[] = [
   },
   {
     "name": "Numan Al Omary",
+    "photo": "/img/people/numan-al-omary.webp",
     "role": "Senior Commercial, Sales and Transformation Leader",
     "org": "",
     "quote": "Mark has been great to work with. He's highly collaborative, quickly understands customer requirements, and does an excellent job turning them into practical solutions. He has a keen attention to detail, builds clear and professional customer and product presentations, and explains complex technical concepts in a simple, engaging way. Always willing to support the team, Mark is a real asset to any organization."

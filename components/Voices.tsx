@@ -35,7 +35,7 @@ export function Voices() {
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img src={r.photo} alt="" className="voices-avatar object-cover" />
                 : <span aria-hidden className="orb voices-avatar">{initials(r.name)}</span>}
-              <span><b className="block text-ink">{r.name}</b><span className="block text-sm text-soft">{r.role}, {r.org}</span></span>
+              <span><b className="block text-ink">{r.name}</b><span className="block text-sm text-soft">{[r.role, r.org].filter(Boolean).join(", ")}</span></span>
             </figcaption>
           </motion.figure>
         </AnimatePresence>

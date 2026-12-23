@@ -5,7 +5,7 @@ import { recommendations } from "@/content/data";
 import { useStory } from "./useStory";
 
 // Featured recommendations are the ones with portraits. The complete list stays one link away.
-const featured = ["Tony Pagliocco", "George Ding", "Salah Berkane", "Muhammad Uzair Akhtar", "Ronnie Francisco"].map((n) => recommendations.find((r) => r.name === n)!);
+const featured = ["Tony Pagliocco", "George Ding", "Salah Berkane", "Muhammad Uzair Akhtar", "Ronnie Francisco", "Numan Al Omary"].map((n) => recommendations.find((r) => r.name === n)!);
 const initials = (n: string) => n.split(" ").map((x) => x[0]).slice(0, 2).join("").toUpperCase();
 // Mark's own photographs, set around the quote. [src, side, top, tilt, drift]
 const photos: [string, "left" | "right", string, number, number][] = [
@@ -17,14 +17,14 @@ function Voice({ i }: { i: number }) {
   const r = featured[i];
   return (
     <figure className="voice">
-      <p className="display voice-org">{r.org}</p>
+      {r.org && <p className="display voice-org">{r.org}</p>}
       <blockquote className="voice-quote">“{r.quote}”</blockquote>
       <figcaption className="mt-6 flex flex-col items-center">
         {r.photo
           // eslint-disable-next-line @next/next/no-img-element
           ? <img src={r.photo} alt="" loading="lazy" className="voices-avatar object-cover" />
           : <span aria-hidden className="orb voices-avatar">{initials(r.name)}</span>}
-        <b className="mt-3 text-ink">{r.name}</b><span className="text-sm text-soft">{r.role}, {r.org}</span>
+        <b className="mt-3 text-ink">{r.name}</b><span className="text-sm text-soft">{[r.role, r.org].filter(Boolean).join(", ")}</span>
       </figcaption>
       
     </figure>
@@ -56,7 +56,7 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
     </div></div>
   );
   return (
-    <div ref={outer} className="dark-stage" style={{ height: `${featured.length * 70 + 100}vh` }}>
+    <div ref={outer} className="dark-stage" style={{ height: `${featured.length * 60 + 100}vh` }}>
       <div className="story-stage voice-bg">
         <div className="wrap text-center">{head}<p className="mono mt-2 text-xs tracking-[0.2em] text-soft">{String(i + 1).padStart(2, "0")} / {String(featured.length).padStart(2, "0")}</p></div>
         {photos.map(([src, side, top, tilt, drift]) => (
