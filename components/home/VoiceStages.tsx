@@ -5,7 +5,7 @@ import { recommendations } from "@/content/data";
 import { useStory } from "./useStory";
 
 // Featured recommendations are the ones with portraits. The complete list stays one link away.
-const featured = ["Tony Pagliocco", "George Ding", "Salah Berkane", "Muhammad Uzair Akhtar", "Ronnie Francisco", "Numan Al Omary"].map((n) => recommendations.find((r) => r.name === n)!);
+const featured = ["Tony Pagliocco", "George Ding", "Salah Berkane", "Muhammad Uzair Akhtar", "Ronnie Francisco", "Numan Al Omary", "Kuhan Jaganathan"].map((n) => recommendations.find((r) => r.name === n)!);
 const initials = (n: string) => n.split(" ").map((x) => x[0]).slice(0, 2).join("").toUpperCase();
 // Mark's own photographs, set around the quote. [src, side, top, tilt, drift]
 const photos: [string, "left" | "right", string, number, number][] = [
