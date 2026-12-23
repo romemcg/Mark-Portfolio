@@ -18,8 +18,13 @@ export function CityFlight() {
     });
     let raf = 0, W = 0, H = 0, seen = false;
     const size = () => { const d = Math.min(devicePixelRatio || 1, 1.25); W = c.width = Math.round(c.clientWidth * d); H = c.height = Math.round(c.clientHeight * d); draw(0); };
+    let drawn = 0, lastP = -1;
     const draw = (now: number) => {
       raf = 0;
+      // full rate while the reader is scrolling, half rate for the idle traffic
+      const q0 = Number(el.style.getPropertyValue("--p") || 0);
+      if (now && q0 === lastP && now - drawn < 33) { if (seen) raf = requestAnimationFrame(draw); return; }
+      lastP = q0; drawn = now;
       const p = Number(el.style.getPropertyValue("--p") || 0), cam = p * 34 + (calm ? 0 : now * 0.0006);
       const f = Math.max(W, H) * 0.55, hy = H * (0.34 + p * 0.08), eye = 2.6 - p * 0.8;
       const at = (x: number, y: number, z: number) => [W / 2 + (x * f) / z, hy + ((eye - y) * f) / z] as const;

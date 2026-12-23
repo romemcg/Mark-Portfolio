@@ -35,7 +35,7 @@ export function Passage() {
     const s = ref.current!, box = pin.current!, c = canvas.current!, ctx = c.getContext("2d")!;
     const still = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 560px)");
     const buf = document.createElement("canvas"), b = buf.getContext("2d")!;
-    let W = 0, H = 0, raf = 0, at = -1, chapter = -1, dead = false, seen = false, loaded = "", mx = 0;
+    let W = 0, H = 0, raf = 0, at = -1, chapter = -1, dead = false, seen = false, loaded = "";
     let frames: HTMLImageElement[][] = [], ink = 1;
 
     const load = () => {
@@ -45,7 +45,7 @@ export function Passage() {
       if (set === loaded) return;
       loaded = set;
       frames = shots.map((sh) => Array.from({ length: sh.n }, () => new Image()));
-      const get = (k: number, i: number) => { const im = frames[k][i]; im.onload = () => { at = -1; wake(); }; im.src = `/passage/${set}/${shots[k].key}-${i}.webp`; };
+      const get = (k: number, i: number) => { const im = frames[k][i]; im.src = `/passage/${set}/${shots[k].key}-${i}.webp`; im.decode().then(() => { at = -1; wake(); }, () => {}); };
       // the middle of each shot first, so the story reads while the rest arrives
       shots.forEach((sh, k) => get(k, sh.n >> 1));
       shots.forEach((sh, k) => { for (let i = 0; i < sh.n; i++) if (i !== sh.n >> 1) get(k, i); });
@@ -77,16 +77,21 @@ export function Passage() {
       if (ink <= 0) return;
       const centre = sh.chapter === 2 || sh.chapter === 4;
       const lines = sh.chapter === 4 && !tall ? ["Smart cities."] : ch.words;
-      let size = Math.min(W * (tall ? 0.19 : centre ? 0.15 : 0.12), H * (centre ? 0.25 : 0.19));
+      let size = Math.min(W * (tall ? 0.15 : centre ? 0.1 : 0.082), H * (centre ? 0.17 : 0.135));
       const font = (n: number) => `600 ${n}px "Space Grotesk", system-ui, sans-serif`;
       g.font = font(size);
       const widest = Math.max(...lines.map((l) => g.measureText(l).width));
       if (widest > W * 0.9) { size *= (W * 0.9) / widest; g.font = font(size); }
-      const top = [tall ? 0.6 : 0.56, tall ? 0.22 : 0.3, tall ? 0.24 : 0.31, tall ? 0.24 : 0.31, tall ? 0.56 : 0.635][sh.chapter] * H;
+      const top = [tall ? 0.6 : 0.56, tall ? 0.22 : 0.3, tall ? 0.21 : 0.245, tall ? 0.24 : 0.31, tall ? 0.56 : 0.635][sh.chapter] * H;
       // letters drift against the picture, which gives the frame its depth
-      const drift = (u - first - 0.5) * W * (centre ? -0.02 : -0.035) + mx * -10;
+      const drift = (u - first - 0.5) * W * (centre ? -0.02 : -0.035);
       let n = 0;
       g.textBaseline = "alphabetic"; g.textAlign = "left";
+      if (part === "words") {
+        const shade = g.createLinearGradient(0, top - size * 1.6, 0, top + lines.length * size);
+        shade.addColorStop(0, "rgba(3,8,20,0)"); shade.addColorStop(0.5, `rgba(3,8,20,${0.42 * ink * reveal})`); shade.addColorStop(1, "rgba(3,8,20,0)");
+        g.fillStyle = shade; g.fillRect(0, top - size * 1.6, W, size * (lines.length + 1.6));
+      }
       if (part === "words") lines.forEach((line, row) => {
         const w = g.measureText(line).width;
         let x = (centre ? (W - w) / 2 : W * 0.07) + drift;
@@ -96,7 +101,6 @@ export function Passage() {
           g.save(); g.globalAlpha = r * ink;
           g.beginPath(); g.rect(x - size * 0.1, y - size, size * 1.3, size * 1.3); g.clip();
           g.fillStyle = lines.length > 1 && row === 1 ? "#8fb2ff" : "#f4f7ff";
-          g.shadowColor = "rgba(3,8,20,.55)"; g.shadowBlur = size * 0.18;
           g.fillText(letter, x, y + (1 - r) * size * 0.75);
           g.restore();
           x += g.measureText(letter).width;
@@ -105,14 +109,14 @@ export function Passage() {
       if (part === "words") return;
       const small = Math.max(tall ? 20 : 13, Math.min(20, W * 0.012));
       g.save(); g.globalAlpha = smooth(reveal * 2 - 1) * ink;
-      g.font = `500 ${small}px "DM Sans", system-ui, sans-serif`; g.fillStyle = "#d9e4ff"; g.shadowColor = "#030814"; g.shadowBlur = 12;
+      g.font = `500 ${small}px "DM Sans", system-ui, sans-serif`; g.fillStyle = "#d9e4ff";
       g.textAlign = centre ? "center" : "left";
       const x = (centre ? W / 2 : W * 0.07) + drift * 0.5;
       let y = top + (lines.length - 1) * size * 0.94 + small * 2.4, text = "";
       if (sh.chapter === 4) {
         // a quiet backing so the line stays readable over the lit tower
         const w = Math.min(W * 0.9, g.measureText(ch.meta).width + small * 2);
-        g.save(); g.shadowBlur = 0; g.fillStyle = "rgba(4,10,26,.72)"; g.beginPath(); g.roundRect(x - w / 2, y - small * 1.35, w, small * 2, small); g.fill(); g.restore();
+        g.save(); g.fillStyle = "rgba(4,10,26,.72)"; g.beginPath(); g.roundRect(x - w / 2, y - small * 1.35, w, small * 2, small); g.fill(); g.restore();
       }
       for (const word of ch.meta.split(" ")) {
         if (text && g.measureText(text + " " + word).width > W * 0.86) { g.fillText(text, x, y); y += small * 1.5; text = word; }
@@ -224,19 +228,18 @@ export function Passage() {
     };
     const wake = () => { if (!raf && !dead) raf = requestAnimationFrame(tick); };
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2, 3840 / Math.max(1, box.offsetWidth));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 2560 / Math.max(1, box.offsetWidth)));
       W = buf.width = c.width = Math.round(box.offsetWidth * dpr); H = buf.height = c.height = Math.round(box.offsetHeight * dpr);
       if (loaded) load();
       ctx.imageSmoothingQuality = b.imageSmoothingQuality = "high";
       at = -1; wake();
     };
-    const move = (e: PointerEvent) => { if (e.pointerType === "mouse" && seen) { mx = e.clientX / window.innerWidth - 0.5; at = Math.max(0, at - 0.0005); wake(); } };
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { if (!still.matches) load(); at = -1; wake(); } }, { rootMargin: "25% 0px" });
     io.observe(s);
     size();
     document.fonts.ready.then(() => { at = -1; wake(); });
-    window.addEventListener("scroll", wake, { passive: true }); window.addEventListener("resize", size); window.addEventListener("pointermove", move, { passive: true });
-    return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("scroll", wake); window.removeEventListener("resize", size); window.removeEventListener("pointermove", move); };
+    window.addEventListener("scroll", wake, { passive: true }); window.addEventListener("resize", size);
+    return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("scroll", wake); window.removeEventListener("resize", size); };
   }, []);
 
   return (

@@ -30,7 +30,7 @@ export function ProjectGallery({ head, children }: { head: React.ReactNode; chil
     // travel runs from the first card centred to the last card centred
     const centre = (c: HTMLElement) => c.offsetLeft + c.offsetWidth / 2;
     const travel = () => centre(cards[cards.length - 1]) - centre(cards[0]);
-    const size = () => { s.style.height = flat.matches ? "" : `${travel() * 0.6 + window.innerHeight}px`; frame(); };
+    const size = () => { s.style.height = flat.matches ? "" : `${travel() * 0.45 + window.innerHeight}px`; frame(); };
     const paint = () => {
       raf = 0;
       if (flat.matches) { t.style.transform = ""; return; }
