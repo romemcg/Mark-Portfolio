@@ -506,6 +506,9 @@ header { view-transition-name: site-header; }
 .ed-arch { position: absolute; left: 50%; bottom: 0; width: min(440px, 44vw); height: 66%; translate: -50% 0; border-radius: 999px 999px 0 0; background: linear-gradient(rgb(var(--accent) / .22), rgb(var(--accent) / .03)); border: 1px solid rgb(var(--accent) / .28); border-bottom: 0; }
 .ed-me { position: absolute; left: 50%; bottom: -2%; height: 84%; width: auto; max-width: none; translate: calc(-50% + var(--x) * 6px) 0; scale: calc(1 + var(--p) * .7); transform-origin: 50% 30%; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); animation: meIn 1.3s .25s cubic-bezier(.2,.7,.1,1) both; }
 @keyframes meIn { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+.ed-me { aspect-ratio: 511 / 1435; }
+.ed-me img, .ed-me canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.ed-me.is-ready img { visibility: hidden; }
 .ed-card { position: absolute; object-fit: cover; aspect-ratio: 3 / 4; border-radius: 10px; box-shadow: 0 30px 50px -24px rgb(3 10 34 / .6); animation: meIn 1.4s .7s cubic-bezier(.2,.7,.1,1) both; }
 .ed-card-a { width: 9vw; left: 13%; top: 16%; rotate: -8deg; filter: blur(1.5px); translate: calc(var(--x) * 28px - var(--p) * 40vw) calc(var(--y) * 20px - var(--p) * 30vh); }
 .ed-card-b { width: 11vw; right: 5%; bottom: 9%; rotate: 7deg; translate: calc(var(--x) * -44px + var(--p) * 40vw) calc(var(--y) * -30px + var(--p) * 20vh); }

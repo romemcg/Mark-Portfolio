@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { identity } from "@/content/data";
 import { useScrollProgress } from "./film/useScrollProgress";
+import { RobotMask } from "./RobotMask";
 import { RingIntro } from "@/components/GalleryStage";
 import { proof } from "@/content/recruiting";
 
@@ -54,7 +55,7 @@ export function Hero() {
             <span className="ed-word ed-word-b">Gomez</span>
             <span className="ed-arch" />
             <img src="/img/mark-night.webp" alt="" className="ed-card ed-card-a" />
-            <img src="/img/mark-cutout.webp" alt="" className="ed-me" />
+            <RobotMask />
             <img src="/img/mark-travel.webp" alt="" className="ed-card ed-card-b" />
           </div>
           {/* eslint-enable @next/next/no-img-element */}
