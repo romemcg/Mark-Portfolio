@@ -37,7 +37,7 @@ export default function Home() {
         <Link href="/career/" className="btn btn-ghost mt-6">The full career timeline <span aria-hidden>→</span></Link>
       </section>
 
-      <ProjectGallery head={<SectionHead eyebrow="Selected work" title="Personal <i>&amp;</i> Professional Projects." />}>
+      <ProjectGallery head={<SectionHead eyebrow="Selected work" title={<>Personal <i>&amp;</i> Professional Projects.</>} />}>
           <div className="mt-6 flex flex-wrap gap-3"><Link href="/projects/" className="btn btn-ghost">All projects <span aria-hidden>→</span></Link><Link href="/lab/" className="btn btn-ghost">Try the interactive demos</Link></div>
         </ProjectGallery>
 

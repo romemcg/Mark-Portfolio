@@ -10,12 +10,12 @@ type Shot = { key: string; n: number; fx: number; chapter: number; front?: P[] }
 const operator: P[] = [[462, 668], [470, 560], [488, 430], [515, 395], [565, 368], [600, 355], [590, 325], [582, 300], [596, 284], [596, 262], [606, 250], [614, 215], [642, 188], [690, 177], [736, 189], [762, 218], [771, 262], [762, 300], [760, 318], [786, 345], [802, 362], [850, 378], [894, 408], [900, 428], [1040, 440], [1052, 484], [1050, 615], [1030, 652], [1030, 668]];
 const tower: P[] = [[506, 720], [506, 650], [516, 620], [516, 560], [528, 545], [532, 505], [534, 470], [556, 448], [562, 425], [574, 408], [578, 388], [582, 410], [588, 420], [590, 444], [606, 462], [608, 498], [624, 508], [626, 566], [640, 580], [642, 720]];
 const shots: Shot[] = [
-  { key: "factory", n: 16, fx: 0.34, chapter: 0 },
-  { key: "circuit", n: 14, fx: 0.5, chapter: 0 },
-  { key: "sensor", n: 10, fx: 0.74, chapter: 1 },
-  { key: "control", n: 8, fx: 0.54, chapter: 2, front: operator },
-  { key: "twin", n: 16, fx: 0.56, chapter: 3 },
-  { key: "city", n: 10, fx: 0.45, chapter: 4, front: tower },
+  { key: "factory", n: 24, fx: 0.34, chapter: 0 },
+  { key: "circuit", n: 24, fx: 0.5, chapter: 0 },
+  { key: "sensor", n: 1, fx: 0.74, chapter: 1 },
+  { key: "control", n: 1, fx: 0.54, chapter: 2, front: operator },
+  { key: "twin", n: 30, fx: 0.56, chapter: 3 },
+  { key: "city", n: 1, fx: 0.45, chapter: 4, front: tower },
 ];
 export const chapters = [
   { words: ["Factory", "floor"], meta: "Electronics manufacturing · Samsung Electro-Mechanics · 2020 to 2023" },
@@ -39,6 +39,8 @@ export function Passage() {
     let frames: HTMLImageElement[][] = [], ink = 1;
 
     const load = () => {
+      const nearby = s.getBoundingClientRect().top < window.innerHeight * 1.25;
+      if (!nearby) return;
       const set = window.innerWidth < window.innerHeight ? "tall" : "wide";
       if (set === loaded) return;
       loaded = set;
@@ -121,15 +123,14 @@ export function Passage() {
     };
 
     const scene = (g: CanvasRenderingContext2D, k: number, u: number, zoomBy = 1, origin?: P) => {
-      const sh = shots[k], local = clamp((u - k + 0.3) / 1.3), f = local * (sh.n - 1), i = Math.floor(f);
+      const sh = shots[k], local = clamp((u - k + 0.3) / 1.3), i = Math.round(local * (sh.n - 1));
       const a = pick(k, i);
       g.fillStyle = "#050b18"; g.fillRect(0, 0, W, H);
       if (!a) return;
       g.save();
       if (origin) { g.translate(origin[0], origin[1]); g.scale(zoomBy, zoomBy); g.translate(-origin[0], -origin[1]); }
-      const r = place(a, 1.03 + local * 0.11);
-      const next = pick(k, Math.min(sh.n - 1, i + 1)), mix = f - i;
-      const picture = () => { g.drawImage(a, r.x, r.y, r.w, r.h); if (next && mix > 0.01) { const al = g.globalAlpha; g.globalAlpha = al * mix; g.drawImage(next, r.x, r.y, r.w, r.h); g.globalAlpha = al; } };
+      const r = place(a, 1 + local * 0.06);
+      const picture = () => { g.drawImage(a, r.x, r.y, r.w, r.h); };
       picture();
       // light falls away behind the words
       if (sh.chapter === 2 || sh.chapter === 4) { g.fillStyle = "rgba(4,10,26,.5)"; g.fillRect(0, 0, W, H); }
@@ -166,11 +167,11 @@ export function Passage() {
       if (k === 3) {
         // into the live screen on the right of the control room
         const r = { x: 0, y: 0, w: W, h: H };
-        const a = pick(3, shots[3].n - 1), f = a ? place(a, 1.14) : r;
+        const a = pick(3, shots[3].n - 1), f = a ? place(a, 1.06) : r;
         const p0 = point(shots[3], [812, 118], f), p1 = point(shots[3], [1216, 345], f);
         const mid: P = [Math.min(W * 0.92, (p0[0] + p1[0]) / 2), (p0[1] + p1[1]) / 2];
         ink = clamp(1 - T * 2.5);
-        scene(ctx, 3, u, 1 + T * T * 1.2, mid);
+        scene(ctx, 3, u, 1 + T * T * 0.12, mid);
         ink = 1;
         scene(b, 4, u);
         const w = Math.min(W * 0.6, p1[0] - p0[0]), h = p1[1] - p0[1], e = T * T;
@@ -179,7 +180,7 @@ export function Passage() {
         return;
       }
       ink = clamp(1 - T * 2.5);
-      scene(ctx, k, u, k === 1 ? 1 + T * 0.9 : 1, k === 1 ? [W / 2, H * 0.45] : undefined);
+      scene(ctx, k, u, k === 1 ? 1 + T * 0.1 : 1, k === 1 ? [W / 2, H * 0.45] : undefined);
       ink = 1;
       scene(b, k + 1, u);
       let mask: CanvasGradient;
@@ -223,9 +224,10 @@ export function Passage() {
     };
     const wake = () => { if (!raf && !dead) raf = requestAnimationFrame(tick); };
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, 3840 / Math.max(1, box.offsetWidth));
       W = buf.width = c.width = Math.round(box.offsetWidth * dpr); H = buf.height = c.height = Math.round(box.offsetHeight * dpr);
       if (loaded) load();
+      ctx.imageSmoothingQuality = b.imageSmoothingQuality = "high";
       at = -1; wake();
     };
     const move = (e: PointerEvent) => { if (e.pointerType === "mouse" && seen) { mx = e.clientX / window.innerWidth - 0.5; at = Math.max(0, at - 0.0005); wake(); } };
@@ -248,7 +250,7 @@ export function Passage() {
         {chapters.map((ch, i) => (
           <li key={ch.meta}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/passage/wide/${["factory", "sensor", "control", "twin", "city"][i]}-4.webp`} alt="" loading="lazy" />
+            <img src={`/passage/wide/${["factory-4", "sensor-0", "control-0", "twin-4", "city-0"][i]}.webp`} alt="" loading="lazy" />
             <h2>{ch.words.join(" ")}</h2>
             <p>{ch.meta}</p>
           </li>
