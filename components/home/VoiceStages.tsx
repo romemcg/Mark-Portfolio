@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useRef, useState, useEffect } from "react";
 import { recommendations } from "@/content/data";
-import { useScrollProgress } from "../film/useScrollProgress";
+import { useAutoProgress } from "../film/useAutoProgress";
 
 /* eslint-disable @next/next/no-img-element */
 // Featured recommendations are the ones with portraits. Quotes are shown in full; the complete list is one link away.
@@ -35,11 +35,11 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
   const [on, setOn] = useState(0);
   // each quote rests for most of its stretch, then the reel moves: two are only ever on screen mid move
   const onP = useCallback((p: number) => {
-    const raw = p * (N - 1), i = Math.floor(raw), f = i + ease(Math.min(1, Math.max(0, (raw - i - 0.3) / 0.4)));
+    const raw = p * (N - 1), i = Math.floor(raw), f = i + ease(Math.min(1, Math.max(0, (raw - i - 0.42) / 0.16)));
     ref.current!.querySelectorAll<HTMLElement>("[data-i]").forEach((el) => el.style.setProperty("--d", (Number(el.dataset.i) - f).toFixed(4)));
     setOn(Math.round(f));
   }, []);
-  useScrollProgress(ref, "pin", onP);
+  const { paused, toggle } = useAutoProgress(ref, (N - 1) * 7, onP);
   // size every quote to the screen it is on, so none is cut off and large screens are not left with small type
   useEffect(() => {
     const fit = () => {
@@ -65,7 +65,7 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
         {loose.map(([src, x, y, w, t, depth], i) => <img key={src} src={`/img/${src}.webp`} alt="" loading="lazy" className={`loose loose-${depth} loose-${i}`} style={{ left: `${x}%`, top: `${y}%`, width: `${w}vw`, ["--t" as string]: `${t}vh` }} />)}
         <div className="wrap reel-head">{head}<p className="reel-count"><b>{String(on + 1).padStart(2, "0")}</b> / {String(N).padStart(2, "0")}</p></div>
         <div className="wrap reel-body">
-          <div className="reel-words">
+          <div className="reel-words" data-hold>
             {featured.map((r, i) => {
               const mark = logo(r.org);
               return (
@@ -78,7 +78,7 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
             })}
           </div>
         </div>
-        <p className="reel-all"><Link href="/about/#recommendations">See all {recommendations.length} on one page</Link></p>
+        <p className="reel-all"><button type="button" className="auto-btn" onClick={toggle} aria-pressed={paused}>{paused ? "Play" : "Pause"}</button><Link href="/about/#recommendations">See all {recommendations.length} on one page</Link></p>
       </div>
     </section>
   );

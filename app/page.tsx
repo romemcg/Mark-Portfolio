@@ -12,10 +12,13 @@ import { PlatformStack } from "@/components/home/PlatformStack";
 import { Showcase } from "@/components/home/Showcase";
 import { ExperienceMap } from "@/components/home/ExperienceMap";
 import { TalkCta } from "@/components/TalkCta";
-import { ProjectGallery } from "@/components/film/ProjectGallery";
+import { ProjectStack } from "@/components/showcase/ProjectStack";
+import { RotatingClaim, ParticleLines } from "@/components/showcase/Kinetic";
 import { Signature } from "@/components/film/Signature";
 import { VoiceStages } from "@/components/home/VoiceStages";
 import { PhotoFan } from "@/components/home/PhotoFan";
+
+const closing: [string, string] = ["Shipping is the start.", "The work counts when people use it."];
 
 // One narrative: introduction, journey, expertise, evidence, what I build, trust, connection.
 export default function Home() {
@@ -23,6 +26,7 @@ export default function Home() {
     <>
       <Hero />
       <CompanyDrum />
+      <RotatingClaim />
 
       <section className="wrap sec">
         <SectionHead eyebrow="Journey" title="Engineering first. Product ever since." lead="From electronics manufacturing in the Philippines to IoT, digital twin and smart city platforms in the Gulf." />
@@ -31,9 +35,11 @@ export default function Home() {
         <Link href="/career/" className="btn btn-ghost mt-6">The full career timeline <span aria-hidden>→</span></Link>
       </section>
 
-      <ProjectGallery head={<SectionHead eyebrow="Selected work" title={<>Personal <i>&amp;</i> Professional Projects.</>} />}>
-          <div className="mt-6 flex flex-wrap gap-3"><Link href="/projects/" className="btn btn-ghost">All projects <span aria-hidden>→</span></Link><Link href="/lab/" className="btn btn-ghost">Try the interactive demos</Link></div>
-        </ProjectGallery>
+      <section className="wrap sec">
+        <SectionHead eyebrow="Selected work" title="Personal & Professional Projects." />
+        <ProjectStack />
+        <div className="mt-8 flex flex-wrap gap-3"><Link href="/projects/" className="btn btn-ghost">All projects <span aria-hidden>→</span></Link><Link href="/lab/" className="btn btn-ghost">Try the interactive demos</Link></div>
+      </section>
 
       <section>
         <VoiceStages head={<SectionHead eyebrow="Voices" title="What people who worked with me say." />} />
@@ -48,7 +54,7 @@ export default function Home() {
         <PlatformStack />
       </section>
 
-      <Statement text="Shipping is the start. The work counts when people use it." accent={4} />
+      <ParticleLines lines={closing} />
 
       <section className="wrap sec">
         <SectionHead eyebrow="Evidence" title="Adoption, not launch, is the finish line." lead="What changed in each role. Pick a chapter." />

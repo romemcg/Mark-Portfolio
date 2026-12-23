@@ -1,21 +1,23 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cue } from "@/lib/audio";
 
 // "Factory floor to smart cities": a short scroll driven film of how the work moved. Footage is illustrative
-// stock from the supplied Connected Intelligence film, not from any employer. Scroll back and it runs backwards.
+// stock from the supplied Connected Intelligence film, not from any employer. It plays by itself; scrolling moves it faster, or back.
 type P = [number, number];
-type Shot = { key: string; n: number; fx: number; chapter: number; front?: P[] };
+type Pic = HTMLImageElement | HTMLVideoElement;
+const sizeOf = (m: Pic) => (m instanceof HTMLVideoElement ? [m.videoWidth, m.videoHeight] : [m.naturalWidth, m.naturalHeight]);
+type Shot = { key: string; moves?: boolean; fx: number; chapter: number; front?: P[] };
 // outlines traced on a 1280 x 720 frame: what stands in front of the lettering
 const operator: P[] = [[462, 668], [470, 560], [488, 430], [515, 395], [565, 368], [600, 355], [590, 325], [582, 300], [596, 284], [596, 262], [606, 250], [614, 215], [642, 188], [690, 177], [736, 189], [762, 218], [771, 262], [762, 300], [760, 318], [786, 345], [802, 362], [850, 378], [894, 408], [900, 428], [1040, 440], [1052, 484], [1050, 615], [1030, 652], [1030, 668]];
 const tower: P[] = [[506, 720], [506, 650], [516, 620], [516, 560], [528, 545], [532, 505], [534, 470], [556, 448], [562, 425], [574, 408], [578, 388], [582, 410], [588, 420], [590, 444], [606, 462], [608, 498], [624, 508], [626, 566], [640, 580], [642, 720]];
 const shots: Shot[] = [
-  { key: "factory", n: 24, fx: 0.34, chapter: 0 },
-  { key: "circuit", n: 24, fx: 0.5, chapter: 0 },
-  { key: "sensor", n: 1, fx: 0.74, chapter: 1 },
-  { key: "control", n: 1, fx: 0.54, chapter: 2, front: operator },
-  { key: "twin", n: 30, fx: 0.56, chapter: 3 },
-  { key: "city", n: 1, fx: 0.45, chapter: 4, front: tower },
+  { key: "factory", moves: true, fx: 0.34, chapter: 0 },
+  { key: "circuit", moves: true, fx: 0.5, chapter: 0 },
+  { key: "sensor", fx: 0.74, chapter: 1 },
+  { key: "control", fx: 0.54, chapter: 2, front: operator },
+  { key: "twin", moves: true, fx: 0.56, chapter: 3 },
+  { key: "city", fx: 0.45, chapter: 4, front: tower },
 ];
 export const chapters = [
   { words: ["Factory", "floor"], meta: "Electronics manufacturing · Samsung Electro-Mechanics · 2020 to 2023" },
@@ -29,6 +31,9 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (v: number) => { const x = clamp(v); return x * x * (3 - 2 * x); };
 
 export function Passage() {
+  const [paused, setPaused] = useState(false);
+  const stop = useRef(false);
+  stop.current = paused;
   const ref = useRef<HTMLElement>(null), pin = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -36,7 +41,7 @@ export function Passage() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 560px)");
     const buf = document.createElement("canvas"), b = buf.getContext("2d")!;
     let W = 0, H = 0, raf = 0, at = -1, chapter = -1, dead = false, seen = false, loaded = "";
-    let frames: HTMLImageElement[][] = [], ink = 1;
+    let stills: HTMLImageElement[] = [], films: (HTMLVideoElement | null)[] = [], ink = 1, last = 0, drawn = 0, clock = -1, was = 0;
 
     const load = () => {
       const nearby = s.getBoundingClientRect().top < window.innerHeight * 1.25;
@@ -44,17 +49,31 @@ export function Passage() {
       const set = window.innerWidth < window.innerHeight ? "tall" : "wide";
       if (set === loaded) return;
       loaded = set;
-      frames = shots.map((sh) => Array.from({ length: sh.n }, () => new Image()));
-      const get = (k: number, i: number) => { const im = frames[k][i]; im.src = `/passage/${set}/${shots[k].key}-${i}.webp`; im.decode().then(() => { at = -1; wake(); }, () => {}); };
-      // the middle of each shot first, so the story reads while the rest arrives
-      shots.forEach((sh, k) => get(k, sh.n >> 1));
-      shots.forEach((sh, k) => { for (let i = 0; i < sh.n; i++) if (i !== sh.n >> 1) get(k, i); });
+      stills = shots.map((sh) => { const im = new Image(); im.src = `/passage/${set}/${sh.key}.webp`; im.decode().then(() => { at = -1; wake(); }, () => {}); return im; });
+      films.forEach((v) => v?.remove());
+      films = shots.map((sh) => {
+        if (!sh.moves) return null;
+        const v = document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.className = "passage-film"; v.setAttribute("aria-hidden", "true");
+        for (const [ext, type] of [["mp4", "video/mp4"], ["webm", "video/webm"]]) {
+          const src = document.createElement("source"); src.src = `/passage/${set}/${sh.key}.${ext}`; src.type = type; v.appendChild(src);
+        }
+        box.appendChild(v);
+        return v;
+      });
     };
+    // only the pictures on screen are decoding
+    const run = (live: number[]) => films.forEach((v, k) => {
+      if (!v) return;
+      if (live.includes(k)) { if (v.paused) v.play().catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
 
     // where a frame lands on the canvas, with a slow push in
-    const place = (im: HTMLImageElement, zoom: number) => {
-      const k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * zoom;
-      const w = im.naturalWidth * k, h = im.naturalHeight * k;
+    const place = (im: Pic, zoom: number) => {
+      const [iw, ih] = sizeOf(im);
+      const k = Math.max(W / iw, H / ih) * zoom;
+      const w = iw * k, h = ih * k;
       return { x: (W - w) / 2, y: (H - h) / 2, w, h };
     };
     // a point of the original footage, in the same space as the frame in use
@@ -63,11 +82,11 @@ export function Passage() {
       if (loaded === "tall") { const x0 = Math.max(0, Math.min(1312, sh.fx * 1920 - 304)); u = (u * 1920 - x0) / 608; }
       return [r.x + u * r.w, r.y + (py / 720) * r.h];
     };
-    const pick = (k: number, i: number) => {
-      const set = frames[k];
-      if (set[i].complete && set[i].naturalWidth) return set[i];
-      const mid = set[shots[k].n >> 1];
-      return mid.complete && mid.naturalWidth ? mid : null;
+    const pick = (k: number): Pic | null => {
+      const v = films[k];
+      if (v && v.readyState >= 2) return v;
+      const im = stills[k];
+      return im && im.complete && im.naturalWidth ? im : null;
     };
 
     const title = (g: CanvasRenderingContext2D, k: number, u: number, part: "words" | "meta") => {
@@ -127,8 +146,8 @@ export function Passage() {
     };
 
     const scene = (g: CanvasRenderingContext2D, k: number, u: number, zoomBy = 1, origin?: P) => {
-      const sh = shots[k], local = clamp((u - k + 0.3) / 1.3), i = Math.round(local * (sh.n - 1));
-      const a = pick(k, i);
+      const sh = shots[k], local = clamp((u - k + 0.3) / 1.3);
+      const a = pick(k);
       g.fillStyle = "#050b18"; g.fillRect(0, 0, W, H);
       if (!a) return;
       g.save();
@@ -171,7 +190,7 @@ export function Passage() {
       if (k === 3) {
         // into the live screen on the right of the control room
         const r = { x: 0, y: 0, w: W, h: H };
-        const a = pick(3, shots[3].n - 1), f = a ? place(a, 1.06) : r;
+        const a = pick(3), f = a ? place(a, 1.06) : r;
         const p0 = point(shots[3], [812, 118], f), p1 = point(shots[3], [1216, 345], f);
         const mid: P = [Math.min(W * 0.92, (p0[0] + p1[0]) / 2), (p0[1] + p1[1]) / 2];
         ink = clamp(1 - T * 2.5);
@@ -206,46 +225,55 @@ export function Passage() {
     const paint = (p: number) => {
       const u = p * N, k = Math.min(N - 1, Math.floor(u)), T = k < N - 1 ? smooth((u - k - 0.68) / 0.32) : 0;
       if (T > 0) cut(k, u, T); else scene(ctx, k, u);
-      const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.6);
-      v.addColorStop(0, "rgba(3,8,20,0)"); v.addColorStop(1, "rgba(3,8,20,.6)");
-      ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+      run(T > 0 ? [k, k + 1] : [k]);
       const now = shots[T > 0.5 ? k + 1 : k].chapter;
       if (now !== chapter) { if (chapter >= 0) cue("chapter", now); chapter = now; }
     };
 
-    const tick = () => {
+    const tick = (time: number) => {
       raf = 0;
-      if (dead || !seen || still.matches) return;
+      if (dead || !seen || still.matches) { run([]); return; }
       const rect = s.getBoundingClientRect();
       // the window opens to full screen as the section arrives
       const enter = smooth(1 - rect.top / window.innerHeight);
       box.style.clipPath = enter < 1 ? `inset(0 ${(1 - enter) * 9}% round ${(1 - enter) * 36}px)` : "";
       const goal = clamp(-rect.top / Math.max(1, rect.height - window.innerHeight));
-      const next = at < 0 ? goal : at + (goal - at) * 0.2;
-      const settled = Math.abs(goal - next) < 0.0004;
-      if (next !== at) { at = settled ? goal : next; paint(at); }
-      if (!settled) wake();
+      // eased by elapsed time, so it feels the same at 60 or 120 frames a second
+      const dt = Math.min(64, time - last || 16);
+      last = time;
+      // it plays by itself; scrolling adds to the clock, so scrolling is quicker and scrolling back rewinds
+      if (clock < 0) clock = goal; else clock += goal - was;
+      was = goal;
+      if (!stop.current && rect.top < window.innerHeight * 0.25 && rect.bottom > window.innerHeight * 0.75) clock += dt / 17000;
+      clock = clamp(clock);
+      let next = at < 0 ? clock : at + (clock - at) * (1 - Math.exp(-dt / 70));
+      if (Math.abs(clock - next) < 0.0004) next = clock;
+      // every frame while scrolling; at rest only as often as the footage changes
+      if (next !== at || time - drawn >= 30) { at = next; drawn = time; paint(at); }
+      wake();
     };
     const wake = () => { if (!raf && !dead) raf = requestAnimationFrame(tick); };
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 2560 / Math.max(1, box.offsetWidth)));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 1920 / Math.max(1, box.offsetWidth)));
       W = buf.width = c.width = Math.round(box.offsetWidth * dpr); H = buf.height = c.height = Math.round(box.offsetHeight * dpr);
       if (loaded) load();
       ctx.imageSmoothingQuality = b.imageSmoothingQuality = "high";
       at = -1; wake();
     };
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { if (!still.matches) load(); at = -1; wake(); } }, { rootMargin: "25% 0px" });
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { if (!still.matches) load(); at = -1; wake(); } else { run([]); clock = -1; at = -1; } }, { rootMargin: "25% 0px" });
     io.observe(s);
     size();
     document.fonts.ready.then(() => { at = -1; wake(); });
-    window.addEventListener("scroll", wake, { passive: true }); window.addEventListener("resize", size);
-    return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("scroll", wake); window.removeEventListener("resize", size); };
+    window.addEventListener("resize", size);
+    return () => { dead = true; run([]); films.forEach((v) => v?.remove()); cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", size); };
   }, []);
 
   return (
     <section ref={ref} className="passage night" aria-label="From the factory floor to smart cities">
       <div ref={pin} className="passage-pin">
         <canvas ref={canvas} aria-hidden />
+        <div className="passage-vignette" aria-hidden />
+        <button type="button" className="auto-btn passage-pause" onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? "Play" : "Pause"}</button>
         <p className="passage-note">Illustrative stock footage</p>
       </div>
       {/* the same story as text for screen readers, and as still pictures when motion is reduced */}
@@ -253,7 +281,7 @@ export function Passage() {
         {chapters.map((ch, i) => (
           <li key={ch.meta}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/passage/wide/${["factory-4", "sensor-0", "control-0", "twin-4", "city-0"][i]}.webp`} alt="" loading="lazy" />
+            <img src={`/passage/wide/${["factory", "sensor", "control", "twin", "city"][i]}.webp`} alt="" loading="lazy" />
             <h2>{ch.words.join(" ")}</h2>
             <p>{ch.meta}</p>
           </li>
