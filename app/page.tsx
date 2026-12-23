@@ -11,6 +11,7 @@ import { ExperienceMap } from "@/components/home/ExperienceMap";
 import { TalkCta } from "@/components/TalkCta";
 import { StoryTrack } from "@/components/home/StoryTrack";
 import { VoiceStages } from "@/components/home/VoiceStages";
+import { PhotoFan } from "@/components/home/PhotoFan";
 
 // One narrative: introduction, journey, expertise, evidence, what I build, trust, connection.
 export default function Home() {
@@ -52,6 +53,7 @@ export default function Home() {
       </section>
 
       <div className="sec"><AudienceNav on="" /></div>
+      <PhotoFan />
       <TalkCta />
     </>
   );
