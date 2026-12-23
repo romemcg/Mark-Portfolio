@@ -806,7 +806,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 
 /* ---------- logos, viewer, signature ---------- */
 .drum-caption a img { display: block; height: 22px; max-width: 110px; object-fit: contain; margin: 0 auto .4rem; opacity: .9; }
-.signature em { font-style: inherit; display: inline-block; translate: 0 calc(clamp(0, 1 - (var(--p, 1) * 6 - .5 - var(--c) * .13), 1) * 105%); }
+.signature em { font-style: inherit; display: inline-block; translate: 0 calc(clamp(0, 1 - (var(--p, 1) * 16 - 1.5 - var(--c) * .13), 1) * 105%); }
 .signature span { overflow: clip; overflow-clip-margin: .12em; }
 
 /* ---------- phones: projects are swiped sideways ---------- */

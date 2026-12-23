@@ -21,7 +21,7 @@ export function SoundControl() {
     }), { rootMargin: "-45% 0px -45% 0px" });
     document.querySelectorAll("main section").forEach((el) => io.observe(el));
     // the closing name sits at the very bottom and never reaches mid-screen, so it has its own watcher
-    const end = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && cue("close")), { threshold: 0.6 });
+    const end = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && cue("close")), { threshold: 0.2 });
     document.querySelectorAll("main [data-cue='close']").forEach((el) => end.observe(el));
     return () => { io.disconnect(); end.disconnect(); };
   }, [path]);
