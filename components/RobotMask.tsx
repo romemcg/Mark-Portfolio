@@ -28,7 +28,7 @@ export function RobotMask() {
 
     const draw = (now: number) => {
       raf = 0;
-      const dt = Math.min(48, now - (last || now - 16)); last = now;
+      const dt = Math.min(250, now - (last || now - 16)); last = now;
       // the plates trail a little behind the cursor, which gives the movement weight
       const k = reduce ? 1 : 1 - Math.exp(-dt / 70);
       pointer.ex += (pointer.x - pointer.ex) * k; pointer.ey += (pointer.y - pointer.ey) * k;

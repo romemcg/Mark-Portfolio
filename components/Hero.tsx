@@ -54,9 +54,7 @@ export function Hero() {
             <span className="ed-word ed-word-a">Mark</span>
             <span className="ed-word ed-word-b">Gomez</span>
             <span className="ed-arch" />
-            <img src="/img/mark-night.webp" alt="" className="ed-card ed-card-a" />
             <RobotMask />
-            <img src="/img/mark-travel.webp" alt="" className="ed-card ed-card-b" />
           </div>
           {/* eslint-enable @next/next/no-img-element */}
           <div className="wrap ed-copy">
