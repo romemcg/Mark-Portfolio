@@ -121,7 +121,7 @@ export function createTwin(canvas: HTMLCanvasElement, quality?: Quality): Twin {
   const target = new THREE.Vector3(0, 16, 0);
   let camDist = 900;
   const par = { x: 0, y: 0 }; // damped parallax
-  let W = 1, H = 1, pr = Math.min(window.devicePixelRatio || 1, q.maxPR);
+  let W = 1, H = 1, pr = Math.min(window.devicePixelRatio || 1, q.maxPR, 1.25);
 
   const frame = () => {
     camDist = (H / q.ppu) / (2 * Math.tan((FOV * Math.PI) / 360));

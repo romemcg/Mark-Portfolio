@@ -22,6 +22,14 @@ export function WelcomeAudio() {
     return () => { clearTimeout(t); window.removeEventListener("intro-done", reveal); };
   }, [path]);
 
+  // resolve the welcome near entry: once the reader scrolls on, the card gets out of the way
+  useEffect(() => {
+    if (!show || playing) return;
+    const away = () => { if (window.scrollY > window.innerHeight * 0.6) setShow(false); };
+    window.addEventListener("scroll", away, { passive: true });
+    return () => window.removeEventListener("scroll", away);
+  }, [show, playing]);
+
   useEffect(() => { if (playing) try { localStorage.setItem(KEY, "1"); } catch {} }, [playing]);
   useEffect(() => () => welcome.stop(), []);
 
@@ -29,7 +37,7 @@ export function WelcomeAudio() {
   if (!show && !playing) return null;
   if (path !== "/") return null;
   return (
-    <div role="region" aria-label="Welcome message" className="fixed bottom-24 left-4 z-40 max-w-[300px] rounded-2xl border border-line bg-card/95 p-4 text-ink shadow-xl backdrop-blur md:bottom-6 md:left-6">
+    <div role="region" aria-label="Welcome message" className="welcome-card fixed bottom-24 left-4 z-40 max-w-[300px] rounded-2xl border border-line bg-card/95 p-4 text-ink shadow-xl backdrop-blur md:bottom-6 md:left-6">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-medium">{playing ? "Welcome to my portfolio" : "Want a 20 second welcome?"}</p>
         <button onClick={close} aria-label="Dismiss welcome" className="-mr-1 -mt-1 rounded-md px-1.5 text-lg leading-none opacity-60 hover:opacity-100">×</button>

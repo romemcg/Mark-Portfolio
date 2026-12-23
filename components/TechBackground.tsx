@@ -27,7 +27,7 @@ export function TechBackground() {
     const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
     const eligible = webgl && !nav.connection?.saveData && (nav.deviceMemory ?? 8) >= 2;
     let twin: Twin | null = null, twinState: "idle" | "loading" | "ready" | "failed" = eligible ? "idle" : "failed";
-    let disposed = false, idleHandle = 0;
+    let disposed = false, lastTwin = 0, scrolled = -1e9;
     // soft environment anchored to the current page hero; fades out as the hero scrolls away
     let hero: HTMLElement | null = null;
     const ambient = () => {
@@ -56,7 +56,7 @@ export function TechBackground() {
     gl.addEventListener("webglcontextlost", onGlLost);
 
     const reveal = reduce ? null : createReveal({
-      // touch devices build the scene on the first touch; desktops prepare it while idle (below)
+      // the scene is built on the first mouse move or touch
       onActivate: () => { if (twinState === "idle") void loadTwin(); },
     });
     const ink = reduce ? null : createInk();
@@ -113,22 +113,32 @@ export function TechBackground() {
         g.addColorStop(0, `rgb(${rgb} / 0.14)`); g.addColorStop(1, `rgb(${rgb} / 0)`);
         ctx.fillStyle = g; ctx.fillRect(m.x - R, m.y - R, R * 2, R * 2);
       }
-      if (twin) { ink?.update(twin); twin.render(m as Parameters<Twin["render"]>[0], t, ambient()); }
+      // while the page moves the city is left as it is and only faded, which costs the browser next to nothing
+      if (twin && t - scrolled < 160) gl.style.opacity = String(ambient().k);
+      else if (twin && t - lastTwin >= 32) { lastTwin = t; gl.style.opacity = "1"; ink?.update(twin); twin.render(m as Parameters<Twin["render"]>[0], t, ambient()); }
     };
-    const loop = (t: number) => { if (!document.hidden) draw(t); raf = requestAnimationFrame(loop); };
+    // Smoothness: draw at half rate unless the pointer is exploring, hold still while the page is moving,
+    // and stop altogether while a full-screen scene covers the background.
+    let lastDraw = 0;
+    const onScroll = () => { scrolled = performance.now(); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const covered = () => Array.from(document.querySelectorAll(".passage, .city, .film, .gallery, .night")).some((el) => { const r = el.getBoundingClientRect(); return r.top <= 1 && r.bottom >= h - 1; });
+    const loop = (t: number) => {
+      raf = requestAnimationFrame(loop);
+      const exploring = m.x > -999;
+      const gap = exploring ? 0 : t - scrolled < 160 ? 100 : 31;
+      if (document.hidden || t - lastDraw < gap || covered()) return;
+      lastDraw = t; draw(t);
+    };
     readColor(); resize();
     const mo = new MutationObserver(() => { readColor(); twin?.setTheme(); if (reduce) draw(0); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     window.addEventListener("resize", resize);
     if (reduce) { draw(0); } else {
       raf = requestAnimationFrame(loop);
-      // desktop: build the scene once the page is idle so the first reveal is instant (touch builds on first touch)
-      if (eligible && (nav.deviceMemory ?? 8) >= 4) {
-        const start = () => { idleHandle = window.setTimeout(() => { if ("requestIdleCallback" in window) (window as Window).requestIdleCallback(() => void loadTwin(), { timeout: 4000 }); else void loadTwin(); }, 1800); };
-        if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
-      }
+      // the city is built the first time someone explores with a mouse or finger, so loading the page never waits for it
     }
     return () => {
-      disposed = true; cancelAnimationFrame(raf); window.clearTimeout(idleHandle); mo.disconnect();
+      disposed = true; window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); mo.disconnect();
       window.removeEventListener("resize", resize); reveal?.dispose(); ink?.dispose();
       gl.removeEventListener("webglcontextlost", onGlLost); twin?.dispose(); twin = null;
     };

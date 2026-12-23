@@ -542,10 +542,8 @@ export const projects: Project[] = [
     approach: ["Owned the lifecycle from concept to market deployment.", "Improved onboarding and product market fit using operational and product data.", "Ran structured QA and cross functional testing."],
     results: ["About 15% platform adoption growth and acceptance above 95% across documented UAT scenarios (reported figure)."],
     gallery: [
-      { src: "/img/projects/masdar.webp", alt: "Masdar City smart city solutions", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
-      { src: "/img/projects/equestrian.webp", alt: "Abu Dhabi Equestrian Club", caption: "Abu Dhabi Equestrian Club: environmental monitoring." },
-      { src: "/img/projects/golf.webp", alt: "Emirates Golf Club", caption: "Emirates Golf Club: environmental monitoring and asset tracking." },
-      { src: "/img/projects/ghurair.webp", alt: "Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
+      { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Masdar_City_in_March_2022_01.jpg/1920px-Masdar_City_in_March_2022_01.jpg", alt: "Masdar City, Abu Dhabi, at night", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
+      { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Dining_District%2C_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg/1920px-Dining_District%2C_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg", alt: "Dining District at Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
     ],
     viz: "fleet",
   },
@@ -639,7 +637,6 @@ export const projects: Project[] = [
     problem: "Conditions in and around equestrian facilities affect the comfort and welfare of animals and people, and teams that check them by hand react late.",
     users: "Facility and operations teams responsible for stables, arenas and public areas.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/equestrian.webp", alt: "Abu Dhabi Equestrian Club", caption: "Abu Dhabi Equestrian Club: Environmental Monitoring." }],
   },
   {
     slug: "emirates-golf-club",
@@ -652,7 +649,6 @@ export const projects: Project[] = [
     problem: "A large site with many assets and changing conditions is hard to supervise without live data, and equipment is easy to lose track of.",
     users: "Grounds, facilities and operations teams.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/golf.webp", alt: "Emirates Golf Club", caption: "Emirates Golf Club: Environmental Monitoring and Asset Tracking." }],
   },
   {
     slug: "masdar-city",
@@ -665,7 +661,6 @@ export const projects: Project[] = [
     problem: "A district built around sustainability needs measured data on conditions and on how spaces are used, so that decisions about energy, comfort and space rest on evidence.",
     users: "City district operators, facility managers and sustainability teams.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/masdar.webp", alt: "Masdar City", caption: "Masdar City: Smart City Solutions, Environmental Monitoring and Occupancy Tracking." }],
   },
   {
     slug: "al-ghurair-centre",
@@ -678,7 +673,6 @@ export const projects: Project[] = [
     problem: "Large public buildings need to keep conditions comfortable and equipment accounted for, and managing both manually does not scale.",
     users: "Building and facilities management teams.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/ghurair.webp", alt: "Al Ghurair Centre", caption: "Al Ghurair Centre: Environmental Monitoring and Asset Tracking." }],
   },
   {
     slug: "al-wasl-residence",
@@ -691,7 +685,6 @@ export const projects: Project[] = [
     problem: "Residential communities benefit from a shared view of conditions and building systems, so management can respond before residents notice a problem.",
     users: "Community management teams and residents.",
     role: "Part of the Disrupt-X product team delivering IoT SaaS platforms. Project level detail is kept high level because it is client work.",
-    gallery: [{ src: "/img/projects/alwasl.webp", alt: "Al Wasl Residence", caption: "Al Wasl Residence: Smart City Solutions and Environmental Monitoring." }],
   },
   {
     slug: "arte-creative-hub",
@@ -825,7 +818,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "personal-execution-system",
-    title: "Turning a long plan into today\u2019s three tasks",
+    title: "From a long term plan to three tasks for today",
     category: "Personal Experiments and Product Discovery",
     context: "LIFE OS, personal project, 2026.",
     blurb: "A private planning app that fits ranked tasks into the capacity I have today, and says plainly what it has and has not proven.",
@@ -1080,16 +1073,18 @@ export const recruiter = {
 export const recruiterSummary =
   "Technical Product Manager with nearly six years across electronics manufacturing, IoT SaaS, smart city programmes and AIoT platforms in the Philippines and the UAE. Builds AI products end to end, from LLM features with guardrails that keep outputs grounded in verified data to scheduled AI agents. Licensed Electronics Engineer, MBA with Distinction, CSPO. Strongest at platform product ownership, technical documentation, multi vendor delivery and turning stakeholder needs into shippable scope.";
 
-export type Rec = { name: string; role: string; org: string; quote: string };
+export type Rec = { name: string; role: string; org: string; quote: string; photo?: string };
 export const recommendations: Rec[] = [
   {
     "name": "Tony Pagliocco",
+    "photo": "/img/people/tony-pagliocco.webp",
     "role": "Associate Director, Product Management",
     "org": "Aldar Properties PJSC",
     "quote": "Mark’s contributions to our Smart City IoT team were exceptional from day one. He brought both practical and forward-thinking expertise, quickly becoming indispensable to our agile delivery teams. His attention to detail, commitment to quality, and constant drive to learn set him apart. What impressed me most was his ability to combine technical depth with human empathy, earning respect, elevating those around him, and driving true innovation."
   },
   {
     "name": "Salah Berkane",
+    "photo": "/img/people/salah-berkane.webp",
     "role": "IoT Director",
     "org": "Tadoom Oman",
     "quote": "Mark has a deep understanding of IoT technologies and consistently demonstrates a strong problem-solving ability. He always approaches challenges with a positive attitude and is always willing to go the extra mile to ensure our satisfaction. His collaborative mindset and willingness to share knowledge helped us a lot as well."
@@ -1102,12 +1097,14 @@ export const recommendations: Rec[] = [
   },
   {
     "name": "Muhammad Uzair Akhtar",
+    "photo": "/img/people/muhammad-uzair-akhtar.webp",
     "role": "Product Specialist",
     "org": "DynaSys Network Pakistan",
     "quote": "Mark is a great professional with extensive knowledge of IoT. I had the pleasure of being trained by him on the importance of having a marketplace and a CMS for the success of any IoT Platform."
   },
   {
     "name": "Ronnie Francisco",
+    "photo": "/img/people/ronnie-francisco.webp",
     "role": "Technical Supervisor",
     "org": "ABM Olayan Saudi Arabia",
     "quote": "He has consistently impressed me with his expertise as an IoT Product Manager. His deep understanding of IoT technologies, combined with his ability to manage complex projects, sets him apart in the industry. Mark has an exceptional talent for collaborating across teams, solving challenges, and driving innovation. I’ve seen firsthand how his leadership and strategic thinking have contributed to the success of key projects."
@@ -1126,18 +1123,21 @@ export const recommendations: Rec[] = [
   },
   {
     "name": "Kuhan Jaganathan",
+    "photo": "/img/people/kuhan-jaganathan.webp",
     "role": "Product Manager",
     "org": "Disrupt-X",
     "quote": "Mark has been an invaluable member that has constantly prioritises self improvement. His efforts in product development has been of great value as he has the ability to concisely deliver large scale ideas. Never walking away from a task, he has supported numerous developments. With excellent documentation skills, he has elevated collaboration across the teams and clients. Great experience working with him."
   },
   {
     "name": "George Ding",
+    "photo": "/img/people/george-ding.webp",
     "role": "VP of Delivery, Partnership, Operations",
     "org": "Terminus Group",
     "quote": "Mark is a hard working and reliable member, while working as product & presales manager in my team. He is very responsible for any work assigned to him, which usually requires multi-tasking and quick learning capabilities. He demonstrated a very proactive attitude and willingness to take extra effort to deliver quality results. He attended to details to produce thoroughly analyzed and well structured documentations for product requirement specs. He was able to contribute to major opportunities with real estate and municipality customers in UAE, for solutions in the domains of AIoT, smart-city, digital-twin and smart home/building devices."
   },
   {
     "name": "Numan Al Omary",
+    "photo": "/img/people/numan-al-omary.webp",
     "role": "Senior Commercial, Sales and Transformation Leader",
     "org": "",
     "quote": "Mark has been great to work with. He's highly collaborative, quickly understands customer requirements, and does an excellent job turning them into practical solutions. He has a keen attention to detail, builds clear and professional customer and product presentations, and explains complex technical concepts in a simple, engaging way. Always willing to support the team, Mark is a real asset to any organization."

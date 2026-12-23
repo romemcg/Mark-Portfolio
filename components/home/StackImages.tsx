@@ -22,19 +22,21 @@ export default function StackImages({ on, open, onPick, onHover, part }: { part:
     <div className="relative mx-auto w-full max-w-[680px]" style={{ aspectRatio: `${ASPECT}` }} aria-live="polite">
       {SRC.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={src} src={src} alt={on === i ? ALT[i] : ""} aria-hidden={on !== i} draggable={false} className="absolute inset-0 h-full w-full select-none object-contain transition-all duration-500"
+        <img key={src} src={src} alt={on === i ? ALT[i] : ""} aria-hidden={on !== i} loading="lazy" draggable={false} className="absolute inset-0 h-full w-full select-none object-contain transition-all duration-500"
           style={{ opacity: on === i ? 1 : 0, transform: on === i ? "none" : "translateY(3%) scale(.97)" }} />
       ))}
     </div>
   );
   return (
-    <div className="relative mx-auto w-full max-w-[260px]" style={{ aspectRatio: `${ASPECT} / ${total}` }}>
+    // the outer box keeps the fully opened height, so pulling the layers apart never moves the page
+    <div className="mx-auto flex w-full max-w-[260px] items-center" style={{ aspectRatio: `${ASPECT} / ${1 + (n - 1) * 0.44}` }}>
+    <div className="relative w-full" style={{ aspectRatio: `${ASPECT} / ${total}` }}>
       {SRC.map((src, i) => {
         const lift = on === i ? -3 : hov === i ? -1.5 : 0;
         return (
           <div key={src} className="absolute left-0 w-full" style={{ top: `${((n - 1 - i) * g / total) * 100}%`, height: `${100 / total}%`, zIndex: i }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={ALT[i]} draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain transition-[opacity,transform,filter] duration-500"
+            <img src={src} alt={ALT[i]} loading="lazy" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain transition-[opacity,transform,filter] duration-500"
               style={{ opacity: on === i ? 1 : 0.55, transform: `translateY(${lift}%)`, filter: on === i ? "none" : "saturate(.8)" }} />
             <button type="button" aria-label={`Select layer ${i + 1}`} onClick={() => onPick(i)}
               onMouseEnter={() => { setHov(i); onHover(); }} onMouseLeave={() => setHov(-1)} onFocus={() => setHov(i)} onBlur={() => setHov(-1)}
@@ -42,6 +44,7 @@ export default function StackImages({ on, open, onPick, onHover, part }: { part:
           </div>
         );
       })}
+    </div>
     </div>
   );
 }
