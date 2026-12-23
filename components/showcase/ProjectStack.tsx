@@ -37,7 +37,7 @@ export function ProjectStack({ type = "All" }: { type?: string }) {
                 <p>{p.blurb}</p>
                 <span className="btn btn-accent">View project <span aria-hidden>→</span></span>
               </div>
-              <figure><img src={v.src} alt={v.alt} loading={i ? "lazy" : "eager"} decoding="async" /><figcaption>{v.note}</figcaption></figure>
+              <figure className="smoke"><img src={v.src} alt={v.alt} loading={i ? "lazy" : "eager"} decoding="async" /><figcaption>{v.note}</figcaption></figure>
             </Link>
           </li>
         );

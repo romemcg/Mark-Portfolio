@@ -244,7 +244,7 @@ export function Passage() {
       // it plays by itself; scrolling adds to the clock, so scrolling is quicker and scrolling back rewinds
       if (clock < 0) clock = goal; else clock += goal - was;
       was = goal;
-      if (!stop.current && rect.top < window.innerHeight * 0.25 && rect.bottom > window.innerHeight * 0.75) clock += dt / 17000;
+      if (!stop.current && rect.top < window.innerHeight * 0.25 && rect.bottom > window.innerHeight * 0.75) clock += dt / 7000;
       clock = clamp(clock);
       let next = at < 0 ? clock : at + (clock - at) * (1 - Math.exp(-dt / 70));
       if (Math.abs(clock - next) < 0.0004) next = clock;
@@ -254,7 +254,7 @@ export function Passage() {
     };
     const wake = () => { if (!raf && !dead) raf = requestAnimationFrame(tick); };
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 1920 / Math.max(1, box.offsetWidth)));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 1440 / Math.max(1, box.offsetWidth)));
       W = buf.width = c.width = Math.round(box.offsetWidth * dpr); H = buf.height = c.height = Math.round(box.offsetHeight * dpr);
       if (loaded) load();
       ctx.imageSmoothingQuality = b.imageSmoothingQuality = "high";
