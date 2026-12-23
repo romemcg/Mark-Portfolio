@@ -61,7 +61,7 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
         <div className="wrap text-center">{head}<p className="mono mt-2 text-xs tracking-[0.2em] text-soft">{String(i + 1).padStart(2, "0")} / {String(featured.length).padStart(2, "0")}</p></div>
         {photos.map(([src, side, top, tilt, drift]) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={src} src={`/img/${src}.webp`} alt="" loading="lazy" className="voice-photo" style={{ [side]: "max(20px, calc(50vw - 39rem))", top, rotate: `${tilt}deg`, translate: `0 ${i * drift}px` }} />
+          <img key={src} src={`/img/${src}.webp`} alt="" loading="lazy" className="voice-photo" style={{ [side]: "max(20px, calc(50vw - 39rem))", top, rotate: `${tilt}deg`, translate: `0 ${(i * drift * 2) / (featured.length - 1)}px` }} />
         ))}
         <div className="voice-stack wrap">
           {featured.map((r, k) => (
