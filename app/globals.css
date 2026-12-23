@@ -833,3 +833,11 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 @keyframes lineIn { from { translate: 0 18px; filter: blur(6px); } to { translate: 0 0; filter: blur(0); } }
 @media (max-width: 767px) { .film-word-a { top: calc(36% - var(--p, 0) * 18%); } .film-word-b { bottom: calc(34% - var(--p, 0) * 14%); } }
 .curve-drum li img { transition: scale .35s ease, filter .35s ease; } .curve-drum li img:hover { scale: 1.08; filter: brightness(1.08) saturate(1.1); }
+/* wide screens: header and opening run close to the edges instead of sitting in a narrow centre column */
+@media (min-width: 1280px) {
+  header .wrap, .ed-copy.wrap { max-width: none; padding-inline: clamp(32px, 4.5vw, 104px); }
+  .ed-copy > * { max-width: min(36rem, 38vw); }
+}
+@media (min-width: 1500px) { .ed-copy h1 { font-size: 5.6rem !important; } .ed-copy p { font-size: 1.2rem; max-width: 33rem; } }
+/* the opening starts below the header, so lift the copy by that much to keep the buttons on screen */
+@media (min-width: 900px) and (min-height: 561px) { .ed-copy { padding-bottom: calc(2.5rem + 64px); } }
