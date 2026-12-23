@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
-import { LogoStrip } from "@/components/LogoStrip";
+import { CompanyRing } from "@/components/home/CompanyRing";
 import { Reveal } from "@/components/Reveal";
 import { AudienceNav } from "@/components/AudienceNav";
 import { SectionHead } from "@/components/home/SectionHead";
@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <LogoStrip />
+      <CompanyRing />
 
       <section className="wrap sec">
         <SectionHead eyebrow="Journey" title="Engineering first. Product ever since." lead="From electronics manufacturing in the Philippines to IoT, digital twin and smart city platforms in the Gulf." />

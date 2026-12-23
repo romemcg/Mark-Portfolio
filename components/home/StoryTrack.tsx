@@ -7,9 +7,9 @@ import { useStory } from "./useStory";
 
 // Selected work: one active project at a time, its media leading. Vertical scrolling moves the stage; page scroll is never intercepted.
 const work = [
-  { slug: "likaro", name: "LIKARO", img: "likaro-twin", alt: "LIKARO mission screen linking a meeting room sensor reading to the digital twin", title: "Learn connected systems by making them break.", line: "I built a 3D studio where a sensor you place, wire and unplug changes what the digital twin knows." },
-  { slug: "smart-city-intelligence-hub", name: "Smart City Intelligence Hub", img: "hub-graph", alt: "Knowledge graph view of Smart City Intelligence Hub", title: "See how the smart city stack connects.", line: "I made relationships the main view, so an unfamiliar term leads to the system it belongs to." },
-  { slug: "life-os", name: "LIFE OS", img: "lifeos-today", alt: "LIFE OS Today screen with the daily plan", title: "A day you can actually finish.", line: "I made capacity the rule: what does not fit moves to Later instead of becoming an overdue pile." },
+  { slug: "likaro", layers: ["likaro-twin", "likaro-storm", "likaro-landing"], name: "LIKARO", alt: "LIKARO mission screen linking a meeting room sensor reading to the digital twin", title: "Learn connected systems by making them break.", line: "I built a 3D studio where a sensor you place, wire and unplug changes what the digital twin knows." },
+  { slug: "smart-city-intelligence-hub", layers: ["hub-graph", "hub-home"], name: "Smart City Intelligence Hub", alt: "Knowledge graph view of Smart City Intelligence Hub", title: "See how the smart city stack connects.", line: "I made relationships the main view, so an unfamiliar term leads to the system it belongs to." },
+  { slug: "life-os", layers: ["lifeos-today", "lifeos-roadmap", "lifeos-checkins"], name: "LIFE OS", alt: "LIFE OS Today screen with the daily plan", title: "A day you can actually finish.", line: "I made capacity the rule: what does not fit moves to Later instead of becoming an overdue pile." },
 ];
 
 export function StoryTrack({ head, children }: { head: React.ReactNode; children: React.ReactNode }) {
@@ -61,9 +61,10 @@ export function StoryTrack({ head, children }: { head: React.ReactNode; children
             {work.map((p, i) => (
               <article key={p.slug} className="work" data-on={!story || i === active}>
                 <span aria-hidden className="work-num">{String(i + 1).padStart(2, "0")}</span>
-                <div className={`work-media work-media-${i}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/img/projects/${p.img}.webp`} alt={p.alt} width={1440} height={900} loading="lazy" />
+                <div className={`work-art art-${i}`}>
+                  {/* eslint-disable @next/next/no-img-element */}
+                  {p.layers.map((src, k) => <img key={src} src={`/img/projects/${src}.webp`} alt={k === 0 ? p.alt : ""} aria-hidden={k !== 0} loading="lazy" className={`layer layer-${k}`} />)}
+                  {/* eslint-enable @next/next/no-img-element */}
                 </div>
                 <div className="work-text">
                   <p className="mono flex flex-wrap items-center gap-3 text-[.72rem] uppercase tracking-[0.16em] text-accent">{p.name}<Maturity level={projectLevel[p.slug]} /></p>
