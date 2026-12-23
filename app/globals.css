@@ -665,9 +665,9 @@ header { view-transition-name: site-header; }
 .opening-art { width: min(980px, 92vw); margin-top: 2rem; transform-origin: 50% 0; transform: rotateX(calc((1 - clamp(0, calc(var(--p) * 1.5), 1)) * 48deg)) scale(calc(.82 + clamp(0, calc(var(--p) * 1.5), 1) * .18)); }
 
 /* buttons: depth and a clear response on the original colours */
-main .btn { min-height: 48px; border-radius: 999px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 3px 0 rgb(var(--ink) / .16), 0 14px 22px -14px rgb(3 10 34 / .5); transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, background-color .22s, border-color .22s; }
-main .btn:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 6px 0 rgb(var(--ink) / .14), 0 24px 30px -16px rgb(3 10 34 / .55); }
-main .btn:active { transform: translateY(2px); box-shadow: inset 0 2px 5px rgb(3 10 34 / .3); }
+main .btn:not(.cta-pulse, .cta-glow) { min-height: 48px; border-radius: 999px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 3px 0 rgb(var(--ink) / .16), 0 14px 22px -14px rgb(3 10 34 / .5); transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, background-color .22s, border-color .22s; }
+main .btn:not(.cta-pulse, .cta-glow):hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 6px 0 rgb(var(--ink) / .14), 0 24px 30px -16px rgb(3 10 34 / .55); }
+main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-shadow: inset 0 2px 5px rgb(3 10 34 / .3); }
 .btn .arrow { transition: transform .25s; } .btn:hover .arrow { transform: translateX(6px); }
 
 @media (prefers-reduced-motion: reduce), (max-height: 560px) {
