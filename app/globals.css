@@ -1460,3 +1460,6 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 .bigme i { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 100%; background: 0 0 / 1200% 100% no-repeat; }
 .closing .bigme, .fin .bigme { width: 100%; height: clamp(300px, 56vh, 520px); margin: 0 auto 1rem; flex: none; }
 .fin .bigme { height: clamp(260px, 46vh, 480px); }
+.cd-flat { background: url(/img/buddy/big-wave.webp) 0 bottom / 1200% auto no-repeat; aspect-ratio: 356 / 688; }
+/* the last career screen keeps its words clear of the stage */
+@media (min-width: 900px) and (min-height: 561px) { .cd-now > * { max-width: 52%; } .cd-now > .btn { max-width: max-content; } }
