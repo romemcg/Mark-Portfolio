@@ -3,6 +3,7 @@ export type Level = "Delivered at employer" | "Employer work" | "Proposals and P
 
 export const projectLevel: Record<string, Level> = {
   "aldar-connected-communities": "Delivered at employer", "terminus-presales-programmes": "Proposals and POC framing", "terminus-smart-hospitality-robotics": "Proposals and POC framing", "terminus-smart-residential": "Proposals and POC framing", "terminus-infrastructure-digital-twins": "Proposals and POC framing",
+  "smart-destination-tourist-park": "Proposals and POC framing", "wastewater-tunnel-digital-twin": "Proposals and POC framing",
   "disrupt-x-iot-platforms": "Delivered at employer", "disrupt-x-marketplace": "Employer work",
   "abu-dhabi-equestrian-club": "Delivered at employer", "emirates-golf-club": "Delivered at employer", "masdar-city": "Delivered at employer",
   "al-ghurair-centre": "Delivered at employer", "al-wasl-residence": "Delivered at employer",

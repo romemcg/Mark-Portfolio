@@ -90,11 +90,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {p.flow && <Block title="The flow"><div className="not-prose"><FlowDiagram steps={p.flow} /></div></Block>}
         {p.problem && <Block title="The problem"><p>{p.problem}</p></Block>}
         {!prd && p.users && <Block title="Who it is for"><p>{p.users}</p></Block>}
-        {p.role && <Block title="My role"><p>{p.role}</p></Block>}
+        {p.how && <Block title="How the proposed system works">{list(p.how)}</Block>}
+        {p.role && <Block title={p.how ? "My contribution" : "My role"}><p>{p.role}</p></Block>}
         {!prd && p.features && <Block title="What it does">{list(p.features)}</Block>}
         {!prd && p.approach && <Block title="Approach">{list(p.approach)}</Block>}
         {p.decisions && <Block title="Product decisions">{list(p.decisions)}</Block>}
         {p.challenges && <Block title="Challenges and what I learned">{list(p.challenges)}</Block>}
+        {p.stage && <Block title="Project stage"><p>{p.stage}</p></Block>}
         {p.results && <Block title="Results">{list(p.results)}</Block>}
         {!prd && p.roadmap && <Block title="What is next">{list(p.roadmap)}</Block>}
       </div>
@@ -103,7 +105,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {kids.length > 0 && (
         <div className="mt-8"><h2 className="display text-2xl">Key projects</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{kids.map((c) => (
-            <Link key={c.slug} href={`/projects/${c.slug}/`} className="card block p-4 hover:-translate-y-1 transition"><p className="font-semibold">{c.name}</p><p className="mt-1 text-sm text-soft">{c.blurb}</p></Link>
+            <Link key={c.slug} href={`/projects/${c.slug}/`} className="card block overflow-hidden p-4 hover:-translate-y-1 transition">{projectVisual[c.slug] && <img src={projectVisual[c.slug].src} alt={projectVisual[c.slug].alt} loading="lazy" className="mb-3 aspect-[4/3] w-full rounded-lg object-cover" />}<p className="font-semibold">{c.name}</p><p className="mt-1 text-sm text-soft">{c.blurb}</p></Link>
           ))}</div></div>
       )}
       <div className="mt-8 max-w-3xl">

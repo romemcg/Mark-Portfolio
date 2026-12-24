@@ -186,6 +186,8 @@ export type Project = {
   parent?: string;
   viz?: string;
   statusNote?: string;
+  how?: string[];
+  stage?: string;
 };
 
 export const projects: Project[] = [
@@ -525,6 +527,44 @@ export const projects: Project[] = [
     results: ["Architecture and comparative analysis delivered for presales.", "Predictive maintenance POC framed for ride assets. ROI is a projection."],
   },
   {
+    slug: "smart-destination-tourist-park",
+    name: "Smart Destination for an Abu Dhabi Tourist Park",
+    type: "Professional",
+    period: "Oct 2025 to Aug 2026",
+    statusNote: "Solution definition and proof of concept planning. Not a completed park deployment.",
+    blurb: "Solution definition and proof of concept planning for a destination where attractions, facilities, maintenance teams and operational data feed one shared view.",
+    tech: ["Smart destination", "Predictive maintenance", "POC planning", "Operations view"],
+    viz: "park-destination",
+    problem: "An equipment issue at an attraction is also a visitor issue. Staff need to spot it, understand its effect on visitors and decide what needs attention.",
+    how: [
+      "Attractions, facilities, maintenance teams and operational data feed a shared view.",
+      "Staff spot issues there and see how each one affects visitors.",
+      "They decide what needs attention and send the response to the right team.",
+    ],
+    role: "I helped frame a predictive maintenance use case for a coaster, including what data and success criteria a proof of concept would need.",
+    stage: "Solution definition and proof of concept planning. The 3 to 6 month ROI was a projected scenario, not a measured result.",
+    flow: ["Attraction", "Equipment signals", "Maintenance alert", "Operations view", "Response"],
+  },
+  {
+    slug: "wastewater-tunnel-digital-twin",
+    name: "Strategic Wastewater Tunnel Digital Twin",
+    type: "Professional",
+    period: "Oct 2025 to Aug 2026",
+    statusNote: "Presales architecture and technology comparison. Not a deployed digital twin.",
+    blurb: "A proposed digital view of strategic wastewater tunnels that brings infrastructure and operational information together.",
+    tech: ["Digital twin", "Solution architecture", "Technology comparison", "Presales"],
+    viz: "tunnel-network",
+    problem: "Strategic wastewater tunnels are out of sight. Teams need infrastructure and operational information together to understand what is happening and where.",
+    how: [
+      "A digital view brings infrastructure and operational information together.",
+      "Teams monitor conditions and locate anomalies on the network.",
+      "They assess responses before acting.",
+    ],
+    role: "I contributed to the proposed architecture and to the comparison of technology options.",
+    stage: "Presales. This is a proposed architecture and comparison, with no installed sensors, integrations or measured outcomes claimed.",
+    flow: ["Monitor", "Detect", "Locate", "Operator review", "Response"],
+  },
+  {
     slug: "disrupt-x-iot-platforms",
     name: "Disrupt-X IoT SaaS Platforms",
     type: "Professional",
@@ -542,7 +582,7 @@ export const projects: Project[] = [
     approach: ["Owned the lifecycle from concept to market deployment.", "Improved onboarding and product market fit using operational and product data.", "Ran structured QA and cross functional testing."],
     results: ["About 15% platform adoption growth and acceptance above 95% across documented UAT scenarios (reported figure)."],
     gallery: [
-      { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Masdar_City_in_March_2022_01.jpg/1920px-Masdar_City_in_March_2022_01.jpg", alt: "Masdar City, Abu Dhabi, at night", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
+      { src: "/img/projects/masdar.webp", alt: "Illustrative smart city district dashboard", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
       { src: "/img/sites/ghurair.webp", alt: "Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
       { src: "/img/sites/golf.webp", alt: "Emirates Golf Club", caption: "Emirates Golf Club: environmental monitoring and asset tracking." },
       { src: "/img/sites/equestrian.webp", alt: "Abu Dhabi Equestrian Club", caption: "Abu Dhabi Equestrian Club: environmental monitoring." },

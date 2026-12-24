@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useCallback, useRef, useState, useEffect } from "react";
 import { recommendations } from "@/content/data";
+import { Buddy } from "./Buddy";
 import { useAutoProgress } from "../film/useAutoProgress";
 
 /* eslint-disable @next/next/no-img-element */
@@ -62,6 +63,7 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
   return (
     <section ref={ref} className="reel" style={{ ["--n" as string]: N }}>
       <div className="reel-pin">
+        <Buddy act="sit" />
         {loose.map(([src, x, y, w, t, depth], i) => <img key={src} src={`/img/${src}.webp`} alt="" loading="lazy" className={`loose loose-${depth} loose-${i}`} style={{ left: `${x}%`, top: `${y}%`, width: `${w}vw`, ["--t" as string]: `${t}vh` }} />)}
         <div className="wrap reel-head">{head}<p className="reel-count"><b>{String(on + 1).padStart(2, "0")}</b> / {String(N).padStart(2, "0")}</p></div>
         <div className="wrap reel-body">

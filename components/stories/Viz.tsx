@@ -11,6 +11,8 @@ const map = {
   fleet: dynamic(() => import("./FleetStory"), { ssr: false, loading: () => <Ph /> }),
   smt: dynamic(() => import("./SmtStory"), { ssr: false, loading: () => <Ph /> }),
   maintenance: dynamic(() => import("./MaintenanceStory"), { ssr: false, loading: () => <Ph /> }),
+  "park-destination": dynamic(() => import("./SceneStory").then((m) => function Park() { return <m.default kind="park" />; }), { ssr: false, loading: () => <Ph /> }),
+  "tunnel-network": dynamic(() => import("./SceneStory").then((m) => function Tunnel() { return <m.default kind="tunnelnet" />; }), { ssr: false, loading: () => <Ph /> }),
 } as const;
 
 function Ph() { return <div className="aspect-[16/10] w-full rounded-2xl bg-tint" aria-hidden />; }

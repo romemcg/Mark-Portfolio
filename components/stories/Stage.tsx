@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export type StoryStep = { label: string; title: string; caption: string };
 
 /** Shared player for illustrative explainers: steps, autoplay in view, replay, reduced-motion safe. */
-export default function Stage({ title, steps, render, dur = 4600, durs, note }: {
-  title: string; steps: StoryStep[]; render: (step: number) => ReactNode; dur?: number; durs?: number[]; note?: string;
+export default function Stage({ title, steps, render, dur = 4600, durs, note, tabs, panel }: {
+  title: string; steps: StoryStep[]; render: (step: number) => ReactNode; dur?: number; durs?: number[]; note?: string; tabs?: boolean; panel?: (step: number) => ReactNode;
 }) {
   const [step, setStep] = useState(0);
   const [play, setPlay] = useState(false);
@@ -41,7 +41,13 @@ export default function Stage({ title, steps, render, dur = 4600, durs, note }: 
         <p className="text-[11px] font-bold tracking-[.14em] text-accent">{String(step + 1).padStart(2, "0")} {s.label.toUpperCase()}</p>
         <h3 className="display mt-1 text-xl sm:text-2xl">{s.title}</h3>
       </div>
-      <div className="px-2 sm:px-4"><div className="aspect-[16/9] w-full">{render(step)}</div></div>
+      <div className="px-2 sm:px-4"><div className={`${tabs ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[16/9]"} w-full`}>{render(step)}</div></div>
+      {tabs && (
+        <div className="scene-tabs" role="group" aria-label="Explore the scene">
+          {steps.map((x, i) => <button key={x.label} type="button" aria-pressed={i === step} onClick={() => { started.current = true; setPlay(false); setStep(i); }}>{x.label}</button>)}
+        </div>
+      )}
+      {panel?.(step)}
       <div className="px-4 pb-4 sm:px-6">
         <p className="min-h-[3.2rem] max-w-2xl text-sm leading-relaxed text-ink/85 sm:text-base" aria-live="off">{s.caption}</p>
         <div className="mt-3 flex items-center gap-3">

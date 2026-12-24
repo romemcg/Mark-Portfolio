@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { BigMe } from "@/components/showcase/BigMe";
 import { site } from "@/content/data";
 
 export function TalkCta({ title = "Let's talk.", lead = "Got a problem where sensors, systems and people refuse to agree? I’d like to hear it." }: { title?: string; lead?: string }) {
   return (
     <section className="closing wrap text-center">
-      <span aria-hidden className="orb-float mx-auto block h-16 w-16"><span className="orb orb-live block h-16 w-16 rounded-full" /></span>
+      <BigMe wave />
       <h2 className="closing-title">{title}</h2>
       <p className="mx-auto mt-4 max-w-md text-soft">{lead}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">

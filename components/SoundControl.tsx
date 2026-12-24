@@ -34,9 +34,16 @@ export function SoundControl() {
     document.querySelectorAll("main [data-cue='close']").forEach((el) => end.observe(el));
     return () => { io.disconnect(); end.disconnect(); };
   }, [path]);
+  // the invitation waits until the first screen has been read, so it never covers the opening buttons
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    const read = () => setMoved(scrollY > 160);
+    read(); addEventListener("scroll", read, { passive: true });
+    return () => removeEventListener("scroll", read);
+  }, [path]);
   return (
     <>
-    {ready && !on && !speaking && createPortal(<button type="button" className="sound-invite" onClick={() => setSound(true)}><i aria-hidden />Turn on sound</button>, document.body)}
+    {ready && moved && !on && !speaking && createPortal(<button type="button" className="sound-invite" onClick={() => setSound(true)}><i aria-hidden />Turn on sound</button>, document.body)}
     <button type="button" className="sound-toggle" aria-pressed={on} onClick={() => setSound(!on)} aria-label={on ? "Turn sound off" : "Turn sound on"} title={on ? "Sound on" : "Sound off"}>
       <span aria-hidden data-on={on}><i /><i /><i /><i /></span>
     </button>

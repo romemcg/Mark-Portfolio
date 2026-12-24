@@ -1,5 +1,4 @@
 "use client";
-import { alRaha } from "@/content/visuals";
 import { cue } from "@/lib/audio";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -12,9 +11,11 @@ const items = [
   { slug: "smart-city-intelligence-hub", key: "hub", name: "Smart City Intelligence Hub", kind: "Personal Project", line: "The smart city and IoT ecosystem mapped as one connected knowledge graph.", shots: ["hub-home", "hub-graph"] },
   { slug: "life-os", key: "life", name: "LIFE OS", kind: "Personal Project", line: "Planning that connects long term goals to today and adapts when you fall behind.", shots: ["lifeos-finances", "lifeos-career", "lifeos-today"] },
   { slug: "careeros", key: "career", name: "CareerOS", kind: "Personal Project", line: "Tailored CVs built from verified facts only, so nothing can be invented.", shots: ["careeros-match", "careeros-facts", "careeros-cv"] },
-  { slug: "aldar-connected-communities", key: "aldar", name: "Aldar Connected Communities", kind: "Professional Project · Aldar", line: "Smart community technology from master plan vision to daily operations.", shots: [alRaha.src] },
-  { slug: "disrupt-x-iot-platforms", key: "aldar", name: "Disrupt-X IoT Platforms", kind: "Professional Project · Disrupt-X", line: "IoT SaaS for smart city and enterprise clients in the UAE, Saudi Arabia and Oman.", shots: ["../photo/sensor"] },
-  { slug: "terminus-infrastructure-digital-twins", key: "aldar", name: "Infrastructure Digital Twins", kind: "Professional Project · Terminus", line: "Twin architecture and sensing comparison for wastewater tunnels and destination assets.", shots: ["../photo/map"] },
+  { slug: "aldar-connected-communities", key: "aldar", name: "Aldar Connected Communities", kind: "Professional Project · Aldar", line: "Smart community technology from master plan vision to daily operations.", shots: ["/img/scenes/aldar.webp"] },
+  { slug: "disrupt-x-iot-platforms", key: "aldar", name: "Disrupt-X IoT Platforms", kind: "Professional Project · Disrupt-X", line: "IoT SaaS for smart city and enterprise clients in the UAE, Saudi Arabia and Oman.", shots: ["/img/scenes/disruptx.webp"] },
+  { slug: "terminus-infrastructure-digital-twins", key: "aldar", name: "Infrastructure Digital Twins", kind: "Professional Project · Terminus", line: "Twin architecture and sensing comparison for wastewater tunnels and destination assets.", shots: ["/img/scenes/infratwin.webp"] },
+  { slug: "smart-destination-tourist-park", key: "aldar", name: "Smart Destination for a Tourist Park", kind: "Professional Project · POC planning", line: "Attractions, maintenance and operations in one view, shown on a fictional park.", shots: ["/img/scenes/park.webp"] },
+  { slug: "wastewater-tunnel-digital-twin", key: "aldar", name: "Wastewater Tunnel Digital Twin", kind: "Professional Project · Presales", line: "A proposed view of strategic tunnels: monitor, locate and assess.", shots: ["/img/scenes/tunnelnet.webp"] },
   { slug: "wakeful-morning", key: "wake", name: "Wakeful Morning", kind: "Personal Project", line: "A mobile alarm for heavy sleepers, built around wake challenges.", shots: ["wakeful-morning-onboarding"] },
   { slug: "arte-creative-hub", key: "arte", name: "Arte Creative Hub", kind: "Concept", line: "One connected platform for conferences and corporate events.", shots: ["arte-cover", "arte-ticket"] },
 ];
@@ -73,7 +74,7 @@ export function ProjectGallery({ head, children }: { head: React.ReactNode; chil
           {items.map((it, i) => (
             <li key={it.slug} data-on={i === on} className={`work art-${it.key}`}>
               <Link href={`/projects/${it.slug}/`} className="work-link">
-                <span className="work-art" aria-hidden>{it.shots.map((n, k) => <img key={n} className={`k${k}`} src={n.startsWith("http") ? n : `/img/projects/${n}.webp`} alt="" loading="lazy" />)}</span>
+                <span className="work-art" aria-hidden>{it.shots.map((n, k) => <img key={n} className={`k${k}`} src={n.startsWith("/") ? n : `/img/projects/${n}.webp`} alt="" loading="lazy" />)}</span>
                 <span className="work-name">{it.name}</span>
                 <span className="work-kind">{it.kind}</span>
                 <span className="work-line">{it.line}</span>
