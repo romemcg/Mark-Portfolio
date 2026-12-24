@@ -44,7 +44,7 @@ export function VoiceStages({ head }: { head: React.ReactNode }) {
   useEffect(() => {
     const fit = () => {
       const words = ref.current!.querySelector<HTMLElement>(".reel-words")!;
-      const stacked = getComputedStyle(words).overflow === "visible";
+      const stacked = window.innerWidth < 900 || getComputedStyle(words).overflow === "visible";
       ref.current!.querySelectorAll<HTMLElement>(".say").forEach((say) => {
         const q = say.querySelector("blockquote")!;
         q.style.fontSize = "";

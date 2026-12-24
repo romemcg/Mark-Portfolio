@@ -54,7 +54,7 @@ export function ParticleLines({ lines }: { lines: [string, string] }) {
     const dot = (i: number, a: number) => { const sum = (buf[i] >>> 24) + a; buf[i] = ((sum > 255 ? 255 : sum) << 24) | 0xfff2e2; };
     const draw = (now: number) => {
       raf = seen ? requestAnimationFrame(draw) : 0;
-      const b = s.getBoundingClientRect(), which = -b.top > (b.height - innerHeight) * 0.42 ? 1 : 0;
+      const b = s.getBoundingClientRect(), which = b.height - innerHeight < 100 ? Math.floor(performance.now() / 3600) % 2 : -b.top > (b.height - innerHeight) * 0.42 ? 1 : 0;
       const t = targets[which]; if (!t) return;
       if (which !== shown) { shown = which; since = now; }
       const age = (now - since) / 1000, T = now / 1000;

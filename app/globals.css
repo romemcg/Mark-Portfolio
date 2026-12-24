@@ -1331,12 +1331,12 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 .vp { background: radial-gradient(70% 80% at 30% 30%, rgb(96 165 250 / .22), transparent 70%); }
 
 /* Terminus: the robot illustration (it animates itself), then the digital twin */
-.reel { position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 74 / 62; }
-.reel img, .cd-art .reel img, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; }
-.reel video { opacity: 0; }
-.reel.on video { animation: reel-twin 12s linear infinite; }
+.bot-reel { position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 74 / 62; }
+.bot-reel img, .cd-art .bot-reel img, .bot-reel video { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.bot-reel video { opacity: 0; }
+.bot-reel.on video { animation: reel-twin 12s linear infinite; }
 @keyframes reel-twin { 0%, 62% { opacity: 0; } 68%, 95% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .reel.on video { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bot-reel.on video { animation: none; } }
 
 /* Detail pages: blue headings, and the title keeps clear of the side contents list */
 .po-title, .cs-sec > h2, section[data-rail] > h2, .work h2 { color: rgb(var(--accent)); }
@@ -1344,3 +1344,32 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 @media (min-width: 1100px) { main:has([data-rail]) .po .po-title { max-width: calc(100% - 210px); font-size: clamp(2.8rem, 6.4vw, 5.6rem); } }
 /* narrow screens: the chapter title sits above its caption, never on it */
 @media (orientation: portrait) { .ps-c0 .ps-words, .ps-c1 .ps-words, .ps-c3 .ps-words { top: auto; bottom: calc(14% + 76px); margin: 0; } }
+
+/* Phones: nothing pins or takes over the scroll. Each part is as tall as what it holds. */
+@media (max-width: 899px) {
+  html { scroll-behavior: auto; }
+  .dive { height: auto; --p: 0 !important; }
+  .dive-pin { position: relative; height: 100svh; min-height: 640px; }
+  .passage { height: auto; } .passage .passage-pin { position: relative; height: 72svh; min-height: 440px; }
+  .drum-stage { height: auto; min-height: 0; padding: 36px 0; }
+  .drum-stage .drum-view, .drum-stage .drum-pause { display: none; }
+  .story { gap: 14px; margin: 1.5rem 0 2rem; }
+  .story > li { position: relative; top: auto; min-height: 0; animation: none; padding-block: 24px; }
+  .story > li::after { display: none; }
+  .reel { height: auto; padding: 44px 0; }
+  .reel .reel-pin { position: relative; height: auto; padding-top: 0; overflow: visible; }
+  .reel .loose { display: none; }
+  .reel .reel-body { display: block; max-width: none; padding-inline: 0; }
+  .reel .reel-words { display: flex; align-items: stretch; gap: 12px; height: auto; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 4px 20px 14px; -webkit-mask-image: none; mask-image: none; scrollbar-width: none; }
+  .reel .say { position: static; translate: none; opacity: 1; transform: none; flex: 0 0 84vw; scroll-snap-align: center; justify-content: flex-start; margin: 0; padding: 20px 18px; border-radius: 20px; background: rgb(var(--bg)); }
+  .reel .say blockquote, .reel .say blockquote[data-size="m"], .reel .say blockquote[data-size="s"] { font-size: .94rem; line-height: 1.5; }
+  .reel .say figcaption { margin-top: auto; padding-top: 1rem; }
+  .reel .reel-count, .reel .auto-btn { display: none; }
+  .city { display: none; }
+  .plines { height: auto; } .plines > .sand { position: relative; height: 46svh; min-height: 300px; }
+  .wrap.sec { padding-block: 40px; }
+}
+
+/* a plain invitation to turn sound on, until the visitor decides */
+.sound-invite { position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 99px; background: rgb(var(--accent)); color: #fff; font-weight: 700; font-size: .85rem; box-shadow: 0 10px 30px rgb(29 95 208 / .4); }
+.sound-invite i { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
