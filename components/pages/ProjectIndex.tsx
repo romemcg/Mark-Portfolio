@@ -24,7 +24,7 @@ export function ProjectIndex() {
       <ProjectStack type={type} />
       {(type === "All" || type === "Professional") && (
         <ul className="px-sites" aria-label="Disrupt-X site projects">
-          {disruptxProjects.map((s) => <li key={s.slug}><Link href={`/projects/${s.slug}/`}><b>{s.name}</b><span>{s.scope}</span></Link></li>)}
+          {disruptxProjects.map((s) => <li key={s.slug}><Link href={`/projects/${s.slug}/`}><img src={projectVisual[s.slug].src} alt={projectVisual[s.slug].alt} loading="lazy" decoding="async" /><b>{s.name}</b><span>{s.scope}</span></Link></li>)}
         </ul>
       )}
       {plain.length > 0 && (

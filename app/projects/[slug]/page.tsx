@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {kids.length > 0 && (
         <div className="mt-8"><h2 className="display text-2xl">Key projects</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{kids.map((c) => (
-            <Link key={c.slug} href={`/projects/${c.slug}/`} className="card block p-4 hover:-translate-y-1 transition"><p className="font-semibold">{c.name}</p><p className="mt-1 text-sm text-soft">{c.blurb}</p></Link>
+            <Link key={c.slug} href={`/projects/${c.slug}/`} className="card block overflow-hidden p-4 hover:-translate-y-1 transition">{projectVisual[c.slug] && <img src={projectVisual[c.slug].src} alt={projectVisual[c.slug].alt} loading="lazy" className="mb-3 aspect-[4/3] w-full rounded-lg object-cover" />}<p className="font-semibold">{c.name}</p><p className="mt-1 text-sm text-soft">{c.blurb}</p></Link>
           ))}</div></div>
       )}
       <div className="mt-8 max-w-3xl">

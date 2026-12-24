@@ -938,7 +938,8 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 .px-link p, .px-rows p { margin-top: 8px; max-width: 36rem; color: rgb(var(--soft)); line-height: 1.6; }
 .px-link:hover h2, .px-rows a:hover h2 { color: rgb(var(--accent)); }
 .px-sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 0 20px; margin-top: 20px; }
-.px-sites a { display: block; padding: 12px 0; border-top: 1px solid rgb(var(--line) / .14); }
+.px-sites a { display: block; padding: 0 0 14px; }
+.px-sites img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
 .px-sites b { display: block; font-size: .95rem; } .px-sites span { font-size: .8rem; color: rgb(var(--soft)); }
 .px-rows { padding-bottom: 64px; } .px-rows a { display: block; padding: 28px 0; border-top: 1px solid rgb(var(--line) / .14); } .px-rows span { font-size: .8rem; color: rgb(var(--soft)); }
 .cs-item > a { display: grid; gap: 24px; padding: 48px 0; border-top: 1px solid rgb(var(--line) / .14); align-items: center; }
