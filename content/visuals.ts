@@ -12,9 +12,13 @@ const calamba = wiki("7/7a/9854Batino%2C_Calamba_City_03.jpg/1920px-9854Batino%2
 const gateway = wiki("a/a7/2018-08-31_-_LoRaWan_Gateway_HoernCampus_Kiel.jpg/1920px-2018-08-31_-_LoRaWan_Gateway_HoernCampus_Kiel.jpg", "LoRaWAN gateway above a city waterfront");
 
 const masdar = wiki("9/96/Masdar_City_in_March_2022_01.jpg/1920px-Masdar_City_in_March_2022_01.jpg", "Masdar City, Abu Dhabi, at night");
-const ghurair = wiki("d/d7/Dining_District%2C_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg/1920px-Dining_District%2C_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg", "Dining District at Al Ghurair Centre, Dubai");
+
+const site = (n: string, alt: string): Visual => ({ src: `/img/sites/${n}.webp`, alt, note: "", photo: true });
 
 export const projectVisual: Record<string, Visual> = {
+  "emirates-golf-club": site("golf", "Emirates Golf Club, Dubai"),
+  "abu-dhabi-equestrian-club": site("equestrian", "Abu Dhabi Equestrian Club"),
+  "al-wasl-residence": site("alwasl", "Al Wasl residential community"),
   likaro: shot("likaro-landing", "LIKARO landing screen over a 3D tower"),
   "smart-city-intelligence-hub": shot("hub-home", "Smart City Intelligence Hub home page"),
   "life-os": shot("lifeos-dashboard", "LIFE OS dashboard"),
@@ -26,7 +30,7 @@ export const projectVisual: Record<string, Visual> = {
   "samsung-manufacturing-engineering": calamba,
   "disrupt-x-iot-platforms": gateway,
   "masdar-city": masdar,
-  "al-ghurair-centre": ghurair,
+  "al-ghurair-centre": site("ghurair", "Al Ghurair Centre, Dubai"),
 };
 
 export const caseVisual: Record<string, Visual> = {

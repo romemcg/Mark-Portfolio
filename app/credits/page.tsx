@@ -32,7 +32,7 @@ export default function Credits() {
           <li><a className="underline" href="https://commons.wikimedia.org/wiki/File:9854Batino,_Calamba_City_03.jpg">Industrial park entrance, Batino, Calamba</a> by Judgefloro, CC0 1.0. It is not a Samsung facility.</li>
           <li><a className="underline" href="https://commons.wikimedia.org/wiki/File:2018-08-31_-_LoRaWan_Gateway_HoernCampus_Kiel.jpg">LoRaWAN gateway, Kiel</a> by Fabian Horst, CC BY-SA 4.0, resized and cropped. It is not a Disrupt-X installation.</li>
           <li><a className="underline" href="https://commons.wikimedia.org/wiki/File:Masdar_City_in_March_2022_01.jpg">Masdar City</a> by Renek78, CC BY-SA 4.0, resized and cropped.</li>
-          <li><a className="underline" href="https://commons.wikimedia.org/wiki/File:Dining_District,_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg">Dining District, Al Ghurair Centre</a> by Abubakr Saeed, CC BY 2.0, resized and cropped.</li>
+          <li>Photographs of Emirates Golf Club, Abu Dhabi Equestrian Club, Al Wasl and Al Ghurair Centre identify the client sites. Rights remain with their owners.</li>
         </ul>
       </section>
     </>
