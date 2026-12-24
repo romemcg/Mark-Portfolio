@@ -1463,3 +1463,5 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 .cd-flat { background: url(/img/buddy/big-wave.webp) 0 bottom / 1200% auto no-repeat; aspect-ratio: 356 / 688; }
 /* the last career screen keeps its words clear of the stage */
 @media (min-width: 900px) and (min-height: 561px) { .cd-now > * { max-width: 52%; } .cd-now > .btn { max-width: max-content; } }
+/* client photographs are small originals: never stretch them past what stays sharp */
+.fr-small { max-width: 660px; margin-inline: auto; }

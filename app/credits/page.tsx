@@ -28,7 +28,6 @@ export default function Credits() {
         <h2 className="display mt-10 text-2xl">Images</h2>
         <p className="mt-3 max-w-2xl text-soft">The 3D scenes of company work are original models made for this site; their readings and screens are illustrative. The photographs below show places and equipment related to the work; they are not company material. Other pictures for company work and concepts are still frames from the stock edited film. Screenshots of my own products are my own work. No client confidential material is shown.</p>
         <ul className="mt-4 max-w-2xl list-disc pl-5 text-soft">
-          <li><a className="underline" href="https://commons.wikimedia.org/wiki/File:Masdar_City_in_March_2022_01.jpg">Masdar City</a> by Renek78, CC BY-SA 4.0, resized and cropped.</li>
           <li>Photographs of Emirates Golf Club, Abu Dhabi Equestrian Club, Al Wasl and Al Ghurair Centre identify the client sites. Rights remain with their owners.</li>
         </ul>
       </section>

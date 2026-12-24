@@ -7,7 +7,7 @@ const art = (f: string, alt: string): Visual => ({ src: `/img/projects/${f}.webp
 // Openly licensed photographs, served from Wikimedia Commons at 1920px. Credited on /credits.
 const wiki = (path: string, alt: string): Visual => ({ src: `https://thumb.wikimedia.org/wikipedia/commons/thumb/${path}`, alt, note: "", photo: true });
 
-const masdar = wiki("9/96/Masdar_City_in_March_2022_01.jpg/1920px-Masdar_City_in_March_2022_01.jpg", "Masdar City, Abu Dhabi, at night");
+const masdar: Visual = { src: "/img/projects/masdar.webp", alt: "Illustrative smart city district dashboard", note: "" };
 
 const site = (n: string, alt: string): Visual => ({ src: `/img/sites/${n}.webp`, alt, note: "", photo: true });
 
