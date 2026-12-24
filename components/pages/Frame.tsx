@@ -6,7 +6,7 @@ export function Frame({ visual, eager, className = "" }: { visual: Visual; eager
     <figure className={`fr ${visual.portrait ? "fr-portrait" : ""} ${visual.src.startsWith("/img/sites/") ? "fr-small" : ""} ${className}`}>
       <div className="fr-box">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={visual.src} alt={visual.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={eager && visual.src.startsWith("/img/scenes/") ? visual.src.replace("/scenes/", "/scenes/lg/") : visual.src} alt={visual.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
       </div>
     </figure>
   );
