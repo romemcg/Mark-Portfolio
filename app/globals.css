@@ -1420,3 +1420,14 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .bd-sit { --h: 58px; width: auto; left: auto; right: 0; bottom: -4px; }
 }
 @media (prefers-reduced-motion: reduce) { .bd-wave.bd-cycle { animation: none; } }
+
+/* the stepped 3D scenes on project pages */
+.scene-canvas { position: relative; height: 100%; width: 100%; overflow: hidden; border-radius: .75rem; touch-action: pan-y; cursor: grab; background: radial-gradient(120% 100% at 50% 30%, #2b5fc4, #0a1736); display: grid; place-items: center; color: #fff; font-size: .85rem; text-align: center; }
+.scene-canvas canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.scene-tabs { display: flex; flex-wrap: wrap; gap: .4rem; padding: .75rem 1rem 0; }
+.scene-tabs button { border: 1px solid rgb(var(--line) / .35); border-radius: 999px; padding: .35rem .8rem; font-size: .75rem; font-weight: 600; color: #0b1a3a; }
+.scene-tabs button[aria-pressed="true"] { background: rgb(var(--accent)); border-color: rgb(var(--accent)); color: #fff; }
+.scene-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .75rem 1rem .25rem; }
+.scene-panel div { border-radius: .7rem; background: #0b1a3a; padding: .55rem .7rem; }
+.scene-panel dt { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #8fb0e8; }
+.scene-panel dd { margin: .15rem 0 0; font-size: .82rem; font-weight: 700; color: #fff; }

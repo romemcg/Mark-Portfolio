@@ -14,6 +14,8 @@ const items = [
   { slug: "aldar-connected-communities", key: "aldar", name: "Aldar Connected Communities", kind: "Professional Project · Aldar", line: "Smart community technology from master plan vision to daily operations.", shots: ["/img/scenes/aldar.webp"] },
   { slug: "disrupt-x-iot-platforms", key: "aldar", name: "Disrupt-X IoT Platforms", kind: "Professional Project · Disrupt-X", line: "IoT SaaS for smart city and enterprise clients in the UAE, Saudi Arabia and Oman.", shots: ["/img/scenes/disruptx.webp"] },
   { slug: "terminus-infrastructure-digital-twins", key: "aldar", name: "Infrastructure Digital Twins", kind: "Professional Project · Terminus", line: "Twin architecture and sensing comparison for wastewater tunnels and destination assets.", shots: ["/img/scenes/infratwin.webp"] },
+  { slug: "smart-destination-tourist-park", key: "aldar", name: "Smart Destination for a Tourist Park", kind: "Professional Project · POC planning", line: "Attractions, maintenance and operations in one view, shown on a fictional park.", shots: ["/img/scenes/park.webp"] },
+  { slug: "wastewater-tunnel-digital-twin", key: "aldar", name: "Wastewater Tunnel Digital Twin", kind: "Professional Project · Presales", line: "A proposed view of strategic tunnels: monitor, locate and assess.", shots: ["/img/scenes/tunnelnet.webp"] },
   { slug: "wakeful-morning", key: "wake", name: "Wakeful Morning", kind: "Personal Project", line: "A mobile alarm for heavy sleepers, built around wake challenges.", shots: ["wakeful-morning-onboarding"] },
   { slug: "arte-creative-hub", key: "arte", name: "Arte Creative Hub", kind: "Concept", line: "One connected platform for conferences and corporate events.", shots: ["arte-cover", "arte-ticket"] },
 ];

@@ -29,6 +29,8 @@ export const projectVisual: Record<string, Visual> = {
   "terminus-presales-programmes": scene("terminus", "3D scene: service robots and a digital twin"),
   "samsung-manufacturing-engineering": scene("samsung", "3D scene: a manufacturing line placing a chip on a phone"),
   "disrupt-x-iot-platforms": scene("disruptx", "3D scene: an IoT platform dashboard connected to sensors"),
+  "smart-destination-tourist-park": scene("park", "3D scene: a fictional tourist park with a coaster alert and an operations view"),
+  "wastewater-tunnel-digital-twin": scene("tunnelnet", "3D scene: a cutaway tunnel network with a surface map and an operations panel"),
   "disrupt-x-marketplace": scene("marketplace", "3D scene: a marketplace of sensors, gateways, dashboards and apps"),
   "terminus-smart-hospitality-robotics": scene("hospitality", "3D scene: service robots in a hotel lobby"),
   "terminus-smart-residential": scene("residential", "3D scene: a smart home with its connected devices"),
