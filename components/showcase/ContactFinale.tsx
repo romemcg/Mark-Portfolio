@@ -1,4 +1,5 @@
 "use client";
+import { BigMe } from "./BigMe";
 import { useRef, useState } from "react";
 import { site } from "@/content/data";
 import { Drop } from "./Drop";
@@ -21,6 +22,7 @@ export function ContactFinale() {
     <>
       <section className="fin" onPointerMove={lean}>
         <p className="eyebrow">Contact</p>
+        <BigMe wave />
         <Drop as="h1" className="fin-h" text="Let’s talk." />
         <p className="fin-lead">Product roles, collaboration or a project idea. The fastest way to reach me is email.</p>
         <div className="fin-orb">

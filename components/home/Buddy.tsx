@@ -16,51 +16,71 @@ export function Buddy({ act }: { act: Act }) {
   useEffect(() => {
     const el = ref.current!, who = el.querySelector<HTMLElement>(".bd-who")!;
     const parts = Array.from(who.children) as HTMLElement[];
-    if (act === "seat" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (act === "seat") {
+      // rest him on top of the G of the name below, wherever the screen size puts it
+      const sit = () => {
+        const g = el.parentElement!.querySelectorAll<HTMLElement>(".signature em")[5];
+        if (!g) return;
+        const size = parseFloat(getComputedStyle(g).fontSize), box = el.parentElement!.getBoundingClientRect();
+        let top = 0, left = 0;
+        for (let n: HTMLElement | null = g; n && n !== el.parentElement; n = n.offsetParent as HTMLElement | null) { top += n.offsetTop; left += n.offsetLeft; }
+        // the top of a capital sits about 0.31em down the letter box, his seat about 66% down the picture
+        el.style.top = `${top + size * 0.06 - who.offsetHeight * 0.655}px`;
+        el.style.left = `${Math.min(box.width - who.offsetWidth, left + g.offsetWidth * 0.55 - who.offsetWidth / 2)}px`;
+      };
+      const watch = new ResizeObserver(sit); watch.observe(el.parentElement!);
+      document.fonts.ready.then(sit); sit();
+      const seen = new IntersectionObserver(([e]) => el.classList.toggle("bd-seen", e.isIntersecting)); seen.observe(el);
+      return () => { watch.disconnect(); seen.disconnect(); };
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const show = (k: number, frame: number) => {
       parts.forEach((p, i) => { p.style.opacity = i === k ? "1" : "0"; });
       // the waving sheet plays by itself, every other one follows the scroll
       if (!parts[k].classList.contains("bd-wave")) parts[k].style.backgroundPositionX = `${((frame % FRAMES) / (FRAMES - 1)) * 100}%`;
     };
-    let raf = 0, seen = false, cur = -1;
-    // beside a pinned section the progress of that section drives him, elsewhere his own pass across the screen
-    const pin = act === "walk" || act === "sit" ? el.closest("section") : null;
-    const target = () => {
-      const vh = window.innerHeight;
-      if (pin && pin.offsetHeight > vh * 1.4) return clamp(-pin.getBoundingClientRect().top / (pin.offsetHeight - vh));
-      const r = el.getBoundingClientRect();
-      return clamp(((vh - r.top) / (vh + r.height) - 0.16) / 0.62);
+    // he moves on his own clock, only while on screen, and starts his act afresh each time he comes back into view
+    let raf = 0, clock = 0, before = 0;
+    // out and back along his track, turning to face the way he is going (the sheets face left)
+    const pace = (speed: number, room: number) => {
+      const d = (clock * speed) % (2 * Math.max(1, room)), out = d < room;
+      return { x: out ? d : 2 * room - d, flip: out ? -1 : 1, gone: clock * speed };
     };
-    const paint = () => {
-      const t = target();
-      cur = cur < 0 ? t : cur + (t - cur) * 0.14;
-      if (Math.abs(t - cur) < 0.001) cur = t;
-      const room = el.clientWidth - who.offsetWidth;
+    const paint = (now: number) => {
+      clock += before ? Math.min(0.05, (now - before) / 1000) : 0; before = now;
+      const room = el.clientWidth - who.offsetWidth, h = who.offsetHeight;
       let x = 0, y = 0, flip = 1;
       if (act === "stairs") {
-        const s = cur * (STEPS - 1), i = Math.floor(s), f = s - i, hop = Math.max(0, f - 0.55) / 0.45;
+        // a wave at the top, down the stairs at a walking pace, then a wave at the bottom
+        const down = clamp((clock - 1.6) / Math.max(4, room / (h * 0.8)));
+        const s = down * (STEPS - 1), i = Math.floor(s), hop = Math.max(0, s - i - 0.55) / 0.45;
         x = (s / (STEPS - 1)) * room;
-        y = ((i + hop) / (STEPS - 1)) * (el.clientHeight - who.offsetHeight) - Math.sin(hop * Math.PI) * 8;
-        if (cur < 0.04) show(0, 0); else show(1, Math.floor(s * FRAMES * 0.8));
+        y = ((i + hop) / (STEPS - 1)) * (el.clientHeight - h) - Math.sin(hop * Math.PI) * 8;
+        if (down === 0 || down === 1) show(0, 0); else show(1, Math.floor(clock * 11));
       } else if (act === "walk") {
-        x = (1 - cur) * room; show(0, Math.floor((cur * room) / 9));
+        // one way, left to right, fading out at the far end and coming round again
+        const lap = Math.max(1, room), d = (clock * h * 0.55) % lap;
+        x = d; flip = -1; who.style.opacity = String(Math.min(1, d / 30, (lap - d) / 30)); show(0, Math.floor(clock * 11));
       } else if (act === "run") {
-        x = cur * room; flip = -1; show(0, Math.floor(x / 14));
+        const m = pace(h * 1.5, room);
+        x = m.x; flip = m.flip; show(0, Math.floor(clock * 16));
       } else if (act === "sit") {
-        // he walks up, sits down as the quotes begin, and stays
-        show(0, Math.min(5, Math.floor(cur * 40)));
+        // sits down, stays a while, stands, and round again
+        const t = clock % 9;
+        show(0, t < 0.8 ? 0 : t < 1.6 ? Math.floor((t - 0.8) * 7) : t < 7 ? 5 : Math.min(11, 6 + Math.floor((t - 7) * 6)));
       } else {
-        x = (0.08 + cur * 0.84) * room; show(0, Math.floor(clamp(cur * 1.15 - 0.07) * (FRAMES - 1)));
+        x = (0.3 + 0.4 * (0.5 - 0.5 * Math.cos(clock * 0.5))) * room; show(0, Math.floor(clock * 9));
       }
       who.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scaleX(${flip})`;
-      raf = seen && cur !== t ? requestAnimationFrame(paint) : 0;
+      raf = requestAnimationFrame(paint);
     };
-    const wake = () => { if (seen && !raf) raf = requestAnimationFrame(paint); };
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; el.classList.toggle("bd-seen", seen); wake(); }, { rootMargin: "20% 0px" });
+    const io = new IntersectionObserver(([e]) => {
+      el.classList.toggle("bd-seen", e.isIntersecting);
+      if (e.isIntersecting && !raf) { clock = 0; before = 0; raf = requestAnimationFrame(paint); }
+      if (!e.isIntersecting) { cancelAnimationFrame(raf); raf = 0; }
+    });
     io.observe(el);
-    window.addEventListener("scroll", wake, { passive: true }); window.addEventListener("resize", wake);
-    paint();
-    return () => { io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("scroll", wake); window.removeEventListener("resize", wake); };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [act]);
 
   return (
@@ -68,7 +88,7 @@ export function Buddy({ act }: { act: Act }) {
       {act === "stairs" && Array.from({ length: STEPS }, (_, i) => <i key={i} style={{ ["--i" as string]: i }} />)}
       <span className="bd-who">
         {act === "seat"
-          ? <img src="/img/buddy/seat.webp" alt="" loading="lazy" decoding="async" />
+          ? ["top", "l", "r"].map((n) => <img key={n} className={`seat-${n}`} src={`/img/buddy/seat-${n}.webp`} alt="" decoding="async" />)
           : uses[act].map((n, k) => <i key={n} className={`bd-cycle bd-${n === "wave" ? "wave" : "move"}`} style={{ opacity: k ? 0 : 1, aspectRatio: `${sheets[n]} / 440`, backgroundImage: `url(/img/buddy/${n}.webp)` }} />)}
       </span>
     </div>

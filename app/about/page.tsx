@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DriftPhotos, VoicePlayer } from "@/components/showcase/About";
+import { BigMe } from "@/components/showcase/BigMe";
 import { Reveal } from "@/components/Reveal";
 import { now, chapters } from "@/content/data";
 
@@ -27,6 +28,7 @@ export default function About() {
         </div>
       </section>
       <div className="wrap">
+        <BigMe />
         <section className="ab-row ab-flip">
           <Photo name="mark-travel" alt="Mark travelling, in a cream hoodie" w={900} h={1125} />
           <div className="ab-text">

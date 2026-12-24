@@ -44,7 +44,7 @@ export default function Home() {
         </ProjectGallery>
 
       <section>
-        <VoiceStages head={<><SectionHead eyebrow="Voices" title="What people who worked with me say." /><Buddy act="sit" /></>} />
+        <VoiceStages head={<SectionHead eyebrow="Voices" title="What people who worked with me say." />} />
       </section>
 
       <CityFlight />
