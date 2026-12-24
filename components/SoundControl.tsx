@@ -1,5 +1,6 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { cue, hold, setSound, unlock, useSound } from "@/lib/audio";
 import { useWelcomePlaying } from "@/lib/welcome";
@@ -7,11 +8,19 @@ import { useWelcomePlaying } from "@/lib/welcome";
 // The only sound control: a small button in the corner. It also gives each new section its transition sound.
 export function SoundControl() {
   const on = useSound(), speaking = useWelcomePlaying(), path = usePathname();
+  const [ready, setReady] = useState(false);
+  // the invitation belongs to the first screen; further down the header button does the job
+  useEffect(() => {
+    const top = () => setReady(window.scrollY < window.innerHeight * 0.7);
+    top(); window.addEventListener("scroll", top, { passive: true });
+    return () => window.removeEventListener("scroll", top);
+  }, [path]);
   useEffect(() => { hold("welcome", speaking); }, [speaking]);
   useEffect(() => {
     const arm = () => unlock();
-    window.addEventListener("pointerdown", arm); window.addEventListener("keydown", arm);
-    return () => { window.removeEventListener("pointerdown", arm); window.removeEventListener("keydown", arm); };
+    const kinds = ["pointerdown", "touchend", "click", "keydown"];
+    kinds.forEach((k) => window.addEventListener(k, arm));
+    return () => kinds.forEach((k) => window.removeEventListener(k, arm));
   }, []);
   useEffect(() => {
     let n = 0;
@@ -26,8 +35,11 @@ export function SoundControl() {
     return () => { io.disconnect(); end.disconnect(); };
   }, [path]);
   return (
+    <>
+    {ready && !on && !speaking && createPortal(<button type="button" className="sound-invite" onClick={() => setSound(true)}><i aria-hidden />Turn on sound</button>, document.body)}
     <button type="button" className="sound-toggle" aria-pressed={on} onClick={() => setSound(!on)} aria-label={on ? "Turn sound off" : "Turn sound on"} title={on ? "Sound on" : "Sound off"}>
       <span aria-hidden data-on={on}><i /><i /><i /><i /></span>
     </button>
+    </>
   );
 }

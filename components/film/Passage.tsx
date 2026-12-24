@@ -36,11 +36,12 @@ export function Passage() {
     // scrolling picks the shot; it only speaks when the scroll crosses into another one
     const scroll = () => {
       const r = s.getBoundingClientRect();
+      if (r.height - innerHeight < 100) return; // phones: one screen, it plays by itself
       const b = Math.min(N - 1, Math.max(0, Math.floor((-r.top / Math.max(1, r.height - innerHeight)) * N)));
       if (b !== bucket.current) { bucket.current = b; setAt(b); }
     };
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) setSet(box.current!.offsetWidth < box.current!.offsetHeight ? "tall" : "wide"); }, { rootMargin: "150% 0px" });
-    const io = new IntersectionObserver(([e]) => { setSeen(e.isIntersecting); if (e.isIntersecting) scroll(); else bucket.current = -1; });
+    const io = new IntersectionObserver(([e]) => { setSeen(e.isIntersecting); if (e.isIntersecting) scroll(); else { bucket.current = -1; if (s.offsetHeight - innerHeight < 100) setAt(0); } });
     near.observe(s); io.observe(s);
     addEventListener("scroll", scroll, { passive: true }); addEventListener("resize", size);
     return () => { near.disconnect(); io.disconnect(); removeEventListener("scroll", scroll); removeEventListener("resize", size); };

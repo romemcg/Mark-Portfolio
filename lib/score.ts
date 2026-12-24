@@ -46,10 +46,14 @@ export function playCue(c: BaseAudioContext, out: AudioNode, name: Cue, t: numbe
   lastVoice.set(c, bus); bus.connect(out);
   const scale = [D, E, Fs, A, B];
   if (name === "on") { note(c, bus, t, D * 2, 0.07, 0.9, -0.2); note(c, bus, t + 0.14, A * 2, 0.05, 1.1, 0.2); }
-  if (name === "section") sweep(c, bus, t, 220, 900, 0.045, 1.2, i % 2 ? -0.4 : 0.4);
+  if (name === "section") { // a rising whoosh, a soft low landing and a glint
+    sweep(c, bus, t, 220, 2600, 0.085, 1.0, i % 2 ? -0.6 : 0.6);
+    tone(c, bus, t + 0.55, D * 1.5, 0.1, 0.02, 0.9, 0, D * 0.75);
+    note(c, bus, t + 0.6, scale[i % 5] * 4, 0.025, 0.8, i % 2 ? 0.5 : -0.5);
+  }
   if (name === "project") note(c, bus, t, scale[i % 5] * 2, 0.04, 0.45, ((i % 5) - 2) / 6);
   if (name === "plate") { note(c, bus, t, A, 0.055, 0.5); sweep(c, bus, t, 600, 1400, 0.025, 0.4, 0.3); }
-  if (name === "transform") { sweep(c, bus, t, 180, 1500, 0.07, 1.4, 0.4); tone(c, bus, t, D / 2, 0.09, 0.6, 1.1); }
+  if (name === "transform") { sweep(c, bus, t, 180, 1500, 0.07, 1.4, 0.4); tone(c, bus, t, D, 0.09, 0.6, 1.1); }
   if (name === "layer") note(c, bus, t, scale[i % 5], 0.06, 0.35, (i - 2) / 6);
   if (name === "chapter") { note(c, bus, t, scale[i % 5], 0.075, 1.3, i % 2 ? 0.25 : -0.25); sweep(c, bus, t, 300, 1100, 0.035, 0.9, 0.4); }
   if (name === "photo") note(c, bus, t, A * 2, 0.03, 0.3);
