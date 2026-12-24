@@ -1387,3 +1387,34 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .cd-stage { position: sticky; top: 62px; bottom: auto; right: auto; width: 100%; max-width: none; height: 36svh; min-height: 250px; z-index: 5; background: rgb(var(--bg)); }
 }
 @media (prefers-reduced-motion: reduce), (max-height: 560px) { .cd-stage { position: relative; top: 0; width: 100%; height: 360px; right: auto; } }
+
+/* the 3D character */
+.bd { position: relative; pointer-events: none; --h: clamp(96px, 20vh, 170px); height: var(--h); max-width: 72rem; margin: 0 auto; width: calc(100% - 2.5rem); }
+.bd-who { position: absolute; left: 0; bottom: 0; height: var(--h); width: calc(var(--h) * .56); will-change: transform; filter: drop-shadow(0 10px 10px rgb(10 23 54 / .22)); }
+.bd-who img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 100%; width: auto; max-width: none; }
+.bd-stairs { --h: clamp(92px, 17vh, 150px); --drop: clamp(60px, 14vh, 130px); height: calc(var(--h) + var(--drop)); margin-bottom: -3rem; }
+.bd-stairs .bd-who { top: 0; bottom: auto; }
+.bd-stairs > i { position: absolute; left: calc((100% - var(--h) * .56) * var(--i) / 5); top: calc(var(--h) + var(--drop) * var(--i) / 5 - 3px); bottom: 0; width: calc((100% - var(--h) * .56) / 5 + 1px); border-top: 5px solid rgb(var(--accent)); border-radius: 4px 4px 0 0; background: linear-gradient(rgb(var(--accent) / .16), rgb(var(--accent) / 0) 85%); }
+.bd-stairs > i:last-of-type { width: calc(var(--h) * .56); }
+.bd-cycle { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 100%; aspect-ratio: 324 / 674; background: url(/img/buddy/walk.webp) 0 0 / 1200% 100% no-repeat; }
+.bd-jump { --h: clamp(92px, 16vh, 140px); height: calc(var(--h) + 50px); margin-top: -1rem; margin-bottom: 1rem; }
+.bd-run { --h: clamp(84px, 15vh, 130px); margin-top: -2.5rem; margin-bottom: -1.5rem; border-bottom: 2px solid rgb(var(--accent) / .25); }
+.bd-run .bd-who { width: calc(var(--h) * .8); }
+.bd-walk { position: absolute; left: 27rem; right: 7.5rem; bottom: -16px; width: auto; max-width: none; --h: clamp(70px, 11.5vh, 112px); margin: 0; }
+.gallery-head, .reel-head { position: relative; }
+.bd-sit { position: absolute; right: 9rem; bottom: -18px; width: auto; height: auto; margin: 0; --h: clamp(76px, 12vh, 124px); }
+.bd-sit .bd-who { position: relative; display: block; animation: bd-idle 3.6s ease-in-out infinite; }
+.bd-seat.bd { width: auto; }
+.signoff { position: relative; --sh: clamp(92px, 17vw, 230px); padding-top: calc(var(--sh) * .6); }
+.bd-seat { position: absolute; top: 0; left: 62%; margin: 0; width: auto; height: auto; --h: var(--sh); z-index: 1; }
+.bd-seat .bd-who { position: relative; display: block; margin-top: calc(1rem + 2.2vw - var(--sh) * .02); }
+@keyframes bd-idle { 50% { translate: 0 -3px; } }
+@media (max-width: 899px) {
+  .bd { --h: 82px; width: calc(100% - 2rem); }
+  .bd-stairs { --h: 80px; --drop: 40px; margin-bottom: -2rem; }
+  .bd-jump { --h: 80px; height: 108px; margin-bottom: 0; }
+  .bd-run { --h: 72px; margin-top: -1.5rem; margin-bottom: -.5rem; }
+  .bd-walk { --h: 60px; width: auto; left: 64%; right: 0; bottom: -2px; }
+  .bd-sit { --h: 58px; width: auto; left: auto; right: 0; bottom: -4px; }
+}
+@media (prefers-reduced-motion: reduce) { .bd-who { animation: none !important; } }

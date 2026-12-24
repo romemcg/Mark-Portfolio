@@ -16,6 +16,7 @@ import { ProjectGallery } from "@/components/film/ProjectGallery";
 import { RotatingClaim, ParticleLines } from "@/components/showcase/Kinetic";
 import { Signature } from "@/components/film/Signature";
 import { VoiceStages } from "@/components/home/VoiceStages";
+import { Buddy } from "@/components/home/Buddy";
 import { PhotoFan } from "@/components/home/PhotoFan";
 
 const closing: [string, string] = ["Shipping is the start.", "The work counts when people use it."];
@@ -27,6 +28,7 @@ export default function Home() {
       <Hero />
       <CompanyDrum />
       <RotatingClaim />
+      <Buddy act="stairs" />
 
       <section className="wrap sec">
         <SectionHead eyebrow="Journey" title="Engineering first. Product ever since." lead="From electronics manufacturing in the Philippines to IoT, digital twin and smart city platforms in the Gulf." />
@@ -35,17 +37,20 @@ export default function Home() {
         <Link href="/career/" className="btn btn-ghost mt-6">The full career timeline <span aria-hidden>→</span></Link>
       </section>
 
-      <ProjectGallery head={<SectionHead eyebrow="Selected work" title={<>Personal <i>&amp;</i> Professional Projects.</>} />}>
+      <Buddy act="jump" />
+
+      <ProjectGallery head={<><SectionHead eyebrow="Selected work" title={<>Personal <i>&amp;</i> Professional Projects.</>} /><Buddy act="walk" /></>}>
           <div className="mt-6 flex flex-wrap gap-3"><Link href="/projects/" className="btn btn-ghost">All projects <span aria-hidden>→</span></Link><Link href="/lab/" className="btn btn-ghost">Try the interactive demos</Link></div>
         </ProjectGallery>
 
       <section>
-        <VoiceStages head={<SectionHead eyebrow="Voices" title="What people who worked with me say." />} />
+        <VoiceStages head={<><SectionHead eyebrow="Voices" title="What people who worked with me say." /><Buddy act="sit" /></>} />
       </section>
 
       <CityFlight />
 
       <Statement text="I follow the signal from the device all the way to the decision." accent={4} />
+      <Buddy act="run" />
 
       <section className="wrap sec">
         <SectionHead eyebrow="Expertise" title="From a sensor on a wall to a decision in a room." lead="The platform work I do, layer by layer. Switch between plain language and technical detail." />
@@ -68,7 +73,7 @@ export default function Home() {
       <div className="sec"><AudienceNav on="" /></div>
       <PhotoFan />
       <TalkCta />
-      <Signature />
+      <div className="signoff"><Buddy act="seat" /><Signature /></div>
     </>
   );
 }
