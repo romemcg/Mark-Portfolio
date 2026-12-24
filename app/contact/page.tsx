@@ -11,7 +11,7 @@ export default function Contact() {
   return (
     <>
       <ContactFinale />
-      <section className="wrap fin-card"><div className="bc-tilt flex justify-center"><BusinessCard /></div><p className="text-sm text-soft">Based in the {site.base}.</p></section>
+      <section className="wrap fin-card"><div className="bc-tilt flex w-full max-w-[460px] justify-center"><BusinessCard /></div><p className="text-sm text-soft">Based in the {site.base}.</p></section>
       {site.formEndpoint && <div className="wrap max-w-xl"><ContactForm /></div>}
       <Signature />
     </>

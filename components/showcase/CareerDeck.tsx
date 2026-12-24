@@ -2,18 +2,17 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { roles, education, projects, certs } from "@/content/data";
-import { projectVisual } from "@/content/visuals";
 import { Logo } from "@/components/Logo";
 import { Drop } from "./Drop";
-import { RobotReel } from "./RobotReel";
+import { CareerStage } from "./CareerStage";
 
 /* eslint-disable @next/next/no-img-element */
 // One full screen per role, everything on it. Scrolling (or the timeline) moves from one to the next.
-const extra: Record<string, { name: string; year: string; art: string; work: string[]; stats: [string, string][] }> = {
-  samsung: { name: "Samsung Electro-Mechanics", year: "2020", art: "samsung-manufacturing-engineering", work: ["samsung-manufacturing-engineering"], stats: [["Feb 2022", "Promoted to Manager"], ["End to end", "Concept to production ramp up"], ["Korea", "Worked with headquarters teams"], ["Awards", "Best Practitioner, Most Improved Process"]] },
-  disruptx: { name: "Disrupt-X", year: "2023", art: "disrupt-x-iot-platforms", work: ["disrupt-x-iot-platforms", "disrupt-x-marketplace"], stats: [["6 months", "Engineer to Product Manager"], ["~15%", "Platform adoption growth"], ["95%+", "UAT success rate"], ["3", "Countries: UAE, KSA, Oman"]] },
-  aldar: { name: "Aldar Properties PJSC", year: "2024", art: "aldar-connected-communities", work: ["aldar-connected-communities"], stats: [["~40%", "Faster failure response"], ["~25%", "Lower energy costs"], ["AED 30M+", "Digital platforms portfolio"], ["3", "Developments"]] },
-  terminus: { name: "Terminus Group", year: "2025", art: "terminus-presales-programmes", work: ["terminus-presales-programmes"], stats: [["15", "Smart home use cases"], ["50+", "Property developers mapped"], ["4", "Hospitality solution pillars"], ["13", "Technology domains (proposal)"]] },
+const extra: Record<string, { name: string; year: string; work: string[]; stats: [string, string][] }> = {
+  samsung: { name: "Samsung Electro-Mechanics", year: "2020", work: ["samsung-manufacturing-engineering"], stats: [["Feb 2022", "Promoted to Manager"], ["End to end", "Concept to production ramp up"], ["Korea", "Worked with headquarters teams"], ["Awards", "Best Practitioner, Most Improved Process"]] },
+  disruptx: { name: "Disrupt-X", year: "2023", work: ["disrupt-x-iot-platforms", "disrupt-x-marketplace"], stats: [["6 months", "Engineer to Product Manager"], ["~15%", "Platform adoption growth"], ["95%+", "UAT success rate"], ["3", "Countries: UAE, KSA, Oman"]] },
+  aldar: { name: "Aldar Properties PJSC", year: "2024", work: ["aldar-connected-communities"], stats: [["~40%", "Faster failure response"], ["~25%", "Lower energy costs"], ["AED 30M+", "Digital platforms portfolio"], ["3", "Developments"]] },
+  terminus: { name: "Terminus Group", year: "2025", work: ["terminus-presales-programmes"], stats: [["15", "Smart home use cases"], ["50+", "Property developers mapped"], ["4", "Hospitality solution pillars"], ["13", "Technology domains (proposal)"]] },
 };
 const list = [...roles].sort((a, b) => a.start - b.start);
 const short: Record<string, string> = { samsung: "Samsung", disruptx: "Disrupt-X", aldar: "Aldar", terminus: "Terminus" };
@@ -28,6 +27,11 @@ export function CareerDeck() {
     const el = ref.current!; let raf = 0;
     const read = () => {
       raf = 0;
+      if (innerWidth < 900) {
+        const slides = Array.from(el.querySelectorAll(".cd-slide"));
+        let on = 0; slides.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.66) on = i; });
+        setAt(on); return;
+      }
       const r = el.getBoundingClientRect(), p = Math.min(0.999, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
       setAt(Math.floor(p * n));
     };
@@ -51,6 +55,7 @@ export function CareerDeck() {
   return (
     <section ref={ref} className="cd" style={{ ["--stops" as string]: n }} aria-label="Career, role by role">
       <div className="cd-pin">
+        <CareerStage at={at} />
         <article className={slide(0)}>
           <div className="cd-fit cd-intro">
             <div>
@@ -63,12 +68,11 @@ export function CareerDeck() {
               </div>
               <button type="button" className="btn btn-accent" onClick={() => go(1)}>Start at 2020 <span aria-hidden>→</span></button>
             </div>
-            <figure className="cd-photo"><img src="/img/mark-about.webp" alt="Mark Gomez" /></figure>
           </div>
         </article>
 
         {list.map((r, k) => {
-          const x = extra[r.id], v = projectVisual[x.art];
+          const x = extra[r.id];
           return (
             <article key={r.id} className={slide(k + 1)}>
               <div className={r.bullets.join("").length > 900 ? "cd-fit cd-job dense" : "cd-fit cd-job"}>
@@ -81,7 +85,6 @@ export function CareerDeck() {
                   <p className="cd-tools">{[...r.tools, ...r.transferable].join("  ·  ")}</p>
                   <p className="cd-links">{x.work.map((w) => { const p = projects.find((q) => q.slug === w); return p && <Link key={w} href={`/projects/${w}/`} tabIndex={at === k + 1 ? 0 : -1}>{p.name} <span aria-hidden>→</span></Link>; })}</p>
                 </div>
-                <figure className="cd-art">{r.id === "terminus" ? <RobotReel active={at === k + 1} /> : <img src={v.src} alt={v.alt} loading="lazy" decoding="async" />}</figure>
               </div>
             </article>
           );
