@@ -543,7 +543,10 @@ export const projects: Project[] = [
     results: ["About 15% platform adoption growth and acceptance above 95% across documented UAT scenarios (reported figure)."],
     gallery: [
       { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Masdar_City_in_March_2022_01.jpg/1920px-Masdar_City_in_March_2022_01.jpg", alt: "Masdar City, Abu Dhabi, at night", caption: "Masdar City: smart city solutions, environmental monitoring and occupancy tracking." },
-      { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Dining_District%2C_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg/1920px-Dining_District%2C_Al_Ghurair_Center_%5E1_-_Flickr_-_Abubakr_Saeed.jpg", alt: "Dining District at Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
+      { src: "/img/sites/ghurair.webp", alt: "Al Ghurair Centre", caption: "Al Ghurair Centre: environmental monitoring and asset tracking." },
+      { src: "/img/sites/golf.webp", alt: "Emirates Golf Club", caption: "Emirates Golf Club: environmental monitoring and asset tracking." },
+      { src: "/img/sites/equestrian.webp", alt: "Abu Dhabi Equestrian Club", caption: "Abu Dhabi Equestrian Club: environmental monitoring." },
+      { src: "/img/sites/alwasl.webp", alt: "Al Wasl residential community", caption: "Al Wasl Residence: smart city solutions and environmental monitoring." },
     ],
     viz: "fleet",
   },
