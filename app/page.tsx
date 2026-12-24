@@ -39,7 +39,7 @@ export default function Home() {
 
       <Buddy act="jump" />
 
-      <ProjectGallery head={<><SectionHead eyebrow="Selected work" title={<>Personal <i>&amp;</i> Professional Projects.</>} /><Buddy act="walk" /></>}>
+      <ProjectGallery head={<><SectionHead eyebrow="Selected work" title={<>Personal <i>&amp;</i> Professional Projects.</>} /></>}>
           <div className="mt-6 flex flex-wrap gap-3"><Link href="/projects/" className="btn btn-ghost">All projects <span aria-hidden>→</span></Link><Link href="/lab/" className="btn btn-ghost">Try the interactive demos</Link></div>
         </ProjectGallery>
 
