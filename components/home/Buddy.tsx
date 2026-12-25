@@ -25,7 +25,7 @@ export function Buddy({ act }: { act: Act }) {
         let top = 0, left = 0;
         for (let n: HTMLElement | null = g; n && n !== el.parentElement; n = n.offsetParent as HTMLElement | null) { top += n.offsetTop; left += n.offsetLeft; }
         // the top of a capital sits about 0.31em down the letter box, his seat about 66% down the picture
-        el.style.top = `${top + size * 0.06 - who.offsetHeight * 0.655}px`;
+        el.style.top = `${top + size * (innerWidth < 768 ? -0.19 : 0.06) - who.offsetHeight * 0.655}px`;
         el.style.left = `${Math.min(box.width - who.offsetWidth, left + g.offsetWidth * 0.55 - who.offsetWidth / 2)}px`;
       };
       const watch = new ResizeObserver(sit); watch.observe(el.parentElement!);
