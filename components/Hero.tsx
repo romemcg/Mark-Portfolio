@@ -67,6 +67,7 @@ export function Hero() {
               <a href="/Mark-Gomez-CV.pdf" download className="px-2 py-2 text-sm text-soft underline decoration-accent underline-offset-4 hover:text-accent">Download CV</a>
             </div>
           </div>
+          <p className="ed-story">I grew up in Batangas, Philippines, with big dreams and no clear idea where life would lead me. <b>Today I build connected products in the UAE.</b></p>
           <Lens />
         </div>
       </section>
