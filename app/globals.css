@@ -245,7 +245,7 @@ body::before { background: radial-gradient(60rem 40rem at 85% -8%, rgb(var(--pag
 @keyframes ctaGlow { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--accent) / 0); } 50% { box-shadow: 0 0 20px 2px rgb(var(--accent) / .45); } }
 @media (prefers-reduced-motion: reduce) { .portrait-float, .portrait-aura, .portrait-ring, .portrait-halo, .portrait-orbit, .orb-float, .orb-live::before, .orb-live::after, .cta-pulse, .cta-pulse::after, .cta-glow { animation: none; } .portrait-tilt, .portrait-face img { transition: none; } }
 ::view-transition-group(site-header) { z-index: 100; }
-header { view-transition-name: site-header; }
+header.sticky { view-transition-name: site-header; }
 
 .live-dot { width: 7px; height: 7px; border-radius: 99px; background: rgb(var(--signal)); box-shadow: 0 0 10px rgb(var(--signal)); }
 
@@ -1533,9 +1533,6 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .pv[data-tone="light"] { --bg: #e9eefb; --fg: #0d1630; --mut: #4b5a85; --rule: rgb(20 50 130 / .12); }
   .pv-pin { position: sticky; top: 65px; height: calc(100svh - 65px); overflow: hidden; display: flex; flex-direction: column; padding: 22px 30px 10px; color: var(--fg);
     background: linear-gradient(var(--rule) 1px, transparent 1px) 0 18% / 100% 33%, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 8% 0 / 42% 100%, var(--bg); transition: background-color .7s, color .7s; }
-  .pv-photo { position: absolute; width: 27vw; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 14px 30px -16px rgb(0 0 0 / .6); translate: 0 calc(var(--p, 0) * -46vh); }
-  .pv-photo.p0 { left: -19vw; top: 26%; rotate: -5deg; } .pv-photo.p1 { right: -16vw; top: 58%; rotate: 4deg; } .pv-photo.p2 { right: -18vw; top: 20%; width: 24vw; rotate: 6deg; translate: 0 calc(var(--p, 0) * -16vh); }
-  .pv-photo.p3 { left: -17vw; top: 92%; width: 24vw; rotate: 3deg; translate: 0 calc(var(--p, 0) * -74vh); }
   .pv-count { position: relative; text-align: center; font: 600 .66rem/1 "DM Mono", ui-monospace, monospace; letter-spacing: .24em; text-transform: uppercase; color: var(--mut); }
   .pv-count::after { content: ""; display: block; width: 46px; height: 2px; margin: 12px auto 0; background: linear-gradient(90deg, #5b8cff var(--w), var(--rule) var(--w)); }
   .pv-stack { position: relative; flex: 1; min-height: 0; }
@@ -1543,8 +1540,12 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .pv figure.on { opacity: 1; translate: 0; }
   .pv-org { min-height: 30px; margin-bottom: 18px; display: grid; place-items: center; font: 700 1.25rem/1.15 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; }
   .pv-org img { height: 30px; width: auto; max-width: 150px; object-fit: contain; }
-  .pv blockquote { font-family: "Fraunces", Georgia, serif; line-height: 1.34; font-size: 1.55rem; text-wrap: pretty; }
-  .pv blockquote[data-size="m"] { font-size: 1.2rem; line-height: 1.4; } .pv blockquote[data-size="s"] { font-size: .95rem; line-height: 1.45; }
+  .pv blockquote { position: relative; max-width: 34ch; font-size: 1.3rem; line-height: 1.5; font-weight: 400; text-wrap: pretty; }
+  .pv blockquote::before { content: "“"; display: block; height: .62em; margin-bottom: 6px; font: 700 3.6rem/1 Georgia, "Times New Roman", serif; color: #5b8cff; }
+  .pv blockquote::after { content: "”"; font-weight: 700; color: #5b8cff; margin-left: 2px; }
+  .pv blockquote em { font-style: normal; font-weight: 700; color: #8fb2ff; }
+  .pv[data-tone="light"] blockquote em { color: #1f4fc4; }
+  .pv blockquote[data-size="m"] { font-size: 1.1rem; line-height: 1.5; } .pv blockquote[data-size="s"] { font-size: .95rem; line-height: 1.5; max-width: 40ch; }
   .pv figcaption { margin-top: 20px; display: grid; justify-items: center; gap: 6px; }
   .pv figcaption b { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
   .pv figcaption span { font: 500 .6rem/1.5 "DM Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
@@ -1552,7 +1553,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .pv-skip { position: relative; align-self: center; font-size: .72rem; color: var(--mut); text-decoration: underline; padding: 6px; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-  .pv { height: auto; } .pv-pin { position: static; height: auto; } .pv figure { position: static; opacity: 1; translate: 0; margin-block: 24px; } .pv-photo, .pv-skip { display: none; }
+  .pv { height: auto; } .pv-pin { position: static; height: auto; } .pv figure { position: static; opacity: 1; translate: 0; margin-block: 24px; } .pv-skip { display: none; }
 }
 
 /* one photo: the first screen's figure becomes the circle */
@@ -1562,7 +1563,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .ed-me { visibility: hidden; scale: none !important; animation: none !important; }
   .mlens { display: block; position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; --g: clamp(0, var(--p, 0) * 2.6, 1); --q: clamp(0, (var(--p, 0) - .5) * 3.2, 1); --r: min(37vw, 25svh); }
   .mlens::before { content: ""; position: absolute; inset: 0; background: #050b18; opacity: clamp(0, var(--g) * 1.6, 1); }
-  .mlens-words { position: absolute; inset: 0; z-index: 3; opacity: clamp(0, (var(--p, 0) - .26) * 7, 1); font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; text-align: center; }
+  .mlens-words { position: absolute; inset: 0; z-index: 3; opacity: clamp(0, (var(--p, 0) - .38) * 9, 1); font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; text-align: center; }
   .mlens-words p { position: absolute; left: 16px; right: 16px; font-size: 1.75rem; line-height: 1.1; color: #f4f7ff; bottom: calc(54% + var(--r) + 26px); }
   .mlens-words p + p { bottom: auto; top: calc(46% + var(--r) + 34px); color: #8fb2ff; font-size: 1.35rem; }
   .mlens-glass { position: absolute; inset: 0; z-index: 2; clip-path: circle(calc(150% - var(--g) * (150% - var(--r))) at 50% 46%); }
@@ -1592,14 +1593,14 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 /* phones: one continuous page, nothing to switch or pick */
 @media (max-width: 767px) {
   .wp { background: radial-gradient(90% 50% at 50% 40%, #1b3478, #0b1226 75%); color: #f1f4ff; padding: 64px 0 48px; overflow: clip; }
-  .wp h2 { padding: 0 20px 36px; font: 700 2.5rem/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
-  .wp h2 span { display: block; font: 400 2.2rem/1.1 "Fraunces", Georgia, serif; letter-spacing: -.01em; color: #8fb2ff; }
+  .wp h2 { padding: 0 20px 32px; font: 600 2.4rem/1.04 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; }
+  .wp h2 span { display: block; color: #8fb2ff; }
   .wp ol { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 0 9vw 8px; list-style: none; scrollbar-width: none; }
   .wp li { flex: 0 0 82vw; scroll-snap-align: center; margin: 0; position: relative; padding-top: 52px; }
   .wp li > b { position: absolute; top: 0; left: -6px; font: 700 6.2rem/1 "Space Grotesk", system-ui, sans-serif; color: transparent; -webkit-text-stroke: 1px rgb(150 178 255 / .35); }
   .wp figure { position: relative; aspect-ratio: 4 / 3.3; border-radius: 14px; overflow: hidden; background: #14255a; }
   .wp figure img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-  .wp h3 { margin-top: 20px; font: 700 1.35rem/1.15 "Space Grotesk", system-ui, sans-serif; text-transform: uppercase; }
+  .wp h3 { margin-top: 20px; font: 600 1.4rem/1.15 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; }
   .wp p { margin-top: 8px; color: #b7c6ea; line-height: 1.5; font-size: .95rem; }
   .wp a.go { display: inline-block; margin-top: 8px; min-height: 44px; line-height: 44px; font: 600 .7rem/44px "DM Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: #7da2ff; }
   .wp .swipe { padding: 14px 20px 0; font: 600 .66rem/1 "DM Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; color: #8fa0cc; }
@@ -1632,3 +1633,39 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .ph-outside .go { display: inline-block; min-height: 44px; line-height: 44px; margin-top: 8px; font-weight: 700; color: rgb(var(--accent)); }
 }
 @media (max-width: 767px) { .wp .more .btn { background: transparent !important; color: #f1f4ff !important; border: 1px solid rgb(255 255 255 / .35) !important; box-shadow: none !important; } }
+
+/* the open menu is a solid full screen sheet, nothing showing through */
+@media (max-width: 1023px) {
+  header:has([aria-expanded="true"]) { background: rgb(var(--bg)) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  header #mobile-nav { height: calc(100dvh - 4rem); align-content: start; background: rgb(var(--bg)); }
+}
+
+/* a journey card opens that chapter on the career page */
+.story-go { display: inline-block; margin-top: 14px; font-weight: 700; font-size: .85rem; color: #a9c4ff; grid-column: 1 / -1; }
+.story-go::after { content: ""; position: absolute; inset: 0; z-index: 4; }
+
+/* phones: the factory to smart city film uses the site's 3D scenes, shown whole, in the site's blue and type */
+@media (max-width: 767px) {
+  .passage .passage-pin, .passage { background: #0f2456; }
+  .passage .ps-shade, .passage .passage-vignette { display: none; }
+  .passage .ps-media { position: absolute; inset: 0; animation: none; transform: none; }
+  .passage .ps-media img { position: absolute; left: 0; top: 6%; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent); transform: none; animation: none; }
+  .passage .ps-words { position: absolute; left: 20px; right: 20px; bottom: 112px; top: auto; font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; font-size: 2.4rem; line-height: 1.06; letter-spacing: -.02em; color: #f4f7ff; text-align: left; text-shadow: none; }
+  .passage .ps-meta { position: absolute; left: 20px; right: 20px; bottom: 62px; top: auto; font-size: .9rem; line-height: 1.45; color: #c9d8ff; text-align: left; text-shadow: none; }
+}
+@media (max-width: 767px) and (max-height: 720px) {
+  .pv-pin { padding-top: 14px; }
+  .pv-org { margin-bottom: 8px; }
+  .pv blockquote::before { font-size: 2.6rem; margin-bottom: 0; }
+  .pv blockquote[data-size="s"] { font-size: .84rem; line-height: 1.4; }
+  .pv figcaption { margin-top: 10px; gap: 3px; }
+  .pv figcaption img, .pv figcaption i { width: 42px; height: 42px; margin-top: 4px; }
+}
+@media (max-width: 767px) {
+  .passage .ps-shot { background: #0f2456; }
+  .passage .ps-meta { transform: none !important; max-width: none; margin: 0; }
+}
+@media (max-width: 767px) { .passage .ps-shot .ps-meta { left: 20px; right: 20px; width: auto; translate: none; background: none; border-radius: 0; padding: 0; text-align: left; } }
+
+/* a passing recommendation clears out before the next one arrives */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) { .pv figure:not(.on) { transition: opacity .12s, translate .12s; } .pv figure.on { transition: opacity .35s .12s, translate .5s .12s cubic-bezier(.2,.7,.2,1); } }

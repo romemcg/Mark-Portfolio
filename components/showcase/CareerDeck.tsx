@@ -15,7 +15,7 @@ const extra: Record<string, { name: string; year: string; work: string[]; stats:
   terminus: { name: "Terminus Group", year: "2025", work: ["terminus-presales-programmes"], stats: [["15", "Smart home use cases"], ["50+", "Property developers mapped"], ["4", "Hospitality solution pillars"], ["13", "Technology domains (proposal)"]] },
 };
 const list = [...roles].sort((a, b) => a.start - b.start);
-const short: Record<string, string> = { samsung: "Samsung", disruptx: "Disrupt-X", aldar: "Aldar", terminus: "Terminus" };
+const short: Record<string, string> = { samsung: "Samsung", disruptx: "Disrupt-X", aldar: "Aldar Properties PJSC", terminus: "Terminus Group" };
 const stops = [["Hello", "Intro"], ...list.map((r) => [extra[r.id].year, short[r.id]]), ["Now", "northmark"]];
 
 export function CareerDeck() {
@@ -48,6 +48,19 @@ export function CareerDeck() {
     document.fonts.ready.then(size); read();
     return () => { removeEventListener("scroll", ask); removeEventListener("resize", size); cancelAnimationFrame(raf); };
   }, [n]);
+
+  // phones stack the roles, so a link to one role goes to that role's own screen
+  useEffect(() => {
+    const k = list.findIndex((r) => `#${r.id}` === location.hash);
+    if (k < 0 || innerWidth >= 900) return;
+    const land = () => { const s = ref.current?.querySelectorAll<HTMLElement>(".cd-slide")[k + 1]; const h = s?.querySelector<HTMLElement>(".cd-name"), stage = ref.current?.querySelector<HTMLElement>(".cd-pin > :first-child");
+      // the picture stays pinned at the top, so the company name has to land just under it
+      if (h) scrollTo({ top: h.getBoundingClientRect().top + scrollY - 76 - (stage?.offsetHeight ?? 0), behavior: "instant" }); };
+    const t = [60, 350, 900].map((ms) => setTimeout(land, ms));
+    const stop = () => t.forEach(clearTimeout);
+    addEventListener("touchstart", stop, { once: true, passive: true });
+    return () => { stop(); removeEventListener("touchstart", stop); };
+  }, []);
 
   const go = (i: number) => { const el = ref.current!; scrollTo({ top: el.offsetTop + (el.offsetHeight - innerHeight) * ((i + 0.5) / n), behavior: "smooth" }); };
   const slide = (i: number) => `cd-slide${at === i ? " on" : ""}${i < at ? " past" : ""}`;

@@ -25,7 +25,7 @@ const stress: Record<string, string> = {
   "Kuhan Jaganathan": "elevated collaboration across the teams and clients", "Nazha Nayim": "quickly learn and adapt to new challenges",
   "Ruba Ibrahim": "breaking down complex needs into detailed story maps", "Hanaa Othman": "dedicated and collaborative",
 };
-const twoTone = (quote: string, name: string) => {
+export const twoTone = (quote: string, name: string) => {
   const key = stress[name], at = key ? quote.indexOf(key) : -1;
   return at < 0 ? quote : <>{quote.slice(0, at)}<em>{key}</em>{quote.slice(at + key.length)}</>;
 };

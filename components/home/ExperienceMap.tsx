@@ -6,7 +6,7 @@ import { MAP_H, MAP_HI, MAP_LAND, MAP_W, project } from "@/lib/mapData";
 const places = [
   { id: "ph", name: "Batangas, Philippines", ll: [121.0, 13.8], tag: "Home and first chapter", text: "Electronics engineering at the University of Batangas, then Samsung Electro-Mechanics in the Philippines.", dx: 0, dy: 28, anchor: "middle", short: "Philippines" },
   { id: "kr", name: "South Korea", ll: [127.1, 37.3], tag: "Headquarters collaboration", text: "Coordinated with teams at Samsung headquarters in South Korea.", dx: -14, dy: 7, anchor: "end", short: "South Korea" },
-  { id: "ae", name: "United Arab Emirates", ll: [54.8, 24.7], tag: "Base since 2023", text: "Disrupt-X in Dubai, Aldar in Abu Dhabi and Terminus Group in Dubai.", dx: 0, dy: -20, anchor: "middle", short: "UAE" },
+  { id: "ae", name: "United Arab Emirates", ll: [54.8, 24.7], tag: "Base since 2023", text: "Disrupt-X in Dubai, Aldar Properties PJSC in Abu Dhabi and Terminus Group in Dubai.", dx: 0, dy: -20, anchor: "middle", short: "UAE" },
   { id: "sa", name: "Saudi Arabia", ll: [46.7, 24.7], tag: "Client markets", text: "IoT SaaS platforms for smart city and enterprise clients at Disrupt-X.", dx: 0, dy: 28, anchor: "middle", short: "Saudi Arabia" },
   { id: "om", name: "Oman", ll: [58.4, 23.6], tag: "Client markets", text: "IoT SaaS platforms for smart city and enterprise clients at Disrupt-X.", dx: 16, dy: 26, anchor: "start", short: "Oman" },
 ];

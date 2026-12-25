@@ -39,7 +39,7 @@ export function BlueprintStory() {
         <Chapter n="03" title="What happened after selection"><p>I paired the framework with MVP site selection criteria and post deployment adoption tracking. Delivery is not the finish line, adoption is.</p></Chapter>
         <Chapter n="04" title="What the evidence supports"><p>The framework was applied across Saadiyat, Mamsha and The Grove. It structured solution evaluation and reduced repeated planning work.</p><p className="rounded-2xl border border-line/15 bg-tint p-4 text-base">I do not publish a measured time saving, and this does not claim that every evaluated workstream reached go live.</p></Chapter>
         <Chapter n="05" title="What I took from it"><p>A framework needs the same care as a product: a clear user, a specific job and a reason to return to it.</p></Chapter>
-        <div className="mt-6 flex flex-wrap gap-3"><Link href="/projects/aldar-connected-communities/" className="btn btn-accent">The wider Aldar programme <span aria-hidden>→</span></Link></div>
+        <div className="mt-6 flex flex-wrap gap-3"><Link href="/projects/aldar-connected-communities/" className="btn btn-accent">The wider Aldar Properties PJSC programme <span aria-hidden>→</span></Link></div>
       </div>
     </article>
   );

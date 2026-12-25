@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { roles } from "@/content/data";
 import { cue } from "@/lib/audio";
+import Link from "next/link";
 
 /* eslint-disable @next/next/no-img-element */
 // The career as chapters that stack: each one slides over the last, which sinks back.
@@ -49,6 +50,7 @@ export function CareerStory() {
             <h3>{ch.turn}</h3>
             <p className="story-role">{r.title}, {r.company}</p>
             <p className="story-sum">{r.summary}</p>
+            <Link className="story-go" href={`/career/#${ch.id}`}>See this on my career timeline<span className="sr-only">: {r.company}</span> <span aria-hidden>↗</span></Link>
             <ul>{r.transferable.map((t) => <li key={t}>{t}</li>)}</ul>
           </li>
         );

@@ -17,14 +17,14 @@ export const caseLevel: Record<string, Level> = {
 };
 
 export const proof = [
-  { value: "~40%", label: "faster infrastructure failure response", where: "Aldar" },
-  { value: "AED 30M+", label: "digital platforms portfolio exposure", where: "Aldar" },
+  { value: "~40%", label: "faster infrastructure failure response", where: "Aldar Properties PJSC" },
+  { value: "AED 30M+", label: "digital platforms portfolio exposure", where: "Aldar Properties PJSC" },
   { value: "95%+", label: "reported UAT success rate", where: "Disrupt-X" },
 ];
 
 export type Story = { title: string; where: string; level: Level; problem: string; mine: string; decision: string; tech: string; result: string; href: string };
 export const stories: Story[] = [
-  { title: "A repeatable way to choose smart city solutions", where: "Aldar", level: "Delivered at employer",
+  { title: "A repeatable way to choose smart city solutions", where: "Aldar Properties PJSC", level: "Delivered at employer",
     problem: "Solutions were evaluated one at a time, often from vendor pitches, and each development repeated the planning.",
     mine: "Defined the blueprint: digital use cases, a vendor evaluation checklist, scoring criteria and an impact assessment.",
     decision: "Score first, shortlist second. One framework reused beat three bespoke assessments.",
@@ -36,7 +36,7 @@ export const stories: Story[] = [
     decision: "Treat adoption, not connectivity, as the problem to solve, and turn operator feedback into requirements.",
     tech: "LoRaWAN, NB-IoT, Sigfox, BLE and cellular connectivity, APIs and dashboards, user acceptance testing.",
     result: "About 15% platform adoption growth and a 95%+ UAT success rate, as shared team outcomes.", href: "/projects/disrupt-x-iot-platforms/" },
-  { title: "Framing what to prove before building", where: "Terminus", level: "Proposals and POC framing",
+  { title: "Framing what to prove before building", where: "Terminus Group", level: "Proposals and POC framing",
     problem: "Government and enterprise needs had to become solutions engineering could validate and deliver.",
     mine: "Led requirements and solution framing for municipal infrastructure, and supported smart destination use case definition.",
     decision: "Prioritise the most feasible ideas and agree the POC validation path and success criteria first.",

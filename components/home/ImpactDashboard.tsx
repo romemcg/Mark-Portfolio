@@ -7,9 +7,9 @@ import { CountUp } from "../CountUp";
 import { Logo } from "../Logo";
 
 const views = [
-  { id: "aldar", tab: "Aldar" },
+  { id: "aldar", tab: "Aldar Properties PJSC" },
   { id: "disruptx", tab: "Disrupt-X" },
-  { id: "terminus", tab: "Terminus" },
+  { id: "terminus", tab: "Terminus Group" },
   { id: "samsung", tab: "Samsung" },
 ];
 
