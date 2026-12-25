@@ -1686,7 +1686,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .passage .passage-pin, .passage, .passage .ps-shot { background: #0f2456; }
   .passage .ps-shade, .passage .passage-vignette { display: none; }
   .passage .ps-media { animation: none; }
-  .passage .ps-media img { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: min(66vw, 140vh); height: auto; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+  .passage .ps-media img { position: absolute; right: 4vw; top: 50%; translate: 0 -50%; width: min(60vw, 118vh); height: auto; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 7%, #000 96%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 7%, #000 96%, transparent); mask-composite: intersect; }
   .passage .ps-shot .ps-words { left: 6vw; right: auto; top: 36%; bottom: auto; text-align: left; font-size: min(5.6vw, 10vh); line-height: 1.02; letter-spacing: -.02em; text-shadow: none; }
   .passage .ps-shot .ps-words span { display: block; margin: 0; }
   .passage .ps-shot .ps-meta { left: 6vw; right: auto; bottom: 22%; top: auto; translate: none; width: auto; max-width: 30vw; text-align: left; background: none; border-radius: 0; padding: 0; color: #c9d8ff; }
