@@ -6,7 +6,7 @@ const places = [
   { name: "SAMSUNG", context: "Electronic components, from concept to mass production", logo: "samsung-light", serif: false, url: "https://www.samsungsem.com", line: "Samsung Electro-Mechanics, 2020 to 2023" },
   { name: "Disrupt-X", context: "IoT platforms for smart city and enterprise clients", logo: "disruptx-light", serif: true, url: "https://www.disrupt-x.io", line: "Disrupt-X, Product Manager, 2023 to 2024" },
   { name: "ALDAR", context: "Smart community technology, from vision to daily operations", logo: "aldar-light", serif: false, url: "https://www.aldar.com", line: "Aldar Properties, Smart City Lead, 2024 to 2025" },
-  { name: "Terminus", context: "AIoT and smart city solutions, from the vendor side", logo: "terminus-light", serif: true, url: "https://www.terminusgroup.com", line: "Terminus Group, AIoT platforms, 2025 to 2026" },
+  { name: "Terminus Group", context: "AIoT and smart city solutions, from the vendor side", logo: "terminus-light", serif: true, url: "https://www.terminusgroup.com", line: "Terminus Group, AIoT platforms, 2025 to 2026" },
 ];
 // two drums turning against each other, two employers on each, so no name is ever shown twice
 const rows = [[0, 2], [1, 3]].map((ids) => ids.flatMap((c) => [...[...places[c].name].map((ch) => ({ ch, serif: places[c].serif, star: false })), { ch: "✦", serif: false, star: true }]));

@@ -72,7 +72,7 @@ export function CommandPalette() {
             </button>
           </li>
         ))}
-        {!list.length && <li className="p-6 text-center text-sm text-soft">No matches. Try IoT, Aldar or AI.</li>}
+        {!list.length && <li className="p-6 text-center text-sm text-soft">No matches. Try IoT, Aldar Properties PJSC or AI.</li>}
       </ul>
     </dialog>
   );

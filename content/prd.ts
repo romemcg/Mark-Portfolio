@@ -409,7 +409,7 @@ export const prds: Record<string, Prd> = {
       { name: "Engineering and solution architects", need: "Requirements they can validate." },
     ],
     scope: {
-      in: ["A Dubai Municipality wastewater management initiative", "Miral Smart Destination and Al Wasl Smart Home", "An Aldar smart home mock up villa", "Terminus AI City Operating System (TacOS) and IoC digital twin solutions", "Product requirement documents and integration specifications"],
+      in: ["A Dubai Municipality wastewater management initiative", "Miral Smart Destination and Al Wasl Smart Home", "An Aldar Properties PJSC smart home mock up villa", "Terminus Group AI City Operating System (TacOS) and IoC digital twin solutions", "Product requirement documents and integration specifications"],
       out: ["Commercial terms and client confidential detail"],
     },
     note: "Employer work. Contributed to proposals, solution definition and requirements. No outcome figures are claimed.",

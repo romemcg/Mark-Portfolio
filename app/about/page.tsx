@@ -30,8 +30,7 @@ export default function About() {
         <section className="ab-row ab-flip">
           <Photo name="mark-travel" alt="Mark travelling, in a cream hoodie" w={900} h={1125} />
           <div className="ab-text">
-            <h2>The quiet type.</h2>
-            <p>I&apos;ve always been more comfortable observing, listening, and figuring things out than being the loudest person in the room. I&apos;m curious by nature, constantly learning, and sometimes guilty of overthinking before taking the first step.</p>
+            <h2>Still moving.</h2>
             <p>My journey hasn&apos;t been a straight line. I&apos;ve changed directions, started over, made mistakes, and discovered interests I never imagined I&apos;d pursue. From engineering and technology to building products, exploring business ideas, improving my health, and learning how to enjoy life beyond work.</p>
             <p>I&apos;m still learning to speak up, put myself out there, and share the journey instead of waiting until everything is perfect.</p>
           </div>

@@ -18,8 +18,8 @@ const builds: { name: string; level: Level; fact: string; stack: string; href: s
 ];
 const integration = [
   ["Connectivity", "LoRaWAN, NB-IoT, Sigfox, BLE and cellular, through structured integration and UAT at Disrupt-X."],
-  ["Integration", "Requirements across IoT devices, gateways, APIs, data services, digital twins, dashboards and applications at Terminus."],
-  ["Operations", "Smart parking, building intelligence, predictive maintenance and Command and Control Centre work at Aldar, with Siemens, ID Cube and Parkonic."],
+  ["Integration", "Requirements across IoT devices, gateways, APIs, data services, digital twins, dashboards and applications at Terminus Group."],
+  ["Operations", "Smart parking, building intelligence, predictive maintenance and Command and Control Centre work at Aldar Properties PJSC, with Siemens, ID Cube and Parkonic."],
   ["Engineering base", "BS Electronics Engineering and Registered Electronics Engineer. Component development to mass production at Samsung."],
 ];
 

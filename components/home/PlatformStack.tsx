@@ -8,11 +8,11 @@ import StackImages from "./StackImages";
 
 // Bottom to top. Evidence lines restate verified experience from content/data.ts.
 export const layers = [
-  { name: "Physical assets", plain: "The real things: rooms, pumps, parking bays and the sensors fitted to them.", tech: "Field devices and building systems such as BMS, access control, CCTV and fire alarm.", where: "Aldar: technical site surveys for 80+ assets on Project Nexus.", href: "/career/" },
+  { name: "Physical assets", plain: "The real things: rooms, pumps, parking bays and the sensors fitted to them.", tech: "Field devices and building systems such as BMS, access control, CCTV and fire alarm.", where: "Aldar Properties PJSC: technical site surveys for 80+ assets on Project Nexus.", href: "/career/" },
   { name: "Connectivity", plain: "How a reading travels from a device to software without getting lost.", tech: "LoRaWAN, NB-IoT, Sigfox, BLE, Wi-Fi and cellular, with gateways and integration testing.", where: "Disrupt-X: device testing and integration across these protocols.", href: "/projects/disrupt-x-iot-platforms/" },
-  { name: "Platform", plain: "One place where data from many vendors is cleaned up, stored and made usable.", tech: "IoT SaaS, APIs, data flows, PRDs and integration flow specifications across device, middleware and application layers.", where: "Terminus: product definition for AIoT platforms.", href: "/projects/terminus-presales-programmes/" },
+  { name: "Platform", plain: "One place where data from many vendors is cleaned up, stored and made usable.", tech: "IoT SaaS, APIs, data flows, PRDs and integration flow specifications across device, middleware and application layers.", where: "Terminus Group: product definition for AIoT platforms.", href: "/projects/terminus-presales-programmes/" },
   { name: "Digital twin", plain: "A living model of the place, so people can see what is happening and test what to do.", tech: "Digital twin and command centre solutions that bind telemetry to spatial context.", where: "Interactive case study: one building followed end to end.", href: "/case-study/" },
-  { name: "Decisions", plain: "What the people running the place do differently because of all this.", tech: "Dashboards, adoption tracking, governance and supervised automation.", where: "Aldar: workflow improvements contributed to about 40% faster failure response.", href: "/case-studies/smart-city-solution-blueprint/" },
+  { name: "Decisions", plain: "What the people running the place do differently because of all this.", tech: "Dashboards, adoption tracking, governance and supervised automation.", where: "Aldar Properties PJSC: workflow improvements contributed to about 40% faster failure response.", href: "/case-studies/smart-city-solution-blueprint/" },
 ];
 
 

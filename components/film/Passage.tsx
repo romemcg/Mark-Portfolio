@@ -16,9 +16,9 @@ const shots: Shot[] = [
 export const chapters = [
   { words: ["Factory", "floor"], meta: "Electronics manufacturing · Samsung Electro-Mechanics · 2020 to 2023" },
   { words: ["Connected", "devices"], meta: "IoT products · Disrupt-X · 2023 to 2024" },
-  { words: ["Platforms"], meta: "Operations and data together · Disrupt-X and Aldar" },
-  { words: ["Digital", "twins"], meta: "Disrupt-X, Aldar and Terminus" },
-  { words: ["Smart", "cities."], meta: "Aldar and Terminus · 2024 to 2026" },
+  { words: ["Platforms"], meta: "Operations and data together · Disrupt-X and Aldar Properties PJSC" },
+  { words: ["Digital", "twins"], meta: "Disrupt-X, Aldar Properties PJSC and Terminus Group" },
+  { words: ["Smart", "cities."], meta: "Aldar Properties PJSC and Terminus Group · 2024 to 2026" },
 ];
 // Phones show the site's own 3D scenes in place of the footage, one per chapter.
 const scene: Record<string, string> = { factory: "samsung", sensor: "marketplace", control: "tunnelnet", twin: "infratwin", city: "crowd" };

@@ -33,9 +33,9 @@ export type Status = "Concept" | "Research" | "Prototype" | "In Development" | "
 
 export type Outcome = { value: string; label: string; where: string };
 export const outcomes: Outcome[] = [
-  { value: "~40%", label: "faster infrastructure failure response", where: "Aldar" },
-  { value: "~30%", label: "gain in monitoring efficiency", where: "Aldar" },
-  { value: "~25%", label: "lower energy costs", where: "Aldar" },
+  { value: "~40%", label: "faster infrastructure failure response", where: "Aldar Properties PJSC" },
+  { value: "~30%", label: "gain in monitoring efficiency", where: "Aldar Properties PJSC" },
+  { value: "~25%", label: "lower energy costs", where: "Aldar Properties PJSC" },
   { value: "~15%", label: "platform adoption growth", where: "Disrupt-X" },
 ];
 
@@ -65,7 +65,7 @@ export const roles: Role[] = [
     summary: "AIoT, digital twin, smart home, hospitality robotics and smart infrastructure solutions for large real estate and infrastructure portfolios across the GCC, with presales and solution definition alongside product ownership.",
     bullets: [
       "Owned product definition and the documentation suite: PRDs, system blueprints and integration flow specifications across device, middleware and application layers.",
-      "Developed the Smart Home Product Definition Document (PDD v1), a 15 use case library and a market map of 50+ property developers; defined Al Wasl Smart Home and contributed to an Aldar smart home mock up villa.",
+      "Developed the Smart Home Product Definition Document (PDD v1), a 15 use case library and a market map of 50+ property developers; defined Al Wasl Smart Home and contributed to an Aldar Properties PJSC smart home mock up villa.",
       "Supported an integrated AIoT hospitality solution across four pillars (guest room automation, delivery and concierge robots, building energy optimisation and a TacOS control tower) and robotics product and presales work covering navigation, elevator integration, automated charging and GRMS, BMS and PMS interoperability. Proposed; the 8 to 15% energy saving is a projection.",
       "Contributed to smart city advisory for a planned 500 to 800 unit residential community across 13 technology domains (proposal), covering architecture, interoperability, data governance and cost modelling.",
       "Contributed to digital twin architecture and technology comparison for strategic wastewater tunnel infrastructure (presales), and framed Miral Smart Destination including a predictive maintenance POC with a projected 3 to 6 month ROI scenario.",
@@ -147,17 +147,17 @@ export const chapters: Chapter[] = [
 
 export type Capability = { id: string; name: string; short: string; links: string[]; evidence: string[] };
 export const capabilities: Capability[] = [
-  { id: "ai", name: "AI Product Management", short: "LLM features, agents, guardrails", links: ["product", "platforms", "research", "data"], evidence: ["CareerOS: an LLM feature that can only select from verified facts, enforced in the database", "Gulf Hiring Radar: a scheduled AI agent that finds and rates openings every weekday, with no autonomous actions", "Terminus: AIoT platforms and the AI City Operating System (TacOS)", "LIFE OS, Smart City Intelligence Hub and Wakeful Morning built with AI assisted development"] },
-  { id: "product", name: "Product Strategy", short: "Roadmaps, PRDs, prioritisation", links: ["systems", "platforms", "business", "ai"], evidence: ["Terminus: roadmap built from field feedback and constraints", "Disrupt-X: IoT SaaS from concept to deployment", "LIFE OS: scoped a broad brief into an eight module MVP"] },
-  { id: "delivery", name: "Technical Delivery", short: "Multi vendor programmes, UAT", links: ["stakeholders", "analysis", "iot"], evidence: ["Aldar: Siemens, ID Cube and Parkonic through acceptance", "Disrupt-X: 95%+ UAT success rate", "Samsung: concept to mass production"] },
+  { id: "ai", name: "AI Product Management", short: "LLM features, agents, guardrails", links: ["product", "platforms", "research", "data"], evidence: ["CareerOS: an LLM feature that can only select from verified facts, enforced in the database", "Gulf Hiring Radar: a scheduled AI agent that finds and rates openings every weekday, with no autonomous actions", "Terminus Group: AIoT platforms and the AI City Operating System (TacOS)", "LIFE OS, Smart City Intelligence Hub and Wakeful Morning built with AI assisted development"] },
+  { id: "product", name: "Product Strategy", short: "Roadmaps, PRDs, prioritisation", links: ["systems", "platforms", "business", "ai"], evidence: ["Terminus Group: roadmap built from field feedback and constraints", "Disrupt-X: IoT SaaS from concept to deployment", "LIFE OS: scoped a broad brief into an eight module MVP"] },
+  { id: "delivery", name: "Technical Delivery", short: "Multi vendor programmes, UAT", links: ["stakeholders", "analysis", "iot"], evidence: ["Aldar Properties PJSC: Siemens, ID Cube and Parkonic through acceptance", "Disrupt-X: 95%+ UAT success rate", "Samsung: concept to mass production"] },
   { id: "systems", name: "Systems Thinking", short: "Engineering mindset", links: ["product", "iot", "research"], evidence: ["Electronics Engineering degree and licence", "Samsung: root cause analysis on production data", "Smart City Intelligence Hub: protocols and architectures mapped as a graph"] },
-  { id: "analysis", name: "Business Analysis", short: "Requirements and use cases", links: ["delivery", "data", "platforms"], evidence: ["Aldar: use case and integration frameworks", "Terminus: system blueprints and integration flow specs", "Smart City Solution Blueprint"] },
-  { id: "platforms", name: "Digital Platforms", short: "Enterprise and SaaS", links: ["product", "analysis", "iot", "ai"], evidence: ["Terminus: AIoT and Digital Twin platforms", "Disrupt-X: IoT SaaS platforms", "Technical governance across cybersecurity and data integrity"] },
+  { id: "analysis", name: "Business Analysis", short: "Requirements and use cases", links: ["delivery", "data", "platforms"], evidence: ["Aldar Properties PJSC: use case and integration frameworks", "Terminus Group: system blueprints and integration flow specs", "Smart City Solution Blueprint"] },
+  { id: "platforms", name: "Digital Platforms", short: "Enterprise and SaaS", links: ["product", "analysis", "iot", "ai"], evidence: ["Terminus Group: AIoT and Digital Twin platforms", "Disrupt-X: IoT SaaS platforms", "Technical governance across cybersecurity and data integrity"] },
   { id: "research", name: "Research and Prototyping", short: "Learn, build, test", links: ["systems", "business", "data", "ai"], evidence: ["Smart City Intelligence Hub", "Wakeful Morning prototype in Expo and React Native", "CareerOS and LIFE OS"] },
-  { id: "stakeholders", name: "Stakeholder Management", short: "Across cultures and functions", links: ["delivery", "business"], evidence: ["Government, developers, vendors and operations at Aldar", "Clients in the UAE, Saudi Arabia and Oman at Disrupt-X", "Teams at Samsung headquarters in South Korea"] },
-  { id: "data", name: "Data Informed Decisions", short: "Measure, then decide", links: ["analysis", "research", "ai"], evidence: ["Aldar: post deployment adoption tracking", "Power BI dashboards for executives", "Samsung: production and quality data analysis"] },
+  { id: "stakeholders", name: "Stakeholder Management", short: "Across cultures and functions", links: ["delivery", "business"], evidence: ["Government, developers, vendors and operations at Aldar Properties PJSC", "Clients in the UAE, Saudi Arabia and Oman at Disrupt-X", "Teams at Samsung headquarters in South Korea"] },
+  { id: "data", name: "Data Informed Decisions", short: "Measure, then decide", links: ["analysis", "research", "ai"], evidence: ["Aldar Properties PJSC: post deployment adoption tracking", "Power BI dashboards for executives", "Samsung: production and quality data analysis"] },
   { id: "iot", name: "IoT and AIoT", short: "Connected technologies", links: ["systems", "delivery", "platforms"], evidence: ["LoRaWAN, NB-IoT, Sigfox, BLE, Wi-Fi, cellular integration", "Digital twin and smart city programmes", "Smart City Intelligence Hub: 22+ protocols"] },
-  { id: "business", name: "Business and Entrepreneurial Thinking", short: "MBA, products, presales", links: ["product", "stakeholders", "research"], evidence: ["MBA with Distinction", "Presales at Disrupt-X and Terminus", "Five products built on my own time"] },
+  { id: "business", name: "Business and Entrepreneurial Thinking", short: "MBA, products, presales", links: ["product", "stakeholders", "research"], evidence: ["MBA with Distinction", "Presales at Disrupt-X and Terminus Group", "Five products built on my own time"] },
 ];
 
 export type Project = {
@@ -421,7 +421,7 @@ export const projects: Project[] = [
   },
   {
     slug: "terminus-presales-programmes",
-    name: "Terminus Government and Enterprise Programmes",
+    name: "Terminus Group Government and Enterprise Programmes",
     type: "Professional",
     period: "Oct 2025 to Aug 2026",
     blurb: "Presales, solution definition and product development across smart home, hospitality robotics, smart community, municipal and destination opportunities in the GCC.",
@@ -430,7 +430,7 @@ export const projects: Project[] = [
     role: "Product and Presales Manager.",
     approach: [
       "Opportunities and products included smart home (PDD v1, Al Wasl), smart hospitality and service robotics, a planned residential community advisory proposal, strategic wastewater tunnel digital twin presales, a Dubai Municipality wastewater initiative and Miral Smart Destination.",
-      "Also supported an Aldar smart home mock up villa and Terminus' AI City Operating System (TacOS) and IoC digital twin solutions.",
+      "Also supported an Aldar Properties PJSC smart home mock up villa and Terminus Group' AI City Operating System (TacOS) and IoC digital twin solutions.",
       "Coordinated feasibility with engineering and solution architecture, and wrote the requirements and integration documentation.",
     ],
     flow: ["Client need", "Discovery", "Solution definition", "Feasibility", "Requirements and integration specs", "Proposal"],
@@ -447,7 +447,7 @@ export const projects: Project[] = [
     blurb: "An integrated AIoT hotel solution that joins guest room automation, autonomous delivery and concierge robots, building energy optimisation and a central TacOS control tower.",
     tech: ["AIoT", "GRMS", "BMS", "PMS", "Robotics integration", "TacOS", "Open APIs"],
     problem: "Hotels run rooms, robots, building plant and guest systems as separate silos. Staff repeat manual service tasks, energy is wasted in empty rooms, and no one sees operations across properties.",
-    role: "Contributed to product and presales development at Terminus: solution scope, integration requirements and commercial positioning. I did not program the robots, and no deployment is claimed.",
+    role: "Contributed to product and presales development at Terminus Group: solution scope, integration requirements and commercial positioning. I did not program the robots, and no deployment is claimed.",
     features: [
       "Guest room automation and GRMS: HVAC, lighting, curtains and occupancy based control, with PMS triggered welcome, comfort and energy saving modes.",
       "Autonomous delivery robots: room service and guest amenities, route mapping, elevator integration for multi floor operation and automated recharging.",
@@ -481,7 +481,7 @@ export const projects: Project[] = [
     role: "Product owner for the smart home definition work, and a contributor to the community advisory proposal and solution definition. The deliverables listed describe the proposal scope, not individual ownership of each one.",
     features: [
       "Smart Home Product Definition Document (PDD v1), a 15 use case library and a market map of 50+ property developers.",
-      "Al Wasl Smart Home solution definition and contribution to an Aldar smart home mock up villa.",
+      "Al Wasl Smart Home solution definition and contribution to an Aldar Properties PJSC smart home mock up villa.",
       "Smart Residential Community: Advisory and Design Consulting. A proposal for a planned 500 to 800 unit community (villas, low rise apartments, clubhouse, retail and parkland) across 13 technology domains.",
       "Proposed deliverables: use case register, technology architecture pack, systems integration matrix, data governance framework, CAPEX, OPEX, TCO and BoQ models, ROI and benefits assessment, and a final advisory report.",
     ],
@@ -507,7 +507,7 @@ export const projects: Project[] = [
     blurb: "Digital twin architecture and sensing technology comparison for strategic wastewater tunnels, plus predictive maintenance POC framing for amusement ride assets at a destination.",
     tech: ["Digital twin", "Structural health monitoring", "Predictive maintenance", "IoT sensing", "Hydraulic monitoring", "AI forecasting"],
     problem: "Underground infrastructure is hard to inspect and expensive to fail. Operators need to see flow, structure, gas and pumping in one place and act before faults become emergencies.",
-    role: "Contributed to digital twin architecture and technology comparison, and to the Miral solution definition and POC framing, at Terminus.",
+    role: "Contributed to digital twin architecture and technology comparison, and to the Miral solution definition and POC framing, at Terminus Group.",
     features: [
       "Underground digital twin: hydraulic and wastewater network monitoring, structural health, pumping stations, leak detection, water quality and flow, environmental and gas monitoring.",
       "Predictive maintenance and inspection with AI deterioration forecasting and risk based maintenance prioritisation.",
@@ -628,7 +628,7 @@ export const projects: Project[] = [
     blurb: "Defined a proof of concept for AI crowd and traffic monitoring for a large Egyptian real estate destination, and developed the supporting solution.",
     tech: ["Computer vision", "Edge AI", "Video analytics", "Dashboards", "Integration"],
     problem: "Large destinations need to see crowd density and vehicle flow early enough to act, without adding operators to watch every camera.",
-    role: "Contributed to POC definition and solution development at Terminus.",
+    role: "Contributed to POC definition and solution development at Terminus Group.",
     features: [
       "POC scope, success criteria and use cases for crowd density and traffic flow monitoring.",
       "Solution development with engineering: camera analytics, alerting and an operations dashboard.",
@@ -1047,11 +1047,11 @@ export const recruiter = {
   domains: "AI · IoT · Smart Cities · Digital Twins · Enterprise Platforms",
   statement: "Product ownership, electronics engineering and enterprise technology, applied to connected platforms across the UAE and the Philippines.",
   impact: [
-    { value: "~40%", label: "faster infrastructure failure response", where: "Aldar" },
-    { value: "~30%", label: "improvement in monitoring efficiency", where: "Aldar" },
-    { value: "~25%", label: "reduction in energy costs", where: "Aldar" },
+    { value: "~40%", label: "faster infrastructure failure response", where: "Aldar Properties PJSC" },
+    { value: "~30%", label: "improvement in monitoring efficiency", where: "Aldar Properties PJSC" },
+    { value: "~25%", label: "reduction in energy costs", where: "Aldar Properties PJSC" },
     { value: "~15%", label: "growth in platform adoption", where: "Disrupt-X" },
-    { value: "AED 30M+", label: "digital platforms portfolio exposure", where: "Aldar" },
+    { value: "AED 30M+", label: "digital platforms portfolio exposure", where: "Aldar Properties PJSC" },
     { value: "95%+", label: "reported UAT success rate", where: "Disrupt-X" },
   ],
   impactNote: "~ marks approximate estimates. Results were delivered with cross functional teams and vendors, and reflect my contribution to shared outcomes.",
@@ -1062,20 +1062,20 @@ export const recruiter = {
     samsung: ["Led electronic component development from concept validation to mass production, working across R&D, quality and Samsung headquarters in South Korea.", "Recognised with Employee of the Month (Plating R&D, May 2022), Best Practitioner and Most Improved Process awards."],
   } as Record<string, string[]>,
   profile: [
-    { who: "Aldar", what: "owned requirements and delivery across Aldar communities; created a reusable smart city blueprint." },
+    { who: "Aldar Properties PJSC", what: "owned requirements and delivery across Aldar Properties PJSC communities; created a reusable smart city blueprint." },
     { who: "Disrupt-X", what: "promoted to Product Manager in 6 months; turned customer feedback into IoT platform requirements." },
-    { who: "Terminus", what: "vendor side of the same Aldar smart city work; contributed to AIoT solution definition, proposals and POC framing." },
+    { who: "Terminus Group", what: "vendor side of the same Aldar Properties PJSC smart city work; contributed to AIoT solution definition, proposals and POC framing." },
     { who: "Samsung Electro-Mechanics", what: "promoted to Manager; coordinated testing and root cause analysis; received three awards." },
   ],
   employers: [
-    "Aldar, then technology vendor Terminus Group: Smart City Lead & Product Owner (2024 to 2026)",
+    "Aldar Properties PJSC, then technology vendor Terminus Group: Smart City Lead & Product Owner (2024 to 2026)",
     "Disrupt-X: Product Manager (2023 to 2024)",
     "Samsung: Product Development Manager (2020 to 2023)",
   ],
   independent: "Independent consulting (freelance, not full time): Senior Consultant, AI & Digital Products, northmark, Oct 2026 to present",
   gulf: [
-    "Aldar, Abu Dhabi: smart city, Nexus and parking work",
-    "Terminus: Miral and Dubai Municipality opportunities",
+    "Aldar Properties PJSC, Abu Dhabi: smart city, Nexus and parking work",
+    "Terminus Group: Miral and Dubai Municipality opportunities",
     "Disrupt-X: IoT platform across UAE, Saudi Arabia and Oman",
   ],
   keyCreds: [
@@ -1084,14 +1084,14 @@ export const recruiter = {
     "Registered Electronics Engineer; Certified Scrum Product Owner",
   ],
   projects: [
-    { name: "Aldar Smart City Blueprint", org: "Aldar", status: "Delivered", what: "Created a reusable framework for use cases, requirements, vendor evaluation, scoring and impact; applied across existing and new community deployments." },
-    { name: "Project Nexus Command & Control Centre", org: "Aldar", status: "Delivered", what: "Reviewed technical site surveys for 80+ assets (building management, security, access control, CCTV, fire); prepared summaries for consultant requirements." },
-    { name: "Saadiyat and Mamsha smart parking", org: "Aldar", status: "Assessed", what: "Assessed and coordinated a proposed unified parking integration across both districts (assessment stage)." },
+    { name: "Aldar Smart City Blueprint", org: "Aldar Properties PJSC", status: "Delivered", what: "Created a reusable framework for use cases, requirements, vendor evaluation, scoring and impact; applied across existing and new community deployments." },
+    { name: "Project Nexus Command & Control Centre", org: "Aldar Properties PJSC", status: "Delivered", what: "Reviewed technical site surveys for 80+ assets (building management, security, access control, CCTV, fire); prepared summaries for consultant requirements." },
+    { name: "Saadiyat and Mamsha smart parking", org: "Aldar Properties PJSC", status: "Assessed", what: "Assessed and coordinated a proposed unified parking integration across both districts (assessment stage)." },
     { name: "Disrupt-X Enterprise IoT platform", org: "Disrupt-X", status: "Delivered", what: "Managed roadmap and backlog across environmental, fleet, smart parking and energy capabilities; turned operator feedback into requirements." },
-    { name: "Miral Smart Destination", org: "Terminus", status: "POC framing", what: "Supported requirements and solution definition across smart destination use cases; helped prioritise the most feasible ideas and framed the POC validation path and success criteria." },
-    { name: "Smart hospitality and service robotics", org: "Terminus", status: "Product and presales", what: "Supported a four pillar AIoT hotel solution: guest room automation, delivery and concierge robots, building energy optimisation and a TacOS control tower integrated with GRMS, BMS and PMS. Projected 8 to 15% annual energy saving." },
+    { name: "Miral Smart Destination", org: "Terminus Group", status: "POC framing", what: "Supported requirements and solution definition across smart destination use cases; helped prioritise the most feasible ideas and framed the POC validation path and success criteria." },
+    { name: "Smart hospitality and service robotics", org: "Terminus Group", status: "Product and presales", what: "Supported a four pillar AIoT hotel solution: guest room automation, delivery and concierge robots, building energy optimisation and a TacOS control tower integrated with GRMS, BMS and PMS. Projected 8 to 15% annual energy saving." },
     { name: "Smart community advisory", org: "UAE master developer", status: "Proposal", what: "Contributed to advisory and solution definition for a planned 500 to 800 unit residential community across 13 technology domains." },
-    { name: "Dubai Municipality wastewater", org: "Terminus", status: "Proposed", what: "Led requirements and solution framing for municipal infrastructure visibility and intelligent operations, including digital twin architecture and sensing technology comparison for strategic wastewater tunnels." },
+    { name: "Dubai Municipality wastewater", org: "Terminus Group", status: "Proposed", what: "Led requirements and solution framing for municipal infrastructure visibility and intelligent operations, including digital twin architecture and sensing technology comparison for strategic wastewater tunnels." },
     { name: "Disrupt-X connected platform delivery", org: "Disrupt-X", status: "Delivered", what: "Managed engineering, QA, partners and customers through integration, testing and UAT across sensors, gateways, LoRaWAN, NB-IoT, APIs and dashboards." },
   ],
   strengths: [
@@ -1204,6 +1204,6 @@ export const disruptxProjects = [
 export const aldarProjects = [
   { name: "Saadiyat District: Smart Parking and Mobility Platform", body: "Assessed and coordinated a unified smart parking integration across Mamsha and Saadiyat communities.", img: "saadiyat" },
   { name: "Project Nexus: Command and Control Centre", body: "Reviewed technical site surveys for 80+ assets across BMS, security, access control, CCTV and fire alarm systems, and produced consultant ready review summaries.", img: "nexus" },
-  { name: "Smart Communities and Digital Experience Strategy", body: "Refined Aldar's smart community and digital experience blueprint using reusable IoT modules and prioritised, vendor agnostic use cases.", img: "smartcomm" },
+  { name: "Smart Communities and Digital Experience Strategy", body: "Refined Aldar Properties PJSC's smart community and digital experience blueprint using reusable IoT modules and prioritised, vendor agnostic use cases.", img: "smartcomm" },
   { name: "Smart City Use Case Blueprint (Confluence)", body: "Built vendor agnostic Confluence templates for wayfinding, access, air quality, irrigation, safety, waste and more, linking personas, use cases, value and ROI.", img: "blueprint" },
 ];
