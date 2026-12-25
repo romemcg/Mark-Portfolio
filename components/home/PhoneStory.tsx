@@ -70,9 +70,7 @@ export function PhoneProof() {
 export function PhoneOutside() {
   return (
     <section className="ph-only ph-outside" aria-label="Outside work">
-      <p className="ph-kicker">Outside work</p>
-      <h2>The quiet type.</h2>
-      <p>I&apos;ve always been more comfortable observing, listening, and figuring things out than being the loudest person in the room. I&apos;m curious by nature, constantly learning, and sometimes guilty of overthinking before taking the first step.</p>
+      <h2>Outside work.</h2>
       <p>Along the way I became an <strong>Eagle Scout</strong>. Since then I have been exploring business ideas, improving my health, and learning how to enjoy life beyond work.</p>
       <Link href="/about/" className="go">My whole story ↗</Link>
     </section>
