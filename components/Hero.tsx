@@ -8,7 +8,6 @@ import { useScrollProgress } from "./film/useScrollProgress";
 import { RobotMask } from "./RobotMask";
 import { Lens, PhoneIntro } from "@/components/home/PhoneStory";
 import { RingIntro } from "@/components/GalleryStage";
-import { proof } from "@/content/recruiting";
 
 // data-twin-line marks the text the 3D layer gently clears a soft pocket behind (lib/twin/ink.ts).
 function HeroText({ i }: { i: number }) {
@@ -72,16 +71,6 @@ export function Hero() {
         </div>
       </section>
       <Passage />
-      <section className="wide-only wrap py-10 text-center lg:py-16">
-        <p className="display text-[clamp(1.75rem,5vw,4rem)]">Mark Jerome Gomez</p>
-        <p className="mt-2 text-sm text-soft md:text-lg lg:text-xl">Engineer by training, product leader by practice</p>
-        <p className="mono mt-3 text-[.68rem] uppercase tracking-wider text-soft md:text-sm">~6 yrs · MBA with Distinction · Licensed ECE</p>
-        <div className="mt-8">
-          <dl className="rise mx-auto grid max-w-xl grid-cols-3 gap-3 lg:max-w-3xl lg:gap-8" style={{ animationDelay: ".42s" }} data-twin-line="">
-            {proof.map((p) => <div key={p.value} className="border-l-2 border-accent/60 pl-3 text-left"><dt className="display text-xl sm:text-2xl lg:text-4xl">{p.value}</dt><dd className="text-[.7rem] leading-snug text-soft lg:text-sm">{p.label}, {p.where}</dd></div>)}
-          </dl>
-        </div>
-      </section>
       <PhoneIntro />
     </>
   );
