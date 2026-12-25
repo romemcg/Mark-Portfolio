@@ -1076,7 +1076,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 .kin-word span { display: inline-block; animation: kin-in .55s var(--ease) both; }
 @keyframes kin-spin { to { transform: rotate(360deg); } }
 @keyframes kin-in { from { opacity: 0; transform: translateY(.5em); filter: blur(10px); } }
-.plines { height: 220vh; }
+.plines { height: 100vh; height: 100svh; }
 .plines > div { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .plines canvas { width: 100%; height: 100%; }
 @media (prefers-reduced-motion: reduce) { .kin i, .kin-word span { animation: none; } }
@@ -1695,10 +1695,11 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 /* wide screens: the whole figure stays in frame as it transforms, and the story reads beside it */
 .ed-story { display: none; }
 @media (min-width: 900px) and (min-height: 561px) and (prefers-reduced-motion: no-preference) {
-  .dive { height: 200vh; }
+  .dive { height: 180vh; }
+  .flow > .passage { order: 0; }
   .dive .ed-me { scale: 1; bottom: 1.5%; height: 85%; -webkit-mask-image: none; mask-image: none; }
   .dive .ed-word { opacity: calc(1.2 - var(--p) * 3.4); }
-  .ed-story { display: block; position: absolute; left: clamp(32px, 6vw, 130px); top: 50%; width: min(36vw, 620px); translate: 0 calc(-50% + (1 - var(--p)) * 40px); pointer-events: none; font: 600 clamp(1.6rem, 2.5vw, 2.9rem)/1.22 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.025em; color: rgb(var(--ink)); opacity: clamp(0, (var(--p) - .34) * 6, 1); }
+  .ed-story { display: block; position: absolute; left: clamp(32px, 6vw, 130px); top: 50%; width: min(36vw, 620px); translate: 0 calc(-50% + (1 - var(--p)) * 40px); pointer-events: none; font: 600 clamp(1.6rem, 2.5vw, 2.9rem)/1.22 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.025em; color: rgb(var(--ink)); opacity: clamp(0, (var(--p) - .18) * 5.5, 1); }
   .ed-story b { font-weight: 600; color: rgb(var(--accent)); }
   .ph-intro { display: none; }
 }
