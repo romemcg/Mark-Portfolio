@@ -1618,12 +1618,12 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 @media (max-width: 767px) { .plines .sand { -webkit-user-select: none; user-select: none; } .plines .sand canvas { pointer-events: none; touch-action: pan-y; } }
 @media (max-width: 767px) and (min-height: 561px) and (prefers-reduced-motion: no-preference) { .mlens { bottom: auto; height: calc(100svh - 65px); } }
 
-/* phones: one story. who, what I do, how I think about it, journey, proof, outside work, contact */
+/* one story on every screen: who, what I do, how I think about it, journey, proof, outside work, contact */
+.flow { display: flex; flex-direction: column; }
+.flow > * { order: 4; width: 100%; min-width: 0; }
+.flow > .dive { order: 0; } .flow > .ph-intro { order: 1; } .flow > .o2 { order: 2; } .flow > .o3 { order: 3; }
+.flow > .o5 { order: 5; } .flow > .o6 { order: 6; } .flow > .o7 { order: 7; } .flow > .o8 { order: 8; } .flow > .o9 { order: 9; } .flow > .o10 { order: 10; } .flow > .o11 { order: 11; }
 @media (max-width: 767px) {
-  .flow { display: flex; flex-direction: column; }
-  .flow > * { order: 4; width: 100%; min-width: 0; }
-  .flow > .dive { order: 0; } .flow > .ph-intro { order: 1; } .flow > .o2 { order: 2; } .flow > .o3 { order: 3; }
-  .flow > .o5 { order: 5; } .flow > .o6 { order: 6; } .flow > .o7 { order: 7; } .flow > .o8 { order: 8; } .flow > .o9 { order: 9; } .flow > .o10 { order: 10; } .flow > .o11 { order: 11; }
   .ph-proof, .ph-outside { padding: 56px 20px 8px; }
   .ph-proof .ph-nums { margin: 24px 0 0; }
   .ph-kicker { font: 600 .66rem/1 "DM Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--accent)); }
@@ -1669,3 +1669,25 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 
 /* a passing recommendation clears out before the next one arrives */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) { .pv figure:not(.on) { transition: opacity .12s, translate .12s; } .pv figure.on { transition: opacity .35s .12s, translate .5s .12s cubic-bezier(.2,.7,.2,1); } }
+
+/* wider screens: the same results, outside work and factory to city content as the phone */
+@media (min-width: 768px) {
+  .ph-proof, .ph-outside { max-width: 1100px; margin-inline: auto; padding: 96px 32px 24px; }
+  .ph-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 36px 0 24px; }
+  .ph-nums > div { border-top: 1px solid rgb(var(--ink) / .25); padding-top: 18px; }
+  .ph-nums dt { font-size: 3rem; line-height: 1.05; color: rgb(var(--accent)); }
+  .ph-nums dd { margin-top: 10px; font-size: .9rem; line-height: 1.45; color: rgb(var(--soft)); }
+  .ph-nums dd b { display: block; margin-top: 4px; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+  .ph-kicker { font: 600 .7rem/1 "DM Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--accent)); }
+  .ph-proof h2, .ph-outside h2 { margin-top: 10px; font: 600 3rem/1.08 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.03em; }
+  .ph-creds { font-size: .9rem; color: rgb(var(--soft)); }
+  .ph-outside p { max-width: 62ch; margin-top: 16px; font-size: 1.1rem; line-height: 1.6; color: rgb(var(--soft)); }
+  .ph-outside .go { display: inline-block; margin-top: 16px; font-weight: 700; color: rgb(var(--accent)); }
+  .passage .passage-pin, .passage, .passage .ps-shot { background: #0f2456; }
+  .passage .ps-shade, .passage .passage-vignette { display: none; }
+  .passage .ps-media { animation: none; }
+  .passage .ps-media img { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: min(66vw, 140vh); height: auto; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+  .passage .ps-shot .ps-words { left: 6vw; right: auto; top: 36%; bottom: auto; text-align: left; font-size: min(5.6vw, 10vh); line-height: 1.02; letter-spacing: -.02em; text-shadow: none; }
+  .passage .ps-shot .ps-words span { display: block; margin: 0; }
+  .passage .ps-shot .ps-meta { left: 6vw; right: auto; bottom: 22%; top: auto; translate: none; width: auto; max-width: 30vw; text-align: left; background: none; border-radius: 0; padding: 0; color: #c9d8ff; }
+}

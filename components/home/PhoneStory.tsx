@@ -46,7 +46,7 @@ const all = [...proof, { value: "~6 yrs", label: "product and engineering experi
 // Who I am, in two sentences.
 export function PhoneIntro() {
   return (
-    <div className="ph-only ph-intro">
+    <div className="ph-intro">
       <Statement text="I grew up in Batangas, Philippines, with big dreams and no clear idea where life would lead me. Today I build connected products in the UAE." accent={6} />
     </div>
   );
@@ -55,7 +55,7 @@ export function PhoneIntro() {
 // The proof: results and credentials, ahead of the work itself.
 export function PhoneProof() {
   return (
-    <section className="ph-only ph-proof" aria-label="Results and credentials">
+    <section className="ph-proof" aria-label="Results and credentials">
       <p className="ph-kicker">The proof</p>
       <h2>What changed because of the work.</h2>
       <dl className="ph-nums">
@@ -69,7 +69,7 @@ export function PhoneProof() {
 // Who I am away from the desk, in the words of the About page.
 export function PhoneOutside() {
   return (
-    <section className="ph-only ph-outside" aria-label="Outside work">
+    <section className="ph-outside" aria-label="Outside work">
       <h2>Outside work.</h2>
       <p>Along the way I became an <strong>Eagle Scout</strong>. Since then I have been exploring business ideas, improving my health, and learning how to enjoy life beyond work.</p>
       <Link href="/about/" className="go">My whole story ↗</Link>

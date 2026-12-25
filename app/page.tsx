@@ -1,19 +1,13 @@
 import Link from "next/link";
 import { CareerStory } from "@/components/film/CareerStory";
-import { CityFlight } from "@/components/film/CityFlight";
-import { Statement } from "@/components/film/Statement";
 import { Hero } from "@/components/Hero";
-import { CompanyDrum } from "@/components/film/CompanyDrum";
 import { Reveal } from "@/components/Reveal";
-import { AudienceNav } from "@/components/AudienceNav";
 import { SectionHead } from "@/components/home/SectionHead";
-import { ImpactDashboard } from "@/components/home/ImpactDashboard";
 import { PlatformStack } from "@/components/home/PlatformStack";
-import { Showcase } from "@/components/home/Showcase";
 import { ExperienceMap } from "@/components/home/ExperienceMap";
 import { TalkCta } from "@/components/TalkCta";
 import { ProjectGallery } from "@/components/film/ProjectGallery";
-import { RotatingClaim, ParticleLines } from "@/components/showcase/Kinetic";
+import { ParticleLines } from "@/components/showcase/Kinetic";
 import { Signature } from "@/components/film/Signature";
 import { VoiceStages } from "@/components/home/VoiceStages";
 import { Buddy } from "@/components/home/Buddy";
@@ -26,10 +20,9 @@ const closing: [string, string] = ["Shipping is the start.", "The work counts wh
 export default function Home() {
   return (
     <>
-      {/* Wide screens read in source order. Phones reorder into one story: who, what, journey, proof, life outside work, contact. */}
+      {/* Every screen reads as one story: who, what, journey, proof, life outside work, contact. */}
       <div className="flow">
       <Hero />
-      <div className="wide-only"><CompanyDrum /><RotatingClaim /></div>
       <div className="o2"><Buddy act="stairs" /></div>
 
       <section id="journey" className="wrap sec o5">
@@ -55,7 +48,6 @@ export default function Home() {
         <span id="after-voices" />
       </section>
 
-      <div className="wide-only"><CityFlight /><Statement text="I follow the signal from the device all the way to the decision." accent={4} /></div>
       <div className="o9"><Buddy act="run" /></div>
 
       <section id="expertise" className="wrap sec o2">
@@ -65,19 +57,6 @@ export default function Home() {
       </section>
 
       <div className="o3"><ParticleLines lines={closing} /></div>
-
-      <div className="wide-only">
-        <section className="wrap sec">
-          <SectionHead eyebrow="Evidence" title="Adoption, not launch, is the finish line." lead="What changed in each role. Pick a chapter." />
-          <ImpactDashboard />
-        </section>
-        <section className="wrap sec">
-          <SectionHead eyebrow="Judgment" title="Problems, decisions and trade offs." />
-          <Showcase />
-          <Link href="/case-studies/" className="btn btn-ghost mt-6">All case studies <span aria-hidden>→</span></Link>
-        </section>
-        <div className="sec"><AudienceNav on="" /></div>
-      </div>
 
       <div className="o9"><PhoneOutside /><PhotoFan /></div>
       <div id="talk" className="o10"><TalkCta /></div>

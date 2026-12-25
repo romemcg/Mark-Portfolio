@@ -2,8 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cue } from "@/lib/audio";
 
-// "Factory floor to smart cities": a short scroll driven film of how the work moved. Footage is illustrative
-// stock from the supplied Connected Intelligence film, not from any employer. It plays by itself; scrolling moves it faster, or back.
+// "Factory floor to smart cities": how the work moved, one 3D scene per chapter. It plays by itself; scrolling moves it faster, or back.
 type Shot = { key: string; moves?: boolean; chapter: number };
 const shots: Shot[] = [
   { key: "factory", moves: true, chapter: 0 },
@@ -20,7 +19,7 @@ export const chapters = [
   { words: ["Digital", "twins"], meta: "Disrupt-X, Aldar Properties PJSC and Terminus Group" },
   { words: ["Smart", "cities."], meta: "Aldar Properties PJSC and Terminus Group · 2024 to 2026" },
 ];
-// Phones show the site's own 3D scenes in place of the footage, one per chapter.
+// The site's own 3D scenes, one per chapter.
 const scene: Record<string, string> = { factory: "samsung", sensor: "marketplace", control: "tunnelnet", twin: "infratwin", city: "crowd" };
 
 export function Passage() {
@@ -30,7 +29,7 @@ export function Passage() {
   const [seen, setSeen] = useState(false);
   const ref = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null), bucket = useRef(-1), chapter = useRef(0);
 
-  const list = set === "phone" ? shots.filter((s) => scene[s.key]) : shots, N = list.length;
+  const list = shots.filter((s) => scene[s.key]), N = list.length;
 
   // Scripts only choose which shot is up; the cross-fade and slow zoom are CSS on the graphics chip.
   useEffect(() => {
@@ -77,10 +76,7 @@ export function Passage() {
           return (
             <div key={sh.key} className={`ps-shot ps-c${sh.chapter}${i === at ? " in" : ""}`} aria-hidden>
               <div className="ps-media">
-                {set === "phone" ? <img src={`/img/scenes/lg/${scene[sh.key]}.webp`} alt="" decoding="async" /> : src && (sh.moves
-                  ? <video key={src} muted loop playsInline preload="auto" poster={`${src}.webp`} src={`${src}.mp4`} />
-                  // eslint-disable-next-line @next/next/no-img-element
-                  : <img src={`${src}.webp`} alt="" decoding="async" />)}
+                {set && <img src={`/img/scenes/lg/${scene[sh.key]}.webp`} alt="" decoding="async" />}
               </div>
               <div className="ps-shade" />
               <p className="ps-words">{ch.words.map((w, r) => <span key={w}><i style={{ ["--n" as string]: r }}>{w}</i></span>)}</p>
@@ -96,7 +92,7 @@ export function Passage() {
         {chapters.map((ch, i) => (
           <li key={ch.meta}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <picture><source media="(max-width: 767px)" srcSet={`/img/scenes/lg/${["samsung", "marketplace", "tunnelnet", "infratwin", "crowd"][i]}.webp`} /><img src={`/passage/wide/${["factory", "sensor", "control", "twin", "city"][i]}.webp`} alt="" loading="lazy" /></picture>
+            <img src={`/img/scenes/lg/${["samsung", "marketplace", "tunnelnet", "infratwin", "crowd"][i]}.webp`} alt="" loading="lazy" />
             <h2>{ch.words.join(" ")}</h2>
             <p>{ch.meta}</p>
           </li>
