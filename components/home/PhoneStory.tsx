@@ -6,6 +6,7 @@ import { items } from "@/components/film/ProjectGallery";
 import { layers } from "@/components/home/PlatformStack";
 import { proof } from "@/content/recruiting";
 import { CountUp } from "@/components/CountUp";
+import { twoTone } from "@/components/home/VoiceStages";
 import { Statement } from "@/components/film/Statement";
 import { useScrollProgress } from "@/components/film/useScrollProgress";
 
@@ -78,7 +79,6 @@ export function PhoneOutside() {
   );
 }
 
-const photos = ["mark-lounge", "mark-venue", "mark-travel", "mark-night"];
 const marks = ["aldar", "disruptx", "terminus", "samsung"];
 
 // One recommendation fills the screen at a time: company, words, name, face. The page turns from night to day on the way.
@@ -93,7 +93,6 @@ export function PhoneVoices() {
   return (
     <section ref={ref} id="voices" data-tone={light ? "light" : "dark"} className="ph-only pv" style={{ ["--n" as string]: N }} aria-label="What people who worked with me say">
       <div className="pv-pin">
-        {photos.map((s, i) => <img key={s} src={`/img/${s}.webp`} alt="" loading="lazy" className={`pv-photo p${i}`} />)}
         <p className="pv-count" style={{ ["--w" as string]: `${((on + 1) / N) * 100}%` }}>Recommendations · {two(on + 1)} / {two(N)}</p>
         <div className="pv-stack">
           {recommendations.map((r, i) => {
@@ -101,7 +100,7 @@ export function PhoneVoices() {
             return (
               <figure key={r.name} className={i === on ? "on" : ""} aria-hidden={i !== on}>
                 <p className="pv-org">{mark ? <img src={`/logos/${mark}-${light ? "dark" : "light"}.png`} alt={r.org} /> : r.org}</p>
-                <blockquote data-size={r.quote.length > 400 ? "s" : r.quote.length > 230 ? "m" : "l"}>“{r.quote}”</blockquote>
+                <blockquote data-size={r.quote.length > 400 ? "s" : r.quote.length > 230 ? "m" : "l"}>{twoTone(r.quote, r.name)}</blockquote>
                 <figcaption>
                   <b>{r.name}</b><span>{r.role}</span>
                   {r.photo ? <img src={r.photo} alt="" loading="lazy" /> : <i aria-hidden>{r.name.split(" ").map((w) => w[0]).join("")}</i>}
@@ -120,7 +119,7 @@ export function PhoneVoices() {
 export function PhoneProjects() {
   return (
     <section id="work" className="ph-only wp" aria-label="Personal and professional projects">
-      <h2>{items.length} projects<span>personal &amp; professional</span></h2>
+      <h2>{items.length} projects<span>Personal &amp; professional</span></h2>
       <ol>
         {items.map((it, i) => {
           const src = it.shots[0].startsWith("/") ? it.shots[0] : `/img/projects/${it.shots[0]}.webp`;

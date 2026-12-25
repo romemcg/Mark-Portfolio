@@ -49,6 +49,17 @@ export function CareerDeck() {
     return () => { removeEventListener("scroll", ask); removeEventListener("resize", size); cancelAnimationFrame(raf); };
   }, [n]);
 
+  // phones stack the roles, so a link to one role goes to that role's own screen
+  useEffect(() => {
+    const k = list.findIndex((r) => `#${r.id}` === location.hash);
+    if (k < 0 || innerWidth >= 900) return;
+    const land = () => { const s = ref.current?.querySelectorAll<HTMLElement>(".cd-slide")[k + 1]; if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - 64, behavior: "instant" }); };
+    const t = [60, 350, 900].map((ms) => setTimeout(land, ms));
+    const stop = () => t.forEach(clearTimeout);
+    addEventListener("touchstart", stop, { once: true, passive: true });
+    return () => { stop(); removeEventListener("touchstart", stop); };
+  }, []);
+
   const go = (i: number) => { const el = ref.current!; scrollTo({ top: el.offsetTop + (el.offsetHeight - innerHeight) * ((i + 0.5) / n), behavior: "smooth" }); };
   const slide = (i: number) => `cd-slide${at === i ? " on" : ""}${i < at ? " past" : ""}`;
 

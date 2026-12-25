@@ -20,19 +20,23 @@ export const chapters = [
   { words: ["Digital", "twins"], meta: "Disrupt-X, Aldar and Terminus" },
   { words: ["Smart", "cities."], meta: "Aldar and Terminus · 2024 to 2026" },
 ];
-const N = shots.length;
+// Phones show the site's own 3D scenes in place of the footage, one per chapter.
+const scene: Record<string, string> = { factory: "samsung", sensor: "marketplace", control: "tunnelnet", twin: "infratwin", city: "crowd" };
 
 export function Passage() {
   const [paused, setPaused] = useState(false);
-  const [set, setSet] = useState<"" | "wide" | "tall">("");
+  const [set, setSet] = useState<"" | "wide" | "tall" | "phone">("");
   const [at, setAt] = useState(0);
   const [seen, setSeen] = useState(false);
   const ref = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null), bucket = useRef(-1), chapter = useRef(0);
 
+  const list = set === "phone" ? shots.filter((s) => scene[s.key]) : shots, N = list.length;
+
   // Scripts only choose which shot is up; the cross-fade and slow zoom are CSS on the graphics chip.
   useEffect(() => {
     const s = ref.current!;
-    const size = () => setSet((v) => (v ? (box.current!.offsetWidth < box.current!.offsetHeight ? "tall" : "wide") : v));
+    const pick = () => (innerWidth < 768 ? "phone" : box.current!.offsetWidth < box.current!.offsetHeight ? "tall" : "wide");
+    const size = () => setSet((v) => (v ? pick() : v));
     // scrolling picks the shot; it only speaks when the scroll crosses into another one
     const scroll = () => {
       const r = s.getBoundingClientRect();
@@ -40,7 +44,7 @@ export function Passage() {
       const b = Math.min(N - 1, Math.max(0, Math.floor((-r.top / Math.max(1, r.height - innerHeight)) * N)));
       if (b !== bucket.current) { bucket.current = b; setAt(b); }
     };
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) setSet(box.current!.offsetWidth < box.current!.offsetHeight ? "tall" : "wide"); }, { rootMargin: "150% 0px" });
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) setSet(pick()); }, { rootMargin: "150% 0px" });
     const io = new IntersectionObserver(([e]) => { setSeen(e.isIntersecting); if (e.isIntersecting) scroll(); else { bucket.current = -1; if (s.offsetHeight - innerHeight < 100) setAt(0); } });
     near.observe(s); io.observe(s);
     addEventListener("scroll", scroll, { passive: true }); addEventListener("resize", size);
@@ -61,18 +65,19 @@ export function Passage() {
       if (!v) return;
       if (seen && !paused && i === at) v.play().catch(() => {}); else v.pause();
     });
-    if (shots[at].chapter !== chapter.current) { chapter.current = shots[at].chapter; if (seen) cue("chapter", chapter.current); }
+    const now = list[Math.min(at, N - 1)].chapter;
+    if (now !== chapter.current) { chapter.current = now; if (seen) cue("chapter", chapter.current); }
   }, [at, seen, paused, set]);
 
   return (
     <section ref={ref} className="passage night" aria-label="From the factory floor to smart cities">
       <div ref={box} className="passage-pin">
-        {shots.map((sh, i) => {
+        {list.map((sh, i) => {
           const ch = chapters[sh.chapter], src = set ? `/passage/${set}/${sh.key}` : "";
           return (
             <div key={sh.key} className={`ps-shot ps-c${sh.chapter}${i === at ? " in" : ""}`} aria-hidden>
               <div className="ps-media">
-                {src && (sh.moves
+                {set === "phone" ? <img src={`/img/scenes/lg/${scene[sh.key]}.webp`} alt="" decoding="async" /> : src && (sh.moves
                   ? <video key={src} muted loop playsInline preload="auto" poster={`${src}.webp`} src={`${src}.mp4`} />
                   // eslint-disable-next-line @next/next/no-img-element
                   : <img src={`${src}.webp`} alt="" decoding="async" />)}
@@ -91,7 +96,7 @@ export function Passage() {
         {chapters.map((ch, i) => (
           <li key={ch.meta}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/passage/wide/${["factory", "sensor", "control", "twin", "city"][i]}.webp`} alt="" loading="lazy" />
+            <picture><source media="(max-width: 767px)" srcSet={`/img/scenes/lg/${["samsung", "marketplace", "tunnelnet", "infratwin", "crowd"][i]}.webp`} /><img src={`/passage/wide/${["factory", "sensor", "control", "twin", "city"][i]}.webp`} alt="" loading="lazy" /></picture>
             <h2>{ch.words.join(" ")}</h2>
             <p>{ch.meta}</p>
           </li>
