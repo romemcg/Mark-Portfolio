@@ -93,7 +93,9 @@ export function ParticleLines({ lines }: { lines: [string, string] }) {
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(draw); });
     let last = innerWidth; const resize = () => { if (innerWidth !== last) { last = innerWidth; size(); } };
     document.fonts.load('600 100px "Space Grotesk"').catch(() => {}).then(() => { size(); io.observe(s); });
-    s.addEventListener("pointermove", move); s.addEventListener("pointerleave", leave); addEventListener("resize", resize);
+    // phones play the words on their own loop: a finger scrolling past never pushes the grains
+    if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches) { s.addEventListener("pointermove", move); s.addEventListener("pointerleave", leave); }
+    addEventListener("resize", resize);
     return () => { io.disconnect(); seen = false; cancelAnimationFrame(raf); s.removeEventListener("pointermove", move); s.removeEventListener("pointerleave", leave); removeEventListener("resize", resize); };
   }, [lines]);
   return (

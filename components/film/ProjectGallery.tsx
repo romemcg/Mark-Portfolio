@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 /* eslint-disable @next/next/no-img-element */
 // Continuous gallery: scrolling down moves the track sideways, the project nearest the centre comes forward.
 // Each project has its own composition (art-<key>) built from its own screens.
-const items = [
+export const items = [
   { slug: "likaro", key: "likaro", name: "LIKARO", kind: "Personal Project", line: "A 3D studio where you learn digital twins by placing, wiring and breaking sensors.", shots: ["likaro-twin", "likaro-storm"] },
   { slug: "smart-city-intelligence-hub", key: "hub", name: "Smart City Intelligence Hub", kind: "Personal Project", line: "The smart city and IoT ecosystem mapped as one connected knowledge graph.", shots: ["hub-home", "hub-graph"] },
   { slug: "life-os", key: "life", name: "LIFE OS", kind: "Personal Project", line: "Planning that connects long term goals to today and adapts when you fall behind.", shots: ["lifeos-finances", "lifeos-career", "lifeos-today"] },

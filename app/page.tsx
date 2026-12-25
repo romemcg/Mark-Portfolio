@@ -17,7 +17,7 @@ import { RotatingClaim, ParticleLines } from "@/components/showcase/Kinetic";
 import { Signature } from "@/components/film/Signature";
 import { VoiceStages } from "@/components/home/VoiceStages";
 import { Buddy } from "@/components/home/Buddy";
-import { Lens, PhoneIntro, PhoneVoices } from "@/components/home/PhoneStory";
+import { Lens, PhoneIntro, PhoneVoices, PhoneProjects, PhoneLayers, PhoneProof, PhoneOutside } from "@/components/home/PhoneStory";
 import { PhotoFan } from "@/components/home/PhotoFan";
 
 const closing: [string, string] = ["Shipping is the start.", "The work counts when people use it."];
@@ -26,57 +26,61 @@ const closing: [string, string] = ["Shipping is the start.", "The work counts wh
 export default function Home() {
   return (
     <>
+      {/* Wide screens read in source order. Phones reorder into one story: who, what, journey, proof, life outside work, contact. */}
+      <div className="flow">
       <Hero />
-      <CompanyDrum />
-      <RotatingClaim />
-      <Buddy act="stairs" />
+      <div className="wide-only"><CompanyDrum /><RotatingClaim /><Buddy act="stairs" /></div>
 
-      <section className="wrap sec">
+      <section id="journey" className="wrap sec o5">
         <SectionHead eyebrow="Journey" title="Engineering first. Product ever since." lead="From electronics manufacturing in the Philippines to IoT, digital twin and smart city platforms in the Gulf." />
         <CareerStory />
-        <ExperienceMap />
+        <div className="wide-only"><ExperienceMap /></div>
         <Link href="/career/" className="btn btn-ghost mt-6">The full career timeline <span aria-hidden>→</span></Link>
       </section>
 
-      <Buddy act="jump" />
+      <div className="wide-only"><Buddy act="jump" /></div>
 
+      <div className="o6"><PhoneProof /></div>
+      <div className="o7"><PhoneProjects /></div>
+      <div className="wide-only">
       <ProjectGallery head={<><SectionHead eyebrow="Selected work" title={<>Personal <i>&amp;</i> Professional Projects.</>} /></>}>
           <div className="mt-6 flex flex-wrap gap-3"><Link href="/projects/" className="btn btn-ghost">All projects <span aria-hidden>→</span></Link><Link href="/lab/" className="btn btn-ghost">Try the interactive demos</Link></div>
         </ProjectGallery>
+      </div>
 
-      <section>
+      <section className="o8">
         <PhoneVoices />
         <div className="wide-only"><VoiceStages head={<SectionHead eyebrow="Voices" title="What people who worked with me say." />} /></div>
+        <span id="after-voices" />
       </section>
 
-      <span id="after-voices" />
-      <CityFlight />
+      <div className="wide-only"><CityFlight /><Statement text="I follow the signal from the device all the way to the decision." accent={4} /><Buddy act="run" /></div>
 
-      <Statement text="I follow the signal from the device all the way to the decision." accent={4} />
-      <Buddy act="run" />
-
-      <section className="wrap sec">
-        <SectionHead eyebrow="Expertise" title="From a sensor on a wall to a decision in a room." lead="The platform work I do, layer by layer. Switch between plain language and technical detail." />
-        <PlatformStack />
+      <section id="expertise" className="wrap sec o2">
+        <SectionHead eyebrow="What I do" title="From a sensor on a wall to a decision in a room." lead={<>The platform work I do, layer by layer.<span className="wide-only"> Switch between plain language and technical detail.</span></>} />
+        <div className="wide-only"><PlatformStack /></div>
+        <PhoneLayers />
       </section>
 
-      <ParticleLines lines={closing} />
+      <div className="o3"><ParticleLines lines={closing} /></div>
 
-      <section className="wrap sec">
-        <SectionHead eyebrow="Evidence" title="Adoption, not launch, is the finish line." lead="What changed in each role. Pick a chapter." />
-        <ImpactDashboard />
-      </section>
+      <div className="wide-only">
+        <section className="wrap sec">
+          <SectionHead eyebrow="Evidence" title="Adoption, not launch, is the finish line." lead="What changed in each role. Pick a chapter." />
+          <ImpactDashboard />
+        </section>
+        <section className="wrap sec">
+          <SectionHead eyebrow="Judgment" title="Problems, decisions and trade offs." />
+          <Showcase />
+          <Link href="/case-studies/" className="btn btn-ghost mt-6">All case studies <span aria-hidden>→</span></Link>
+        </section>
+        <div className="sec"><AudienceNav on="" /></div>
+      </div>
 
-      <section className="wrap sec">
-        <SectionHead eyebrow="Judgment" title="Problems, decisions and trade offs." />
-        <Showcase />
-        <Link href="/case-studies/" className="btn btn-ghost mt-6">All case studies <span aria-hidden>→</span></Link>
-      </section>
-
-      <div className="sec"><AudienceNav on="" /></div>
-      <PhotoFan />
-      <TalkCta />
-      <div className="signoff"><Buddy act="seat" /><Signature /></div>
+      <div className="o9"><PhoneOutside /><PhotoFan /></div>
+      <div id="talk" className="o10"><TalkCta /></div>
+      <div className="signoff o11"><Buddy act="seat" /><Signature /></div>
+      </div>
     </>
   );
 }
