@@ -17,6 +17,7 @@ import { RotatingClaim, ParticleLines } from "@/components/showcase/Kinetic";
 import { Signature } from "@/components/film/Signature";
 import { VoiceStages } from "@/components/home/VoiceStages";
 import { Buddy } from "@/components/home/Buddy";
+import { Lens, PhoneIntro, PhoneVoices } from "@/components/home/PhoneStory";
 import { PhotoFan } from "@/components/home/PhotoFan";
 
 const closing: [string, string] = ["Shipping is the start.", "The work counts when people use it."];
@@ -44,9 +45,11 @@ export default function Home() {
         </ProjectGallery>
 
       <section>
-        <VoiceStages head={<SectionHead eyebrow="Voices" title="What people who worked with me say." />} />
+        <PhoneVoices />
+        <div className="wide-only"><VoiceStages head={<SectionHead eyebrow="Voices" title="What people who worked with me say." />} /></div>
       </section>
 
+      <span id="after-voices" />
       <CityFlight />
 
       <Statement text="I follow the signal from the device all the way to the decision." accent={4} />
