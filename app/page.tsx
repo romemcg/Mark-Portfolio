@@ -29,7 +29,8 @@ export default function Home() {
       {/* Wide screens read in source order. Phones reorder into one story: who, what, journey, proof, life outside work, contact. */}
       <div className="flow">
       <Hero />
-      <div className="wide-only"><CompanyDrum /><RotatingClaim /><Buddy act="stairs" /></div>
+      <div className="wide-only"><CompanyDrum /><RotatingClaim /></div>
+      <div className="o2"><Buddy act="stairs" /></div>
 
       <section id="journey" className="wrap sec o5">
         <SectionHead eyebrow="Journey" title="Engineering first. Product ever since." lead="From electronics manufacturing in the Philippines to IoT, digital twin and smart city platforms in the Gulf." />
@@ -38,7 +39,7 @@ export default function Home() {
         <Link href="/career/" className="btn btn-ghost mt-6">The full career timeline <span aria-hidden>→</span></Link>
       </section>
 
-      <div className="wide-only"><Buddy act="jump" /></div>
+      <div className="o6"><Buddy act="jump" /></div>
 
       <div className="o6"><PhoneProof /></div>
       <div className="o7"><PhoneProjects /></div>
@@ -54,7 +55,8 @@ export default function Home() {
         <span id="after-voices" />
       </section>
 
-      <div className="wide-only"><CityFlight /><Statement text="I follow the signal from the device all the way to the decision." accent={4} /><Buddy act="run" /></div>
+      <div className="wide-only"><CityFlight /><Statement text="I follow the signal from the device all the way to the decision." accent={4} /></div>
+      <div className="o9"><Buddy act="run" /></div>
 
       <section id="expertise" className="wrap sec o2">
         <SectionHead eyebrow="What I do" title="From a sensor on a wall to a decision in a room." lead={<>The platform work I do, layer by layer.<span className="wide-only"> Switch between plain language and technical detail.</span></>} />
