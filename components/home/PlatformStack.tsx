@@ -7,7 +7,7 @@ import { useScrollProgress } from "../film/useScrollProgress";
 import StackImages from "./StackImages";
 
 // Bottom to top. Evidence lines restate verified experience from content/data.ts.
-const layers = [
+export const layers = [
   { name: "Physical assets", plain: "The real things: rooms, pumps, parking bays and the sensors fitted to them.", tech: "Field devices and building systems such as BMS, access control, CCTV and fire alarm.", where: "Aldar: technical site surveys for 80+ assets on Project Nexus.", href: "/career/" },
   { name: "Connectivity", plain: "How a reading travels from a device to software without getting lost.", tech: "LoRaWAN, NB-IoT, Sigfox, BLE, Wi-Fi and cellular, with gateways and integration testing.", where: "Disrupt-X: device testing and integration across these protocols.", href: "/projects/disrupt-x-iot-platforms/" },
   { name: "Platform", plain: "One place where data from many vendors is cleaned up, stored and made usable.", tech: "IoT SaaS, APIs, data flows, PRDs and integration flow specifications across device, middleware and application layers.", where: "Terminus: product definition for AIoT platforms.", href: "/projects/terminus-presales-programmes/" },

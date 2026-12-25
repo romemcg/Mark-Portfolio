@@ -55,6 +55,9 @@ export function Nav() {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="wrap grid max-h-[calc(100dvh-4rem)] gap-1 overflow-y-auto pb-4 lg:hidden">
           <div className="flex items-center justify-between rounded-xl px-3 py-2 text-lg min-[480px]:hidden">Theme <ThemeToggle /></div>
+          {path === "/" && <div className="flex flex-wrap gap-2 border-b border-line/10 pb-3 md:hidden">
+            {[["expertise", "What I do"], ["journey", "Journey"], ["work", "Projects"], ["voices", "Recommendations"], ["talk", "Contact"]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className="chip !py-2">{label}</a>)}
+          </div>}
           {[{ href: "/", label: "Home" }, ...links, { href: "/hiring-manager/", label: "For hiring managers" }, { href: "/technical/", label: "For technical leaders" }, { href: "/lab/", label: "Product lab" }].map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg hover:bg-ink/10">{l.label}</Link>
           ))}

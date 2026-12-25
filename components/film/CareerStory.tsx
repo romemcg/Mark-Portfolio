@@ -45,6 +45,7 @@ export function CareerStory() {
               <img src={`/logos/${ch.id}-light.png`} alt="" />
               <p>{r.dates} · {r.place}</p>
             </div>
+            <img className="story-pic" src={`/img/scenes/lg/${ch.id}.webp`} alt="" loading="lazy" />
             <h3>{ch.turn}</h3>
             <p className="story-role">{r.title}, {r.company}</p>
             <p className="story-sum">{r.summary}</p>

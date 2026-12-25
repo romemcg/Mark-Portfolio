@@ -37,7 +37,10 @@ export function ExperienceMap() {
             ); })}
         </svg>
       </div>
-      <div className="card flex flex-col p-6">
+      <ul className="ph-only ph-list ph-places">
+        {places.map((p) => <li key={p.id}><small>{p.tag}</small><h3>{p.name}</h3><p>{p.text}</p></li>)}
+      </ul>
+      <div className="wide-only card flex flex-col p-6">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Places">
           {places.map((p) => <button key={p.id} onClick={() => setOn(p.id)} aria-pressed={on === p.id} className={`chip !py-1.5 ${on === p.id ? "!border-accent !text-ink" : "hover:text-ink"}`}>{p.short}</button>)}
         </div>
