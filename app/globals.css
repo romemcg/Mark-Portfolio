@@ -1566,11 +1566,14 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .mlens-words { position: absolute; inset: 0; z-index: 3; opacity: clamp(0, (var(--p, 0) - .38) * 9, 1); font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; text-align: center; }
   .mlens-words p { position: absolute; left: 16px; right: 16px; font-size: 1.75rem; line-height: 1.1; color: #f4f7ff; bottom: calc(54% + var(--r) + 26px); }
   .mlens-words p + p { bottom: auto; top: calc(46% + var(--r) + 34px); color: #8fb2ff; font-size: 1.35rem; }
-  .mlens-glass { position: absolute; inset: 0; z-index: 2; clip-path: circle(calc(150% - var(--g) * (150% - var(--r))) at 50% 46%); }
-  .mlens-glass::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#eaf2ff, #c4d8ff); opacity: var(--g); }
+  /* a real round box, not clip-path: some Android phones painted nothing inside the clipped circle */
+  .mlens { --h: calc(100svh - 65px); --ex: calc(var(--g) * (50vw - var(--r))); --ey: calc(var(--g) * (var(--h) * .46 - var(--r))); }
+  .mlens-glass { position: absolute; z-index: 2; overflow: hidden; left: var(--ex); top: var(--ey); width: calc(100vw - var(--ex) * 2); height: calc(var(--h) - var(--ey) - var(--g) * (var(--h) * .54 - var(--r))); border-radius: calc(var(--g) * var(--r)); }
+  .mlens-stage { position: absolute; width: 100vw; height: var(--h); left: calc(var(--ex) * -1); top: calc(var(--ey) * -1); }
+  .mlens-stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#eaf2ff, #c4d8ff); opacity: var(--g); }
   .mlens-glass .human { position: absolute; max-width: none; width: calc(var(--w0, 30vw) * (1 - var(--g)) + 100vw * var(--g)); left: calc(var(--x0, 62vw) * (1 - var(--g)) + 8vw * var(--g)); top: calc(var(--y0, 60px) * (1 - var(--g)) + (46% - 43vw) * var(--g)); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
-  .mlens-glass .bot { position: absolute; inset: 0; opacity: clamp(0, var(--q) * 40, 1); background: linear-gradient(#0b1a3a, #123072); clip-path: inset(0 0 calc(100% - (46% - var(--r)) - var(--q) * var(--r) * 2) 0); }
-  .mlens-glass .bot img { position: absolute; width: 100vw; max-width: none; left: 9vw; top: calc(46% - 38.7vw); }
+  .mlens-glass .bot { position: absolute; inset: 0; opacity: clamp(0, var(--q) * 40, 1); background: linear-gradient(#0b1a3a, #123072); bottom: auto; height: calc(var(--h) * .46 - var(--r) + var(--q) * var(--r) * 2); overflow: hidden; }
+  .mlens-glass .bot img { position: absolute; width: 100vw; max-width: none; left: 9vw; top: calc(var(--h) * .46 - 38.7vw); }
   .mlens-scan { position: absolute; left: 0; right: 0; height: 3px; top: calc(46% - var(--r) + var(--q) * var(--r) * 2); background: #9fe0ff; box-shadow: 0 0 22px 8px rgb(90 200 255 / .7); opacity: clamp(0, var(--q) * (1 - var(--q)) * 30, 1); }
   .mlens-ring { position: absolute; z-index: 3; left: 50%; top: 46%; width: calc(var(--r) * 2 + 22px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgb(111 155 255 / .9); translate: -50% -50%; opacity: clamp(0, (var(--p, 0) - .3) * 8, 1); }
   .mlens-ring.b { width: calc(var(--r) * 2 + 50px); border-style: dashed; opacity: clamp(0, (var(--p, 0) - .34) * 6, .6); rotate: calc(var(--p, 0) * 240deg); }
@@ -1586,7 +1589,6 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
 @media (max-width: 767px) {
   .story-pic { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; margin: 14px 0; }
   .story-head + .story-pic + h3 { margin-top: 0 !important; }
-  .story-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .story li ul { display: none; }
 }
 
@@ -1690,4 +1692,14 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .passage .ps-shot .ps-words { left: 6vw; right: auto; top: 36%; bottom: auto; text-align: left; font-size: min(5.6vw, 10vh); line-height: 1.02; letter-spacing: -.02em; text-shadow: none; }
   .passage .ps-shot .ps-words span { display: block; margin: 0; }
   .passage .ps-shot .ps-meta { left: 6vw; right: auto; bottom: 22%; top: auto; translate: none; width: auto; max-width: 30vw; text-align: left; background: none; border-radius: 0; padding: 0; color: #c9d8ff; }
+}
+/* phones: the factory caption moves up with the text size, so the two lines never sit on each other */
+@media (max-width: 767px) { .passage .ps-shot .ps-words { bottom: calc(66px + 4.4rem); } }
+@media (max-width: 767px) { .pv figure[data-tight] .pv-org { margin-bottom: 4px; } .pv figure[data-tight] figcaption { margin-top: 8px; gap: 3px; } .pv figure[data-tight] figcaption img, .pv figure[data-tight] figcaption i { width: 34px; height: 34px; margin-top: 2px; } .pv figure[data-tight] blockquote::before { font-size: 2.4rem; margin-bottom: 0; } }
+/* phones: large system text must not push the introduction up into the name (normal text size is unchanged) */
+@media (max-width: 767px) {
+  .dive .ed-copy h1 { font-size: min(2.3rem, 10.4vw) !important; }
+  .dive .ed-copy p { font-size: min(.86rem, 3.9vw) !important; }
+  .dive .ed-copy .eyebrow { font-size: min(.58rem, 2.65vw) !important; }
+  .dive .ed-copy .btn { font-size: min(.85rem, 3.8vw); }
 }
