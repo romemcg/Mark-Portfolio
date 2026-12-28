@@ -33,9 +33,11 @@ export function Lens() {
       <div className="mlens-words"><p>Product, built<br />end to end</p><p>AIoT · Digital twins<br />Smart cities</p></div>
       <span className="mlens-ring" /><span className="mlens-ring b" />
       <div className="mlens-glass">
-        <img className="human" src="/img/mark-cutout.webp" alt="" />
-        <div className="bot"><img src="/img/mark-robot.webp" alt="" /></div>
-        <span className="mlens-scan" />
+        <div className="mlens-stage">
+          <img className="human" src="/img/mark-cutout.webp" alt="" />
+          <div className="bot"><img src="/img/mark-robot.webp" alt="" /></div>
+          <span className="mlens-scan" />
+        </div>
       </div>
     </div>
   );
@@ -86,6 +88,20 @@ export function PhoneVoices() {
   const N = recommendations.length;
   const onP = useCallback((p: number) => setOn(Math.round(p * (N - 1))), [N]);
   useScrollProgress(ref, "pin", onP);
+  // long quotes on short screens or with large system text: shrink until the whole card fits, nothing is cut
+  useEffect(() => {
+    const stack = ref.current!.querySelector<HTMLElement>(".pv-stack")!;
+    const fit = () => stack.querySelectorAll("figure").forEach((f) => {
+      const q = f.querySelector("blockquote")!;
+      q.style.fontSize = ""; delete f.dataset.tight;
+      if (getComputedStyle(f).position !== "absolute") return;
+      const tall = () => [...f.children].reduce((h, c) => h + (c as HTMLElement).offsetHeight + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom), 0) > stack.clientHeight - 4;
+      if (tall()) f.dataset.tight = "";
+      for (let px = parseFloat(getComputedStyle(q).fontSize) - .5; px >= 10 && tall(); px -= .5) q.style.fontSize = `${px}px`;
+    });
+    const ro = new ResizeObserver(fit); ro.observe(stack); document.fonts.ready.then(fit);
+    return () => ro.disconnect();
+  }, []);
   const light = on >= Math.ceil(N / 2);
   const two = (n: number) => String(n).padStart(2, "0");
   return (
