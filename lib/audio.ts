@@ -1,11 +1,11 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { playBed, playCue, type Cue } from "./score";
+import { playCue, type Cue } from "./score";
 
 // One controller for all site sound. Off until the visitor turns it on; the choice is remembered.
 // Anything with its own soundtrack (the welcome narration) holds it silent so two never overlap.
 const KEY = "sound-on";
-let ctx: AudioContext | null = null, master: GainNode | null = null, stopBed: ((t: number) => void) | null = null;
+let ctx: AudioContext | null = null, master: GainNode | null = null;
 let on = false, loaded = false;
 const holds = new Set<string>(), last: Partial<Record<Cue, number>> = {}, subs = new Set<() => void>();
 const gap: Partial<Record<Cue, number>> = { section: 2500, project: 500, plate: 1500, transform: 1500, layer: 160, chapter: 900, close: 8000 };
@@ -20,8 +20,6 @@ function apply() {
   if (!ctx || !master) return;
   const live = on && !holds.size && !document.hidden;
   master.gain.setTargetAtTime(live ? 2.6 : 0, ctx.currentTime, 0.12);
-  if (live && !stopBed) stopBed = playBed(ctx, master, ctx.currentTime);
-  if (!on && stopBed) { stopBed(ctx.currentTime); stopBed = null; }
 }
 /** Browsers only allow audio after a tap or key press, so this is called from one. */
 export function unlock() {
