@@ -1,6 +1,6 @@
 // Original sound identity, synthesised: no samples, no downloads. Pure functions of (context, output, time),
 // so the live site and the offline soundtrack for recordings are built from exactly the same code.
-export type Cue = "on" | "section" | "project" | "plate" | "transform" | "layer" | "chapter" | "photo" | "close";
+export type Cue = "on" | "section" | "project" | "plate" | "transform" | "layer" | "chapter" | "photo" | "close" | "scroll" | "robot" | "count" | "voice";
 
 const noiseCache = new WeakMap<BaseAudioContext, AudioBuffer>();
 function noise(c: BaseAudioContext) {
@@ -48,6 +48,7 @@ function beep(c: BaseAudioContext, out: AudioNode, t: number, f: number, peak = 
 }
 
 export function playCue(c: BaseAudioContext, out: AudioNode, name: Cue, t: number, i = 0) {
+  if (name === "scroll") { click(c, out, t, 0.035, i % 2 ? 1300 : 1700, i % 2 ? 0.15 : -0.15); return; } // the line moving as you scroll; never cuts another sound
   // Only one moment is heard at a time: the previous one falls away as the next begins.
   const before = lastVoice.get(c), bus = c.createGain();
   if (before) { before.gain.setValueAtTime(1, t); before.gain.setTargetAtTime(0, t, 0.09); }
@@ -61,6 +62,13 @@ export function playCue(c: BaseAudioContext, out: AudioNode, name: Cue, t: numbe
     if (k === 3) { beep(c, bus, t, 988, 0.06, 0.3, -0.7); beep(c, bus, t + 0.28, 988, 0.03, 0.45, 0.7); beep(c, bus, t + 0.55, 1482, 0.022, 0.5); } // the real place speaks, the twin answers
     if (k === 4) { for (let n = 0; n < 6; n++) beep(c, bus, t + n * 0.13, 2400, 0.018, 0.02, 0.5); sweep(c, bus, t + 0.2, 180, 700, 0.06, 1.5, -0.8); } // a crossing signal and a car passing
   }
+  if (name === "robot") { // tied to the opening: the circle closes, the scan runs, the robot reports in
+    if (i === 0) { servo(c, bus, t, 320, 110, 0.5, 0, 0.03); click(c, bus, t + 0.5, 0.18, 1500); }
+    if (i === 1) { sweep(c, bus, t, 400, 3200, 0.07, 0.9, 0.5); for (let n = 0; n < 3; n++) { servo(c, bus, t + n * 0.24, 130 + n * 60, 300 + n * 60, 0.18, n - 1); click(c, bus, t + n * 0.24 + 0.19, 0.12, 2000 + n * 600); } }
+    if (i === 2) { beep(c, bus, t, 880, 0.05, 0.1); beep(c, bus, t + 0.12, 1320, 0.05, 0.1); beep(c, bus, t + 0.24, 1760, 0.05, 0.25); }
+  }
+  if (name === "count") for (let n = 0; n < 12; n++) beep(c, bus, t + n * 0.07, 700 + n * 95, 0.022, 0.025, (n % 2 ? 0.3 : -0.3)); // figures counting up
+  if (name === "voice") { beep(c, bus, t, 587, 0.04, 0.3, -0.25); beep(c, bus, t + 0.11, 880, 0.03, 0.4, 0.25); } // a message from someone
   if (name === "layer") { click(c, bus, t, 0.14, 1600 + i * 500, (i - 2) / 6); beep(c, bus, t + 0.05, 660 * 1.19 ** i, 0.035, 0.11, (i - 2) / 6); } // higher up the stack, higher the signal
   if (name === "project") click(c, bus, t, 0.09, 2400, ((i % 5) - 2) / 6);
   if (name === "plate") { servo(c, bus, t, 160, 320, 0.18, 0, 0.016); click(c, bus, t + 0.19, 0.08); }

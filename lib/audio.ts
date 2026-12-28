@@ -8,7 +8,7 @@ const KEY = "sound-on";
 let ctx: AudioContext | null = null, master: GainNode | null = null;
 let on = false, loaded = false;
 const holds = new Set<string>(), last: Partial<Record<Cue, number>> = {}, subs = new Set<() => void>();
-const gap: Partial<Record<Cue, number>> = { section: 2500, project: 500, plate: 1500, transform: 1500, layer: 160, chapter: 900, close: 8000 };
+const gap: Partial<Record<Cue, number>> = { section: 2500, project: 500, plate: 1500, transform: 1500, layer: 160, chapter: 900, close: 8000, scroll: 110, robot: 300, count: 4000, voice: 500, photo: 2500 };
 
 function tail(c: AudioContext) {
   const n = Math.round(c.sampleRate * 1.8), b = c.createBuffer(2, n, c.sampleRate);
