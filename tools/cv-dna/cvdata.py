@@ -24,7 +24,7 @@ COMPETENCIES = [
 ]
 
 EXPERIENCE = [
- dict(company="Terminus Group", place="Dubai, UAE", dates="Oct 2025 - Aug 2026",
+ dict(company="Terminus Group", place="Dubai, UAE", dates="Oct 2025 - Nov 2026",
   title="Product & Presales Manager, AIoT & Smart City Platforms",
   note="",
   bullets=[

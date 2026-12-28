@@ -115,7 +115,7 @@ def tile(x, y, w, h, name, dark=False):
 y = top
 y = section(M, y, LW, "Professional summary", [Paragraph(E(SUMMARY), S("sm", fontSize=7.9, leading=10, alignment=4))])
 heading(M, y, LW, "Key achievements by role"); y -= 19
-ROLES = [("terminus.png", True, "Terminus Group", "Product & Presales Manager, AIoT & Smart City Platforms", "Oct 2025 - Aug 2026", "Terminus Group"), ("aldar.png", False, "Aldar Properties", "Product Owner & Smart City Lead", "Oct 2024 - Oct 2025", "Aldar Properties PJSC"), ("disruptx.png", False, "Disrupt-X", "Product Manager, IoT SaaS & City Operations Platforms", "Mar 2023 - Oct 2024", "Disrupt-X DMCC"), ("samsung.png", False, "Samsung Electro-Mechanics", "Product Development Manager", "Jul 2020 - Feb 2023", "Samsung Electro-Mechanics")]
+ROLES = [("terminus.png", True, "Terminus Group", "Product & Presales Manager, AIoT & Smart City Platforms", "Oct 2025 - Nov 2026", "Terminus Group"), ("aldar.png", False, "Aldar Properties", "Product Owner & Smart City Lead", "Oct 2024 - Oct 2025", "Aldar Properties PJSC"), ("disruptx.png", False, "Disrupt-X", "Product Manager, IoT SaaS & City Operations Platforms", "Mar 2023 - Oct 2024", "Disrupt-X DMCC"), ("samsung.png", False, "Samsung Electro-Mechanics", "Product Development Manager", "Jul 2020 - Feb 2023", "Samsung Electro-Mechanics")]
 bs = S("ab", fontSize=7.6, leading=9.4, leftIndent=8, bulletIndent=0, spaceAfter=.8, alignment=4)
 for name, dark, co, role, dt, key in ROLES:
     tile(M, y - 21, 26, 21, name, dark)
