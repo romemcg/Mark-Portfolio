@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { cue, hold, setSound, unlock, useSound } from "@/lib/audio";
 import { useWelcomePlaying } from "@/lib/welcome";
 
-// The only sound control: a small button in the corner. It also gives each new section its transition sound.
+// The only sound control: a small button in the corner. Sounds play only when something on the page happens.
 export function SoundControl() {
   const on = useSound(), speaking = useWelcomePlaying(), path = usePathname();
   const [ready, setReady] = useState(false);
@@ -23,16 +23,10 @@ export function SoundControl() {
     return () => kinds.forEach((k) => window.removeEventListener(k, arm));
   }, []);
   useEffect(() => {
-    let n = 0;
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      cue("section", n++);
-    }), { rootMargin: "-45% 0px -45% 0px" });
-    document.querySelectorAll("main section").forEach((el) => io.observe(el));
     // the closing name sits at the very bottom and never reaches mid-screen, so it has its own watcher
     const end = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && cue("close")), { threshold: 0.2 });
     document.querySelectorAll("main [data-cue='close']").forEach((el) => end.observe(el));
-    return () => { io.disconnect(); end.disconnect(); };
+    return () => end.disconnect();
   }, [path]);
   // the invitation waits until the first screen has been read, so it never covers the opening buttons
   const [moved, setMoved] = useState(false);

@@ -30,13 +30,21 @@ function sweep(c: BaseAudioContext, out: AudioNode, t: number, from: number, to:
   s.connect(f); f.connect(env(c, out, t, peak, dur * 0.55, dur * 0.45, -pan, pan)); s.start(t, (from % 100) / 60, dur + 0.05);
 }
 
-// One musical family (D major, low and soft) so every moment sounds like the same instrument.
-const D = 146.83, E = 164.81, Fs = 185, A = 220, B = 246.94;
+// Every sound is something from my work: the factory line, sensors reporting, data arriving, a twin answering, a city.
 const lastVoice = new WeakMap<BaseAudioContext, GainNode>();
-/** A felt-like note: a sine with a faint octave, slow enough in attack never to click or beep. */
-function note(c: BaseAudioContext, out: AudioNode, t: number, f: number, peak: number, rel: number, pan = 0) {
-  tone(c, out, t, f, peak, 0.06, rel, pan);
-  tone(c, out, t, f * 2, peak * 0.16, 0.09, rel * 0.6, pan);
+/** A short burst of filtered noise: a relay or a placement head touching down. */
+function click(c: BaseAudioContext, out: AudioNode, t: number, peak = 0.16, f = 2600, pan = 0) {
+  const s = c.createBufferSource(), b = c.createBiquadFilter(); s.buffer = noise(c); b.type = "bandpass"; b.frequency.value = f; b.Q.value = 5;
+  s.connect(b); b.connect(env(c, out, t, peak, 0.002, 0.035, pan)); s.start(t, 0.3, 0.06);
+}
+/** A small electric motor moving from one speed to another. */
+function servo(c: BaseAudioContext, out: AudioNode, t: number, from: number, to: number, dur: number, pan = 0, peak = 0.022) {
+  const o = c.createOscillator(), f = c.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(from, t); o.frequency.linearRampToValueAtTime(to, t + dur);
+  f.type = "lowpass"; f.frequency.value = 1400; o.connect(f); f.connect(env(c, out, t, peak, dur * 0.2, dur * 0.8, pan)); o.start(t); o.stop(t + dur + 0.05);
+}
+/** A device beep, like a tester or a sensor acknowledging. */
+function beep(c: BaseAudioContext, out: AudioNode, t: number, f: number, peak = 0.05, dur = 0.09, pan = 0) {
+  tone(c, out, t, f, peak, 0.004, dur, pan);
 }
 
 export function playCue(c: BaseAudioContext, out: AudioNode, name: Cue, t: number, i = 0) {
@@ -44,35 +52,19 @@ export function playCue(c: BaseAudioContext, out: AudioNode, name: Cue, t: numbe
   const before = lastVoice.get(c), bus = c.createGain();
   if (before) { before.gain.setValueAtTime(1, t); before.gain.setTargetAtTime(0, t, 0.09); }
   lastVoice.set(c, bus); bus.connect(out);
-  const scale = [D, E, Fs, A, B];
-  if (name === "on") { note(c, bus, t, D * 2, 0.07, 0.9, -0.2); note(c, bus, t + 0.14, A * 2, 0.05, 1.1, 0.2); }
-  if (name === "section") { // a rising whoosh, a soft low landing and a glint
-    sweep(c, bus, t, 220, 2600, 0.085, 1.0, i % 2 ? -0.6 : 0.6);
-    tone(c, bus, t + 0.55, D * 1.5, 0.1, 0.02, 0.9, 0, D * 0.75);
-    note(c, bus, t + 0.6, scale[i % 5] * 4, 0.025, 0.8, i % 2 ? 0.5 : -0.5);
+  if (name === "on") { beep(c, bus, t, 880); beep(c, bus, t + 0.14, 1320, 0.05, 0.16); } // a device pairing
+  if (name === "chapter") {
+    const k = i % 5;
+    if (k === 0) { servo(c, bus, t, 90, 240, 0.35, -0.4); click(c, bus, t + 0.36, 0.2, 1900, -0.2); servo(c, bus, t + 0.45, 240, 110, 0.3, 0.3); click(c, bus, t + 0.78, 0.2, 3200, 0.2); beep(c, bus, t + 1.0, 1760, 0.045, 0.12, 0.3); } // factory: place, place, inspection pass
+    if (k === 1) { beep(c, bus, t, 1568, 0.05, 0.5, -0.5); [0, 0.07, 0.14, 0.24].forEach((d, n) => beep(c, bus, t + 0.45 + d, n % 2 ? 2093 : 1661, 0.028, 0.045, 0.4)); } // a sensor pings, its reading is sent
+    if (k === 2) { for (let n = 0; n < 9; n++) click(c, bus, t + n * n * 0.006 + n * 0.045, 0.08, 2200 + n * 180, ((n % 3) - 1) * 0.6 * (1 - n / 9)); beep(c, bus, t + 0.95, 1047, 0.05, 0.25); } // many feeds into one platform
+    if (k === 3) { beep(c, bus, t, 988, 0.06, 0.3, -0.7); beep(c, bus, t + 0.28, 988, 0.03, 0.45, 0.7); beep(c, bus, t + 0.55, 1482, 0.022, 0.5); } // the real place speaks, the twin answers
+    if (k === 4) { for (let n = 0; n < 6; n++) beep(c, bus, t + n * 0.13, 2400, 0.018, 0.02, 0.5); sweep(c, bus, t + 0.2, 180, 700, 0.06, 1.5, -0.8); } // a crossing signal and a car passing
   }
-  if (name === "project") note(c, bus, t, scale[i % 5] * 2, 0.04, 0.45, ((i % 5) - 2) / 6);
-  if (name === "plate") { note(c, bus, t, A, 0.055, 0.5); sweep(c, bus, t, 600, 1400, 0.025, 0.4, 0.3); }
-  if (name === "transform") { sweep(c, bus, t, 180, 1500, 0.07, 1.4, 0.4); tone(c, bus, t, D, 0.09, 0.6, 1.1); }
-  if (name === "layer") note(c, bus, t, scale[i % 5], 0.06, 0.35, (i - 2) / 6);
-  if (name === "chapter") { note(c, bus, t, scale[i % 5], 0.075, 1.3, i % 2 ? 0.25 : -0.25); sweep(c, bus, t, 300, 1100, 0.035, 0.9, 0.4); }
-  if (name === "photo") note(c, bus, t, A * 2, 0.03, 0.3);
-  if (name === "close") [D, A, D * 2, Fs * 2].forEach((f, k) => tone(c, bus, t + k * 0.12, f, 0.045, 0.6, 2.4, (k - 1.5) / 4));
-}
-
-/** The quiet atmosphere underneath: a slow open chord with moving air. Returns a function that fades it out. */
-export function playBed(c: BaseAudioContext, out: AudioNode, t: number) {
-  const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 620;
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 3); lp.connect(g); g.connect(out);
-  const stops: AudioScheduledSourceNode[] = [];
-  [[73.42, 0.03], [110, 0.02], [146.83, 0.01]].forEach(([f, v], k) => {
-    const o = c.createOscillator(), a = c.createGain(), l = c.createOscillator(), depth = c.createGain();
-    o.frequency.value = f; a.gain.value = v; l.frequency.value = 0.05 + k * 0.023; depth.gain.value = v * 0.6;
-    l.connect(depth); depth.connect(a.gain); o.connect(a); a.connect(lp); o.start(t); l.start(t); stops.push(o, l);
-  });
-  const s = c.createBufferSource(), bp = c.createBiquadFilter(), a = c.createGain(), l = c.createOscillator(), depth = c.createGain();
-  s.buffer = noise(c); s.loop = true; bp.type = "bandpass"; bp.frequency.value = 520; bp.Q.value = 0.8; a.gain.value = 0.006;
-  l.frequency.value = 0.07; depth.gain.value = 260; l.connect(depth); depth.connect(bp.frequency);
-  s.connect(bp); bp.connect(a); a.connect(g); s.start(t); l.start(t); stops.push(s, l);
-  return (at: number) => { g.gain.setTargetAtTime(0.0001, at, 0.25); stops.forEach((n) => n.stop(at + 1.5)); };
+  if (name === "layer") { click(c, bus, t, 0.14, 1600 + i * 500, (i - 2) / 6); beep(c, bus, t + 0.05, 660 * 1.19 ** i, 0.035, 0.11, (i - 2) / 6); } // higher up the stack, higher the signal
+  if (name === "project") click(c, bus, t, 0.09, 2400, ((i % 5) - 2) / 6);
+  if (name === "plate") { servo(c, bus, t, 160, 320, 0.18, 0, 0.016); click(c, bus, t + 0.19, 0.08); }
+  if (name === "transform") { [0, 0.32, 0.64].forEach((d, n) => { servo(c, bus, t + d, 110 + n * 50, 280 + n * 60, 0.25, n - 1); click(c, bus, t + d + 0.26, 0.14, 1800 + n * 600); }); beep(c, bus, t + 1.05, 1320, 0.04, 0.2); } // armour servos, then online
+  if (name === "photo") { click(c, bus, t, 0.12, 3800); click(c, bus, t + 0.07, 0.08, 2400); } // a camera shutter
+  if (name === "close") { beep(c, bus, t, 1320, 0.05, 0.12); beep(c, bus, t + 0.16, 988, 0.05, 0.3); } // signing off
 }
