@@ -13,11 +13,11 @@ const shots: Shot[] = [
   { key: "city", chapter: 4 },
 ];
 export const chapters = [
-  { words: ["Factory", "floor"], meta: "Electronics manufacturing · Samsung Electro-Mechanics · 2020 to 2023" },
-  { words: ["Connected", "devices"], meta: "IoT products · Disrupt-X · 2023 to 2024" },
+  { words: ["Factory", "floor"], meta: "Electronics manufacturing · Samsung Electro-Mechanics · Jul 2020 to Feb 2023" },
+  { words: ["Connected", "devices"], meta: "IoT products · Disrupt-X · Mar 2023 to Oct 2024" },
   { words: ["Platforms"], meta: "Operations and data together · Disrupt-X and Aldar Properties PJSC" },
   { words: ["Digital", "twins"], meta: "Disrupt-X, Aldar Properties PJSC and Terminus Group" },
-  { words: ["Smart", "cities."], meta: "Aldar Properties PJSC and Terminus Group · 2024 to 2026" },
+  { words: ["Smart", "cities."], meta: "Aldar Properties PJSC and Terminus Group · Oct 2024 to Nov 2026" },
 ];
 // The site's own 3D scenes, one per chapter.
 const scene: Record<string, string> = { factory: "samsung", sensor: "marketplace", control: "tunnelnet", twin: "infratwin", city: "crowd" };

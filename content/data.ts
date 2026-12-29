@@ -136,12 +136,12 @@ export const chapters: Chapter[] = [
   { id: "batangas", year: "Home", title: "Batangas, Philippines", kind: "Origin", body: "Batangas is home province. This is where the story starts." },
   { id: "scout", year: "2009 to 2015", title: "Eagle Scout", kind: "Milestone", body: "Six years with the Boy Scouts of the Philippines, finishing as a full pledged Eagle Scout. Leadership, community service and practical skills came from here." },
   { id: "uni", year: "2015 to 2020", title: "BS Electronics Engineering", kind: "Education", body: "University of Batangas. An internship as a system administrator at ResultsCX in 2019 was an early taste of real systems." },
-  { id: "samsung", year: "2020 to 2023", title: "Samsung Electro-Mechanics", kind: "Work", body: "First career chapter: electronic components, from R&D concept to mass production. Promoted to Product Development Manager in February 2022.", words: "It taught me what it means to ship when a mistake costs a production line, not a sprint." },
+  { id: "samsung", year: "Jul 2020 to Feb 2023", title: "Samsung Electro-Mechanics", kind: "Work", body: "First career chapter: electronic components, from R&D concept to mass production. Promoted to Product Development Manager in February 2022.", words: "It taught me what it means to ship when a mistake costs a production line, not a sprint." },
   { id: "licence", year: "Apr 2022", title: "Licensed Electronics Engineer", kind: "Milestone", body: "Passed the Philippine Electronics Engineer Licensure Examination." },
   { id: "uae", year: "2023", title: "Moving to the UAE", kind: "Milestone", body: "Joined Disrupt-X in Dubai as a Product Engineer, then became Product Manager within six months.", words: "I kept applying frameworks I had learned elsewhere, and they did not land until I understood the context. Relationships here are the business layer." },
-  { id: "aldar", year: "2024 to 2025", title: "Aldar Properties", kind: "Work", body: "Product Owner and Smart City Lead in Abu Dhabi, moving from owning one product to orchestrating an ecosystem of vendors and operations teams." },
+  { id: "aldar", year: "Oct 2024 to Oct 2025", title: "Aldar Properties", kind: "Work", body: "Product Owner and Smart City Lead in Abu Dhabi, moving from owning one product to orchestrating an ecosystem of vendors and operations teams." },
   { id: "mba", year: "2024 to 2025", title: "MBA with Distinction", kind: "Education", body: "Philippine Christian University. Strategy, finance, operations and entrepreneurship, alongside full time work." },
-  { id: "terminus", year: "2025 to 2026", title: "Terminus Group", kind: "Work", body: "Product Manager for AIoT and Digital Twin platforms, with presales across the GCC." },
+  { id: "terminus", year: "Oct 2025 to Nov 2026", title: "Terminus Group", kind: "Work", body: "Product Manager for AIoT and Digital Twin platforms, with presales across the GCC." },
   { id: "now", year: "Today", title: "Building what is next", kind: "Now", body: "Building my own products and learning how to make AI reliable inside real systems. See the Now page for the current picture." },
 ];
 
@@ -1068,9 +1068,9 @@ export const recruiter = {
     { who: "Samsung Electro-Mechanics", what: "promoted to Manager; coordinated testing and root cause analysis; received three awards." },
   ],
   employers: [
-    "Aldar Properties PJSC, then technology vendor Terminus Group: Smart City Lead & Product Owner (2024 to 2026)",
-    "Disrupt-X: Product Manager (2023 to 2024)",
-    "Samsung: Product Development Manager (2020 to 2023)",
+    "Aldar Properties PJSC, then technology vendor Terminus Group: Smart City Lead & Product Owner (Oct 2024 to Nov 2026)",
+    "Disrupt-X: Product Manager (Mar 2023 to Oct 2024)",
+    "Samsung: Product Development Manager (Jul 2020 to Feb 2023)",
   ],
   independent: "Independent consulting (freelance, not full time): Senior Consultant, AI & Digital Products, northmark, Oct 2026 to present",
   gulf: [
