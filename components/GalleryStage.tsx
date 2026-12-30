@@ -64,6 +64,7 @@ export function RingIntro() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try { if (sessionStorage.getItem("intro")) return; } catch {}
+    if (window.matchMedia("(max-width: 767px)").matches) return; // phones get the video introduction
     setOn(true);
     welcome.start().then((ok) => setBlocked(!ok)); // sound needs a tap on most browsers; then the button below shows
   }, []);

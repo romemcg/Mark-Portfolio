@@ -10,6 +10,7 @@ import { Providers } from "@/components/Providers";
 import { Analytics } from "@/components/Analytics";
 import { MobileBar } from "@/components/MobileBar";
 import { AvatarIntro } from "@/components/AvatarIntro";
+import { WelcomeAudio } from "@/components/WelcomeAudio";
 import { themeScript } from "@/lib/theme";
 import { site } from "@/content/data";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TechBackground />
           <main id="main">{children}</main>
           <AvatarIntro />
+          <WelcomeAudio />
           <Footer />
           <Spotlight />
           <CommandPalette />
