@@ -7,7 +7,6 @@ import { identity } from "@/content/data";
 import { useScrollProgress } from "./film/useScrollProgress";
 import { RobotMask } from "./RobotMask";
 import { Lens, PhoneIntro } from "@/components/home/PhoneStory";
-import { RingIntro } from "@/components/GalleryStage";
 
 // data-twin-line marks the text the 3D layer gently clears a soft pocket behind (lib/twin/ink.ts).
 function HeroText({ i }: { i: number }) {
@@ -47,7 +46,6 @@ export function Hero() {
   }, []);
   return (
     <>
-      <RingIntro />
       <section ref={dive} className="dive" data-twin-ambient="">
         <div className="dive-pin">
           {/* eslint-disable @next/next/no-img-element */}
