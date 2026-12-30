@@ -1713,3 +1713,7 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .ed-story b { font-weight: 600; color: rgb(var(--accent)); }
   .ph-intro { display: none; }
 }
+
+/* optional voice introduction (About and Recruiter) */
+.hear-intro { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgb(var(--accent)); color: rgb(var(--accent)); font-size: .9rem; font-weight: 600; position: relative; z-index: 2; }
+.hear-intro:hover { background: rgb(var(--accent) / .12); }

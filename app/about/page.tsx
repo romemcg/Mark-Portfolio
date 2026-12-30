@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DriftPhotos, VoicePlayer } from "@/components/showcase/About";
+import { IntroButton } from "@/components/IntroButton";
 import { Reveal } from "@/components/Reveal";
 import { now, chapters } from "@/content/data";
 
@@ -21,6 +22,7 @@ export default function About() {
         <div>
           <p className="eyebrow">About</p>
           <h1 className="display">Batangas<br />first.</h1>
+          <IntroButton />
           <p>I grew up in Batangas, Philippines, with big dreams and no clear idea where life would lead me. Along the way, I became an <strong>Eagle Scout</strong>, earned my engineering license, completed my MBA, and eventually found myself building a career thousands of kilometers from home, in the UAE.</p>
           <p>{scout.body}</p>
           <p>But those are just the milestones, not the whole story.</p>
