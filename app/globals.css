@@ -1713,3 +1713,18 @@ main .btn:not(.cta-pulse, .cta-glow):active { transform: translateY(2px); box-sh
   .ed-story b { font-weight: 600; color: rgb(var(--accent)); }
   .ph-intro { display: none; }
 }
+
+/* homepage avatar introduction */
+.avi { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 20px; padding: 24px; overflow-y: auto; text-align: center; background: radial-gradient(60% 50% at 50% 20%, rgb(var(--accent) / .22), transparent 70%), #050a15; color: #e8f0fc; }
+:root[data-theme="light"] .avi { background: radial-gradient(60% 50% at 50% 20%, rgb(var(--accent) / .18), transparent 70%), #eef2fa; color: #0d1628; }
+html[data-intro-seen] .avi, html:has(.avi) .sound-invite { display: none; }
+.avi-face { width: min(62vw, 38vh, 320px); aspect-ratio: 1; flex: none; object-fit: cover; border-radius: 999px; border: 3px solid rgb(var(--accent)); box-shadow: 0 24px 60px -18px rgb(var(--accent) / .65); }
+.avi-face[data-playing="true"] { animation: aviTalk 1.6s ease-in-out infinite; }
+@keyframes aviTalk { 50% { box-shadow: 0 0 0 14px rgb(var(--accent) / .22); } }
+.avi-title { font-size: clamp(2rem, 6vw, 3.4rem); }
+.avi-actions { display: flex; gap: 12px; }
+.avi-actions button { min-width: 140px; min-height: 48px; border-radius: 999px; font-weight: 600; background: rgb(var(--accent)); color: rgb(var(--on-accent)); }
+.avi-actions button:disabled { opacity: .7; }
+.avi-note { min-height: 1.4em; font-size: .9rem; }
+@media print { .avi { display: none; } }
+@media (prefers-reduced-motion: reduce) { .avi-face { animation: none !important; } }
