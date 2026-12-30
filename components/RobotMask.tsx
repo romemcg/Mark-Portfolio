@@ -124,7 +124,7 @@ export function RobotMask() {
       window.addEventListener("scroll", wake, { passive: true });
       window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up); window.addEventListener("click", click);
       // wait for the intro to leave the screen before the one-off scan
-      if (!reduce) intro = setInterval(() => { if (!document.querySelector(".intro")) { clearInterval(intro); scan = performance.now() + 700; wake(); } }, 250);
+      if (!reduce) intro = setInterval(() => { if (!document.querySelector(".intro, html:not([data-intro-seen]) .avi")) { clearInterval(intro); scan = performance.now() + 700; wake(); } }, 250);
     }).catch(() => {});
 
     return () => {
